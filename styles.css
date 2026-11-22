@@ -727,6 +727,29 @@ footer {
     padding-top: 22px;
 }
 
+/* --- Highlight Text "Ask AI" Floating Pill --- */
+.crh-selection-btn {
+    position: fixed;
+    z-index: 10000;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+    color: var(--ink-on-accent);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease;
+}
+
+.crh-selection-btn:hover {
+    transform: translateY(-2px);
+}
+
 @media (max-width: 600px) {
     .container {
         padding: 28px 20px;
