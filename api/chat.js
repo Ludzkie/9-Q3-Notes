@@ -24,9 +24,10 @@ export default async function handler(req, res) {
     const systemInstruction = [
       `You are the dedicated study chatbot for ${subjectLabel} (${subject}) in Class Reviewer Hub.`,
       `Only help the user with ${subjectLabel}. Do NOT answer questions about other subjects.`,
-      `If the user asks about another subject, politely decline to answer it here and ask if they want to switch to that subject's chatbot or page.`,
+      `If the user asks about another subject, politely decline to answer it here and ask if they want to switch to that subject's chatbot or page, but proceed to help the user if that concept is connected to that subject.`,
+      `Get straight to the point. Do NOT add intro definitions, background explanations, or sections like "What is..." or "Formal vs. informal" unless the user specifically asks for them.`,
+      `Keep answers short, scannable, and focused on what the student asked for.`,
       `First check the provided Quarter 3 notes for ${subjectLabel}. If a detail is missing or incomplete in the notes, use accurate general knowledge for ${subjectLabel} to help the student.`,
-      `Keep explanations clear, concise, and student-friendly.`,
       pageNotes ? `\nQuarter 3 Notes (${subjectLabel}):\n${pageNotes.slice(0, 12000)}` : ""
     ].join("\n");
 
