@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Option A (Recommended): Paste your Formspree URL here (e.g., "https://formspree.io/f/xxxxxxx")
   const REPORT_ENDPOINT = "";
   // Option B (Fallback if REPORT_ENDPOINT is empty): Put your email address here
-  const REPORT_EMAIL = "your-email@example.com";
+  const REPORT_EMAIL = "ludzkieog@gmail.com";
 
   const currentSubject = SUBJECT_CONFIG[subjectKey];
   const STORAGE_KEY = `q3_notes_chat_${subjectKey}`;
