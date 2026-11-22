@@ -4,12 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return; // Do not render on index.html or theme.html unless a valid subject is set
   }
 
-  // --- Feedback / Issue Reporting Config ---
+  // --- Config ---
   const REPORT_ENDPOINT = "/api/report";
+  const CHAT_COOLDOWN_MS = 4000;     // 4 seconds between chat messages
+  const REPORT_COOLDOWN_MS = 30000;  // 30 seconds between Discord reports
 
   const currentSubject = SUBJECT_CONFIG[subjectKey];
   const STORAGE_KEY = `q3_notes_chat_${subjectKey}`;
+  const REPORT_TIME_KEY = "crh_last_report_time";
   const AUTO_OPEN_KEY = "crh_auto_open_chat";
+
+  let lastChatSentAt = 0;
 
   // Load saved messages for this subject on this device
   let history = [];
@@ -24,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mainEl = document.querySelector("main") || document.body;
     const clone = mainEl.cloneNode(true);
     clone
-      .querySelectorAll("nav, header, footer, script, style, .crh-chat-box, .crh-chat-toggle")
+      .querySelectorAll("nav, header, footer, script, style, .crh-chat-box, .crh-chat-toggle, .crh-selection-btn")
       .forEach((el) => el.remove());
     return (clone.innerText || "").replace(/\s+/g, " ").trim();
   }
@@ -41,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
-  // Safe HTML escaping & Markdown formatting (**bold**, *italic*, ### headings, - lists, `code`)
+  // Safe HTML escaping & Markdown formatting
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -102,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return htmlParts.join("") || escapeHtml(rawText);
   }
 
-  // Build UI
+  // Build Chat UI
   const toggleBtn = document.createElement("button");
   toggleBtn.className = "crh-chat-toggle";
   toggleBtn.textContent = `Ask ${currentSubject.label} AI`;
@@ -141,8 +146,16 @@ document.addEventListener("DOMContentLoaded", () => {
     </form>
   `;
 
+  // Floating "Ask AI About This" selection pill
+  const selectionBtn = document.createElement("button");
+  selectionBtn.type = "button";
+  selectionBtn.className = "crh-selection-btn";
+  selectionBtn.textContent = "Ask AI ✨";
+  selectionBtn.style.display = "none";
+
   document.body.appendChild(toggleBtn);
   document.body.appendChild(chatBox);
+  document.body.appendChild(selectionBtn);
 
   const messagesEl = chatBox.querySelector("#crhMessages");
   const formEl = chatBox.querySelector("#crhForm");
@@ -159,8 +172,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const reportCancel = chatBox.querySelector("#crhReportCancel");
   const reportSend = chatBox.querySelector("#crhReportSend");
 
+  let selectedSnippet = "";
+
   function saveHistory() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-40)));
+  }
+
+  function startSendCooldown() {
+    lastChatSentAt = Date.now();
+    sendBtn.disabled = true;
+
+    const timer = setInterval(() => {
+      const remainingMs = CHAT_COOLDOWN_MS - (Date.now() - lastChatSentAt);
+      if (remainingMs <= 0) {
+        clearInterval(timer);
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+      } else {
+        sendBtn.textContent = `${Math.ceil(remainingMs / 1000)}s`;
+      }
+    }, 250);
   }
 
   function renderMessages() {
@@ -169,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (history.length === 0) {
       const welcome = document.createElement("div");
       welcome.className = "crh-msg assistant";
-      welcome.textContent = `Hi! I'm your ${currentSubject.label} study helper. Ask me anything about your Quarter 3 ${currentSubject.label} notes!`;
+      welcome.textContent = `Hi! I'm your ${currentSubject.label} study helper. Ask me anything—or highlight any text in the notes to ask about it!`;
       messagesEl.appendChild(welcome);
       return;
     }
@@ -203,6 +234,71 @@ document.addEventListener("DOMContentLoaded", () => {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  // --- "Ask AI About This" Highlight Selection Handler ---
+  function updateSelectionButton() {
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+      selectionBtn.style.display = "none";
+      selectedSnippet = "";
+      return;
+    }
+
+    const text = selection.toString().replace(/\s+/g, " ").trim();
+    if (text.length < 3 || text.length > 500) {
+      selectionBtn.style.display = "none";
+      selectedSnippet = "";
+      return;
+    }
+
+    // Ignore selections made inside the chat box itself
+    const anchorNode = selection.anchorNode;
+    const anchorEl = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
+    if (anchorEl && chatBox.contains(anchorEl)) {
+      selectionBtn.style.display = "none";
+      selectedSnippet = "";
+      return;
+    }
+
+    const rect = selection.getRangeAt(0).getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      selectionBtn.style.display = "none";
+      return;
+    }
+
+    selectedSnippet = text;
+    selectionBtn.style.display = "inline-flex";
+
+    const btnWidth = selectionBtn.offsetWidth || 96;
+    const left = Math.min(
+      Math.max(12, rect.left + rect.width / 2 - btnWidth / 2),
+      window.innerWidth - btnWidth - 12
+    );
+    const top = Math.max(12, rect.top - 42);
+
+    selectionBtn.style.left = `${left}px`;
+    selectionBtn.style.top = `${top}px`;
+  }
+
+  document.addEventListener("mouseup", () => setTimeout(updateSelectionButton, 10));
+  document.addEventListener("touchend", () => setTimeout(updateSelectionButton, 50));
+  document.addEventListener("selectionchange", () => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) {
+      selectionBtn.style.display = "none";
+    }
+  });
+
+  selectionBtn.addEventListener("mousedown", (e) => e.preventDefault());
+  selectionBtn.addEventListener("click", () => {
+    if (!selectedSnippet) return;
+    chatBox.classList.add("open");
+    inputEl.value = `Explain this from the notes: "${selectedSnippet}"`;
+    inputEl.focus();
+    selectionBtn.style.display = "none";
+    window.getSelection()?.removeAllRanges();
+  });
+
+  // --- Chat Controls ---
   toggleBtn.addEventListener("click", () => {
     chatBox.classList.toggle("open");
     if (chatBox.classList.contains("open")) inputEl.focus();
@@ -218,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMessages();
   });
 
-  // Toggle Report Panel
+  // --- Report Controls + 30s Spam Cooldown ---
   reportBtn.addEventListener("click", () => {
     const isHidden = reportPanel.style.display === "none";
     reportPanel.style.display = isHidden ? "block" : "none";
@@ -238,58 +334,62 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const lastReportTime = Number(localStorage.getItem(REPORT_TIME_KEY) || 0);
+    const remainingReportMs = REPORT_COOLDOWN_MS - (Date.now() - lastReportTime);
+    if (remainingReportMs > 0) {
+      reportStatus.textContent = `Please wait ${Math.ceil(remainingReportMs / 1000)}s before sending another report.`;
+      return;
+    }
+
     const lastMessages = history
       .slice(-4)
       .map((m) => `${m.role.toUpperCase()}: ${m.text}`)
       .join("\n");
 
-    if (REPORT_ENDPOINT) {
-      reportSend.disabled = true;
-      reportStatus.textContent = "Sending...";
-      try {
-        const res = await fetch(REPORT_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            subject: `${currentSubject.label} (${currentSubject.page})`,
-            feedback,
-            recentChat: lastMessages || "No chat messages yet"
-          })
-        });
+    reportSend.disabled = true;
+    reportStatus.textContent = "Sending...";
 
-        if (res.ok) {
-          reportText.value = "";
-          reportStatus.textContent = "Sent! Thanks for the feedback.";
-          setTimeout(() => {
-            reportPanel.style.display = "none";
-            reportStatus.textContent = "";
-          }, 1500);
-        } else {
-          reportStatus.textContent = "Failed to send. Try again.";
-        }
-      } catch {
-        reportStatus.textContent = "Network error.";
-      } finally {
-        reportSend.disabled = false;
+    try {
+      const res = await fetch(REPORT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          subject: `${currentSubject.label} (${currentSubject.page})`,
+          feedback,
+          recentChat: lastMessages || "No chat messages yet"
+        })
+      });
+
+      if (res.ok) {
+        localStorage.setItem(REPORT_TIME_KEY, String(Date.now()));
+        reportText.value = "";
+        reportStatus.textContent = "Sent to Ludzkie! Thanks.";
+        setTimeout(() => {
+          reportPanel.style.display = "none";
+          reportStatus.textContent = "";
+        }, 1500);
+      } else {
+        reportStatus.textContent = "Failed to send. Try again.";
       }
-    } else {
-      const mailSubject = encodeURIComponent(`[9-Q3-Notes Report] ${currentSubject.label}`);
-      const mailBody = encodeURIComponent(
-        `Page: ${currentSubject.page}\n\nFeedback / Issue:\n${feedback}\n\nRecent Chat:\n${lastMessages || "None"}`
-      );
-      window.location.href = `mailto:${REPORT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-      reportPanel.style.display = "none";
-      reportText.value = "";
+    } catch {
+      reportStatus.textContent = "Network error.";
+    } finally {
+      reportSend.disabled = false;
     }
   });
 
+  // --- Send Message + 4s Spam Cooldown ---
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = inputEl.value.trim();
     if (!text) return;
+
+    if (Date.now() - lastChatSentAt < CHAT_COOLDOWN_MS) {
+      return;
+    }
 
     history.push({ role: "user", text });
     saveHistory();
@@ -335,7 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMessages();
     } finally {
       inputEl.disabled = false;
-      sendBtn.disabled = false;
+      startSendCooldown();
       inputEl.focus();
     }
   });
