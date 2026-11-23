@@ -7,7 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Config ---
   const REPORT_ENDPOINT = "/api/report";
   const CHAT_COOLDOWN_MS = 4000;     // 4 seconds between chat messages
-  const REPORT_COOLDOWN_MS = 30000;  // 30 seconds between Discord reports
+  const REPORT_COOLDOWN_MS = 60000;  // 1 minute (60s) between Discord reports
+  const TYPE_CHUNK_DELAY_MS = 28;    // Speed of live typing reveal
 
   const currentSubject = SUBJECT_CONFIG[subjectKey];
   const STORAGE_KEY = `q3_notes_chat_${subjectKey}`;
@@ -15,6 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const AUTO_OPEN_KEY = "crh_auto_open_chat";
 
   let lastChatSentAt = 0;
+  let isSendingChat = false;
+  let isSendingReport = false;
+  let reportCooldownTimer = null;
 
   // Load saved messages for this subject on this device
   let history = [];
@@ -186,12 +190,75 @@ document.addEventListener("DOMContentLoaded", () => {
       const remainingMs = CHAT_COOLDOWN_MS - (Date.now() - lastChatSentAt);
       if (remainingMs <= 0) {
         clearInterval(timer);
-        sendBtn.disabled = false;
-        sendBtn.textContent = "Send";
+        if (!isSendingChat) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send";
+        }
       } else {
         sendBtn.textContent = `${Math.ceil(remainingMs / 1000)}s`;
       }
     }, 250);
+  }
+
+  function syncReportCooldownUI() {
+    if (reportCooldownTimer) {
+      clearInterval(reportCooldownTimer);
+      reportCooldownTimer = null;
+    }
+
+    const update = () => {
+      const lastReportTime = Number(localStorage.getItem(REPORT_TIME_KEY) || 0);
+      const remainingMs = REPORT_COOLDOWN_MS - (Date.now() - lastReportTime);
+
+      if (remainingMs > 0) {
+        const secsLeft = Math.ceil(remainingMs / 1000);
+        reportSend.disabled = true;
+        reportSend.textContent = `${secsLeft}s`;
+        return true;
+      }
+
+      if (!isSendingReport) {
+        reportSend.disabled = false;
+        reportSend.textContent = "Send Report";
+      }
+      return false;
+    };
+
+    if (update()) {
+      reportCooldownTimer = setInterval(() => {
+        const stillCoolingDown = update();
+        if (!stillCoolingDown && reportCooldownTimer) {
+          clearInterval(reportCooldownTimer);
+          reportCooldownTimer = null;
+        }
+      }, 250);
+    }
+  }
+
+  function buildMessageBubble(msg) {
+    const bubble = document.createElement("div");
+    bubble.className = `crh-msg ${msg.role}`;
+
+    const contentWrap = document.createElement("div");
+    contentWrap.innerHTML = formatMessageHtml(msg.text);
+    bubble.appendChild(contentWrap);
+
+    if (msg.role === "assistant") {
+      const target = detectSuggestedSubject(msg.text);
+      if (target) {
+        const switchBtn = document.createElement("button");
+        switchBtn.type = "button";
+        switchBtn.className = "crh-switch-btn";
+        switchBtn.textContent = `Switch to ${target.label} →`;
+        switchBtn.addEventListener("click", () => {
+          sessionStorage.setItem(AUTO_OPEN_KEY, "1");
+          window.location.href = target.page;
+        });
+        bubble.appendChild(switchBtn);
+      }
+    }
+
+    return bubble;
   }
 
   function renderMessages() {
@@ -206,32 +273,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     history.forEach((msg) => {
-      const bubble = document.createElement("div");
-      bubble.className = `crh-msg ${msg.role}`;
-
-      const contentWrap = document.createElement("div");
-      contentWrap.innerHTML = formatMessageHtml(msg.text);
-      bubble.appendChild(contentWrap);
-
-      if (msg.role === "assistant") {
-        const target = detectSuggestedSubject(msg.text);
-        if (target) {
-          const switchBtn = document.createElement("button");
-          switchBtn.type = "button";
-          switchBtn.className = "crh-switch-btn";
-          switchBtn.textContent = `Switch to ${target.label} →`;
-          switchBtn.addEventListener("click", () => {
-            sessionStorage.setItem(AUTO_OPEN_KEY, "1");
-            window.location.href = target.page;
-          });
-          bubble.appendChild(switchBtn);
-        }
-      }
-
-      messagesEl.appendChild(bubble);
+      messagesEl.appendChild(buildMessageBubble(msg));
     });
 
     messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function typeAssistantReply(bubbleEl, fullText) {
+    return new Promise((resolve) => {
+      const tokens = String(fullText || "").match(/\S+\s*/g) || [String(fullText || "")];
+      let index = 0;
+
+      const step = () => {
+        if (index < tokens.length) {
+          index += 1;
+          const partial = tokens.slice(0, index).join("");
+          bubbleEl.innerHTML = formatMessageHtml(partial);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          setTimeout(step, TYPE_CHUNK_DELAY_MS);
+        } else {
+          bubbleEl.innerHTML = formatMessageHtml(fullText);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          resolve();
+        }
+      };
+
+      step();
+    });
   }
 
   // --- "Ask AI About This" Highlight Selection Handler ---
@@ -250,7 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Ignore selections made inside the chat box itself
     const anchorNode = selection.anchorNode;
     const anchorEl = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
     if (anchorEl && chatBox.contains(anchorEl)) {
@@ -301,7 +368,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Chat Controls ---
   toggleBtn.addEventListener("click", () => {
     chatBox.classList.toggle("open");
-    if (chatBox.classList.contains("open")) inputEl.focus();
+    if (chatBox.classList.contains("open")) {
+      syncReportCooldownUI();
+      inputEl.focus();
+    }
   });
 
   closeBtn.addEventListener("click", () => {
@@ -314,11 +384,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMessages();
   });
 
-  // --- Report Controls + 30s Spam Cooldown ---
+  // --- Report Controls + Double-Click Guard + 1-Minute Cooldown ---
   reportBtn.addEventListener("click", () => {
     const isHidden = reportPanel.style.display === "none";
     reportPanel.style.display = isHidden ? "block" : "none";
     reportStatus.textContent = "";
+    syncReportCooldownUI();
     if (isHidden) reportText.focus();
   });
 
@@ -328,26 +399,33 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   reportSend.addEventListener("click", async () => {
+    if (isSendingReport) return;
+
+    const lastReportTime = Number(localStorage.getItem(REPORT_TIME_KEY) || 0);
+    const remainingReportMs = REPORT_COOLDOWN_MS - (Date.now() - lastReportTime);
+    if (remainingReportMs > 0) {
+      const secsLeft = Math.ceil(remainingReportMs / 1000);
+      reportStatus.textContent = `Cooldown active: wait ${secsLeft}s before sending another report.`;
+      syncReportCooldownUI();
+      return;
+    }
+
     const feedback = reportText.value.trim();
     if (!feedback) {
       reportStatus.textContent = "Please write a message first.";
       return;
     }
 
-    const lastReportTime = Number(localStorage.getItem(REPORT_TIME_KEY) || 0);
-    const remainingReportMs = REPORT_COOLDOWN_MS - (Date.now() - lastReportTime);
-    if (remainingReportMs > 0) {
-      reportStatus.textContent = `Please wait ${Math.ceil(remainingReportMs / 1000)}s before sending another report.`;
-      return;
-    }
+    // Lock immediately before any async work to block accidental double-clicks
+    isSendingReport = true;
+    reportSend.disabled = true;
+    reportSend.textContent = "Sending...";
+    reportStatus.textContent = "Sending...";
 
     const lastMessages = history
       .slice(-4)
       .map((m) => `${m.role.toUpperCase()}: ${m.text}`)
       .join("\n");
-
-    reportSend.disabled = true;
-    reportStatus.textContent = "Sending...";
 
     try {
       const res = await fetch(REPORT_ENDPOINT, {
@@ -366,24 +444,27 @@ document.addEventListener("DOMContentLoaded", () => {
       if (res.ok) {
         localStorage.setItem(REPORT_TIME_KEY, String(Date.now()));
         reportText.value = "";
-        reportStatus.textContent = "Sent to Ludzkie! Thanks.";
+        reportStatus.textContent = "Sent to Ludzkie! 1-minute cooldown started.";
         setTimeout(() => {
           reportPanel.style.display = "none";
           reportStatus.textContent = "";
-        }, 1500);
+        }, 1600);
       } else {
         reportStatus.textContent = "Failed to send. Try again.";
       }
     } catch {
       reportStatus.textContent = "Network error.";
     } finally {
-      reportSend.disabled = false;
+      isSendingReport = false;
+      syncReportCooldownUI();
     }
   });
 
-  // --- Send Message + 4s Spam Cooldown ---
+  // --- Send Message + Live Typing Effect + 4s Spam Cooldown ---
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSendingChat) return;
+
     const text = inputEl.value.trim();
     if (!text) return;
 
@@ -391,6 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    isSendingChat = true;
     history.push({ role: "user", text });
     saveHistory();
     renderMessages();
@@ -398,12 +480,18 @@ document.addEventListener("DOMContentLoaded", () => {
     inputEl.value = "";
     inputEl.disabled = true;
     sendBtn.disabled = true;
+    sendBtn.textContent = "...";
 
-    const typing = document.createElement("div");
-    typing.className = "crh-msg assistant";
-    typing.textContent = "Thinking...";
-    messagesEl.appendChild(typing);
+    const assistantBubble = document.createElement("div");
+    assistantBubble.className = "crh-msg assistant";
+
+    const contentWrap = document.createElement("div");
+    contentWrap.textContent = "Thinking...";
+    assistantBubble.appendChild(contentWrap);
+    messagesEl.appendChild(assistantBubble);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    let replyText = "";
 
     try {
       const res = await fetch("/api/chat", {
@@ -419,32 +507,44 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const data = await res.json();
-      typing.remove();
-
-      const replyText = res.ok
-        ? data.reply
+      replyText = res.ok
+        ? data.reply || "No reply returned."
         : `Error: ${data.error || "Could not reach the study bot."}`;
-
-      history.push({ role: "assistant", text: replyText });
-      saveHistory();
-      renderMessages();
     } catch {
-      typing.remove();
-      history.push({ role: "assistant", text: "Network error. Please check your connection and try again." });
-      saveHistory();
-      renderMessages();
-    } finally {
-      inputEl.disabled = false;
-      startSendCooldown();
-      inputEl.focus();
+      replyText = "Network error. Please check your connection and try again.";
     }
+
+    await typeAssistantReply(contentWrap, replyText);
+
+    const target = detectSuggestedSubject(replyText);
+    if (target) {
+      const switchBtn = document.createElement("button");
+      switchBtn.type = "button";
+      switchBtn.className = "crh-switch-btn";
+      switchBtn.textContent = `Switch to ${target.label} →`;
+      switchBtn.addEventListener("click", () => {
+        sessionStorage.setItem(AUTO_OPEN_KEY, "1");
+        window.location.href = target.page;
+      });
+      assistantBubble.appendChild(switchBtn);
+    }
+
+    history.push({ role: "assistant", text: replyText });
+    saveHistory();
+
+    isSendingChat = false;
+    inputEl.disabled = false;
+    startSendCooldown();
+    inputEl.focus();
   });
 
   renderMessages();
+  syncReportCooldownUI();
 
   // Auto-open chat if redirected from another subject's switch button
   if (sessionStorage.getItem(AUTO_OPEN_KEY) === "1") {
     sessionStorage.removeItem(AUTO_OPEN_KEY);
     chatBox.classList.add("open");
+    syncReportCooldownUI();
   }
 });
