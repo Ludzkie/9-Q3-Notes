@@ -5,50 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Science 9</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="chat.css">
+    <style>
+        .part-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 24px;
+        }
+        .part-nav a {
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        details {
+            margin: 12px 0;
+            padding: 10px 14px;
+            border: 1px solid currentColor;
+            border-radius: 6px;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .codon-tool {
+            margin: 16px 0;
+            padding: 14px;
+            border: 1px solid currentColor;
+            border-radius: 8px;
+        }
+        .codon-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .codon-controls input,
+        .codon-controls button {
+            padding: 6px 10px;
+            font-size: 1rem;
+        }
+        .codon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .codon-box {
+            border: 1px solid currentColor;
+            border-radius: 6px;
+            padding: 8px;
+        }
+        .wiki-link {
+            text-decoration: underline;
+        }
+    </style>
 </head>
-<body data-subject="science">
+<body>
 
 <div class="container">
-    <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
+    <a href="menu.html" class="btn-back">&larr; Back to Main Page</a>
 
     <h1>Science 9 – Quarter 3: The Blueprint of Life (DNA, Mutations &amp; Effects)</h1>
 
+    <nav class="part-nav" aria-label="Lesson Parts">
+        <a href="#part1">Part 1: DNA’s Structure &amp; Role</a>
+        <a href="#part2">Part 2: Mutations</a>
+        <a href="#part3">Part 3: Effects on Organisms &amp; Populations</a>
+    </nav>
+
     <!-- LESSON 1, PART 1 -->
-    <h2>Lesson 1, Part 1: DNA’s Structure and Role</h2>
+    <h2 id="part1">Lesson 1, Part 1: DNA’s Structure and Role</h2>
 
     <h3>1.1 Discovery and the Watson-Crick Double Helix Model</h3>
     <ul>
-        <li><strong>Chromosomes as Genetic Material:</strong> Following Gregor Mendel’s principles of heredity, advances in biochemistry and molecular biology established that genetic material is located inside <strong>chromosomes</strong>[cite: 1].</li>
-        <li><strong>Watson &amp; Crick (April 25, 1953):</strong> American biologist James Watson and English physicist Francis Crick published <em>"Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid"</em> in the journal <em>Nature</em>, describing DNA as a <strong>double helix</strong> and explaining how genetic information is stored in the nucleus and passed across generations[cite: 2].</li>
-        <li><strong>Key Scientific Contributions:</strong> Their model integrated findings from multiple researchers, most notably the <strong>1952 X-ray diffraction image (Photo 51)</strong> taken by Rosalind Franklin and Raymond Gosling, as well as work by Maurice Wilkins[cite: 2, 3].</li>
-        <li><strong>Recognition:</strong> Watson, Crick, and Wilkins received the <strong>1962 Nobel Prize in Physiology or Medicine</strong>[cite: 2]. Rosalind Franklin (1920–1958) passed away from ovarian cancer in 1958 before receiving full contemporaneous recognition for her pivotal X-ray crystallography work[cite: 3].</li>
-        <li><strong>Double Helix Architecture:</strong> Two antiparallel DNA strands wind around each other like a twisted ladder:
-            <ul>
-                <li><strong>Backbone (Sides):</strong> Composed of alternating <strong>sugar and phosphate</strong> groups[cite: 2].</li>
-                <li><strong>Rungs (Steps):</strong> Composed of <strong>nitrogenous base pairs</strong> connected by hydrogen bonds[cite: 2].</li>
-            </ul>
-        </li>
-        <li><strong>Complementary Base Pairing Rules:</strong>
-            <ul>
-                <li><strong>Adenine (A)</strong> pairs only with <strong>Thymine (T)</strong> via <strong>two hydrogen bonds</strong>[cite: 2].</li>
-                <li><strong>Cytosine (C)</strong> pairs only with <strong>Guanine (G)</strong> via <strong>three hydrogen bonds</strong>[cite: 2].</li>
-            </ul>
-        </li>
-        <li><strong>Helix Dimensions:</strong> Measures <strong>20 &Aring;</strong> in diameter, <strong>34 &Aring;</strong> per complete turn, and features alternating <strong>major</strong> and <strong>minor grooves</strong>[cite: 2].</li>
+        <li><strong>Chromosomes as Genetic Material:</strong> Following Gregor Mendel’s principles of heredity, advances in biochemistry and molecular biology established that genetic material is located inside <a class="wiki-link" href="https://en.wikipedia.org/wiki/Chromosome" target="_blank" rel="noopener noreferrer"><strong>chromosomes</strong></a>.</li>
+        <li><strong>Watson &amp; Crick (April 25, 1953):</strong> American biologist James Watson and English physicist Francis Crick published <em>"Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid"</em> in <em>Nature</em>, describing <a class="wiki-link" href="https://en.wikipedia.org/wiki/DNA" target="_blank" rel="noopener noreferrer"><strong>DNA</strong></a> as a <strong>double helix</strong> and explaining how genetic information is stored in the nucleus and passed across generations.</li>
+        <li><strong>Key Scientific Contributions:</strong> Their model combined findings from multiple scientists, including the <strong>1952 X-ray diffraction image (Photo 51)</strong> taken by <a class="wiki-link" href="https://en.wikipedia.org/wiki/Rosalind_Franklin" target="_blank" rel="noopener noreferrer">Rosalind Franklin</a> and Raymond Gosling, alongside work by Maurice Wilkins.</li>
+        <li><strong>Recognition:</strong> Watson, Crick, and Wilkins received the <strong>1962 Nobel Prize in Physiology or Medicine</strong>. Rosalind Franklin (1920–1958) died of ovarian cancer in 1958 before receiving full contemporaneous recognition for her pivotal X-ray crystallography work.</li>
+        <li><strong>Double Helix Architecture:</strong> Two antiparallel DNA strands wind around each other like a twisted ladder—alternating <strong>sugar and phosphate</strong> groups form the backbone, while <strong>nitrogenous base pairs</strong> form the rungs.</li>
+        <li><strong>Complementary Base Pairing:</strong> <strong>Adenine (A)</strong> pairs with <strong>Thymine (T)</strong> via <strong>two hydrogen bonds</strong>, and <strong>Cytosine (C)</strong> pairs with <strong>Guanine (G)</strong> via <strong>three hydrogen bonds</strong>.</li>
+        <li><strong>Helix Dimensions:</strong> Measures <strong>20 &Aring;</strong> in diameter, <strong>34 &Aring;</strong> per complete turn, and features alternating <strong>major</strong> and <strong>minor grooves</strong>.</li>
     </ul>
+
+    <pre><code>/* DNA Base-Pairing &amp; Helix Specs */
+Adenine  (A) ==[2 H-bonds]== Thymine  (T)
+Cytosine (C) ===[3 H-bonds]=== Guanine (G)
+
+Diameter: 20 Å  |  One Complete Turn: 34 Å  |  Grooves: Major &amp; Minor</code></pre>
+
+    <blockquote>
+        <strong>Memory Hook – Base Pairing:</strong> <strong>A</strong>pples in the <strong>T</strong>ree (<strong>2</strong> bonds), <strong>C</strong>ars in the <strong>G</strong>arage (<strong>3</strong> bonds).
+    </blockquote>
 
     <h3>1.2 Nucleotides, DNA vs. RNA, and Chromosomes to Traits</h3>
     <ul>
-        <li><strong>Nucleic Acids:</strong> Organic compounds that store genetic information, act as physical carriers of inheritance, and direct protein synthesis[cite: 2].</li>
-        <li><strong>Nucleotide (Basic Building Block):</strong> Both DNA and RNA are made of repeating units called nucleotides, each consisting of three parts: a <strong>five-carbon sugar</strong>, a <strong>phosphate group</strong>, and a <strong>nitrogenous base</strong>[cite: 3].</li>
-        <li><strong>Classes of Nitrogenous Bases:</strong>
-            <ul>
-                <li><strong>Purines (Double-ringed):</strong> Adenine (A) and Guanine (G)[cite: 3].</li>
-                <li><strong>Pyrimidines (Single-ringed):</strong> Cytosine (C), Thymine (T), and Uracil (U)[cite: 3].</li>
-            </ul>
-        </li>
+        <li><strong>Nucleic Acids:</strong> Organic compounds that store genetic information, act as physical carriers of inheritance, and direct protein synthesis.</li>
+        <li><strong>Nucleotide Building Block:</strong> Both DNA and <a class="wiki-link" href="https://en.wikipedia.org/wiki/RNA" target="_blank" rel="noopener noreferrer"><strong>RNA</strong></a> consist of repeating <a class="wiki-link" href="https://en.wikipedia.org/wiki/Nucleotide" target="_blank" rel="noopener noreferrer"><strong>nucleotides</strong></a> made of a <strong>five-carbon sugar</strong>, a <strong>phosphate group</strong>, and a <strong>nitrogenous base</strong>.</li>
+        <li><strong>Purines vs. Pyrimidines:</strong> Double-ringed <a class="wiki-link" href="https://en.wikipedia.org/wiki/Purine" target="_blank" rel="noopener noreferrer"><strong>purines</strong></a> are <strong>adenine</strong> and <strong>guanine</strong>; single-ringed <a class="wiki-link" href="https://en.wikipedia.org/wiki/Pyrimidine" target="_blank" rel="noopener noreferrer"><strong>pyrimidines</strong></a> are <strong>cytosine</strong>, <strong>thymine</strong>, and <strong>uracil</strong>.</li>
     </ul>
+
+    <blockquote>
+        <strong>Memory Hook – Purines vs. Pyrimidines:</strong> <strong>Pure Ag</strong> (Silver) has <strong>2</strong> rings (<strong>A</strong>denine &amp; <strong>G</strong>uanine = 2 rings) vs. <strong>CUT</strong> the <strong>Py</strong> (<strong>C</strong>ytosine, <strong>U</strong>racil, <strong>T</strong>hymine = 1 ring).
+    </blockquote>
 
     <table>
         <thead>
@@ -61,78 +123,89 @@
         <tbody>
             <tr>
                 <td><strong>Strand Structure</strong></td>
-                <td>Double-stranded helix[cite: 3]</td>
-                <td>Typically single-stranded[cite: 3]</td>
+                <td>Double-stranded helix</td>
+                <td>Typically single-stranded</td>
             </tr>
             <tr>
                 <td><strong>Base Pairing with Adenine</strong></td>
-                <td><strong>Thymine (T)</strong>[cite: 3]</td>
-                <td><strong>Uracil (U)</strong>[cite: 3]</td>
+                <td><strong>Thymine (T)</strong></td>
+                <td><strong>Uracil (U)</strong></td>
             </tr>
             <tr>
-                <td><strong>Primary Cellular Role</strong></td>
-                <td>Long-term, stable blueprint for storing complex genetic instructions[cite: 3]</td>
-                <td>Carries out instructions and performs diverse roles in protein synthesis[cite: 3, 7]</td>
+                <td><strong>Primary Role</strong></td>
+                <td>Long-term genetic blueprint and storage</td>
+                <td>Carries and executes instructions in protein synthesis</td>
             </tr>
         </tbody>
     </table>
 
     <ul>
-        <li><strong>Chromosomes &amp; Genes:</strong> Most human body cells contain <strong>23 pairs of chromosomes</strong> (<strong>46 chromosomes</strong> total) and roughly <strong>20,000 to 25,000 genes</strong>[cite: 4]. A <strong>gene</strong> is a specific DNA segment (hundreds to millions of bases long) that carries instructions for building proteins and determining traits[cite: 4, 5].</li>
-        <li><strong>Genotype vs. Phenotype:</strong>
-            <ul>
-                <li><strong>Genotype:</strong> The organism's complete set of genes inside the nucleus[cite: 5].</li>
-                <li><strong>Phenotype:</strong> The observable traits produced when proteins are expressed (e.g., eye color, skin color, hair type)[cite: 5, 9].</li>
-            </ul>
-        </li>
-        <li><strong>Filipino Science Highlight:</strong> Filipino-American molecular biologist <strong>Fr. Nicanor Pier Giorgio Austriaco</strong> (DOST Balik Scientist and UST researcher) studies aging genes in yeast (<em>Saccharomyces cerevisiae</em>) and yeast-based oral vaccines, earning the <strong>2024 NRCP Gabay Award</strong> for his 25IR-VD pandemic model[cite: 5].</li>
+        <li><strong>Chromosomes &amp; Genes:</strong> Most human body cells contain <strong>23 pairs of chromosomes</strong> (<strong>46 chromosomes</strong> total) and about <strong>20,000 to 25,000 genes</strong>. A <a class="wiki-link" href="https://en.wikipedia.org/wiki/Gene" target="_blank" rel="noopener noreferrer"><strong>gene</strong></a> is a specific DNA segment (hundreds to millions of bases) encoding instructions for proteins and traits.</li>
+        <li><strong>Genotype vs. Phenotype:</strong> <a class="wiki-link" href="https://en.wikipedia.org/wiki/Genotype" target="_blank" rel="noopener noreferrer"><strong>Genotype</strong></a> is the complete set of genes in the nucleus; <a class="wiki-link" href="https://en.wikipedia.org/wiki/Phenotype" target="_blank" rel="noopener noreferrer"><strong>phenotype</strong></a> is the observable trait produced when proteins are expressed (such as eye color, skin color, and hair type).</li>
+        <li><strong>Filipino Science Highlight:</strong> Filipino-American molecular biologist <strong>Fr. Nicanor Pier Giorgio Austriaco</strong> (DOST Balik Scientist and UST researcher) studies aging genes in yeast (<em>Saccharomyces cerevisiae</em>) and yeast-based oral vaccines, and received the <strong>2024 NRCP Gabay Award</strong> for his 25IR-VD model.</li>
     </ul>
 
     <h3>1.3 Central Dogma, Replication, Transcription, and Translation</h3>
-    <p>The <strong>central dogma of molecular genetics</strong> explains how hereditary information flows from <strong>DNA &rarr; messenger RNA (mRNA) &rarr; Protein</strong>[cite: 5, 16]:</p>
+    <p>The <a class="wiki-link" href="https://en.wikipedia.org/wiki/Central_dogma_of_molecular_biology" target="_blank" rel="noopener noreferrer"><strong>central dogma of molecular genetics</strong></a> describes the flow of genetic information from <strong>DNA &rarr; messenger RNA (mRNA) &rarr; Protein</strong>:</p>
+
+    <pre><code>/* Central Dogma &amp; Textbook Codon Example */
+DNA (Nucleus) --[Transcription]--> mRNA --[Translation at Ribosome]--> Protein (Phenotype)
+
+Example from Book (Fig. 7-11):
+mRNA Codon: GUA   |   tRNA Anticodon: CAU   |   Amino Acid: Valine</code></pre>
 
     <ol>
-        <li><strong>DNA Replication (Making Identical DNA Copies):</strong>
-            <ul>
-                <li>Occurs during the <strong>S (synthesis) stage</strong> of interphase prior to cell division so every new cell gets an exact DNA copy (G1 chromosomes have 1 chromatid; S phase synthesizes sister chromatids)[cite: 6].</li>
-                <li><strong>Semiconservative Process:</strong> Each new daughter DNA molecule keeps <strong>one original parental strand</strong> and builds <strong>one new complementary strand</strong>[cite: 6].</li>
-                <li><strong>Key Enzymes:</strong> <strong>DNA helicase</strong> breaks hydrogen bonds to unwind the double helix; <strong>DNA primase</strong> initiates nucleotide addition; <strong>DNA polymerase</strong> builds the complementary strand (A–T, C–G) and proofreads for errors; <strong>DNA ligase</strong> seals breaks and repairs damaged DNA[cite: 6].</li>
-            </ul>
-        </li>
-        <li><strong>Transcription (DNA to mRNA):</strong>
-            <ul>
-                <li>Takes place inside the <strong>nucleus</strong> because DNA cannot leave the nucleus[cite: 7].</li>
-                <li><strong>RNA polymerase</strong> unzips a gene segment and uses one DNA strand as a template to synthesize a complementary <strong>mRNA</strong> copy (matching <strong>U</strong> with A, and <strong>C</strong> with G)[cite: 7].</li>
-                <li>The completed mRNA strand exits the nucleus and enters the cytoplasm[cite: 7].</li>
-            </ul>
-        </li>
-        <li><strong>Translation (mRNA to Protein):</strong>
-            <ul>
-                <li>Takes place in the <strong>cytoplasm</strong> as mRNA attaches to a <strong>ribosome</strong>[cite: 7, 8].</li>
-                <li>The ribosome reads mRNA in three-base sequences called <strong>codons</strong> (e.g., <strong>AUG</strong> is the start codon for methionine; <strong>UAA</strong>, <strong>UAG</strong>, and <strong>UGA</strong> are stop codons)[cite: 7, 8, 9].</li>
-                <li><strong>Transfer RNA (tRNA)</strong> matches its three-base <strong>anticodon</strong> to the complementary mRNA codon and delivers the corresponding amino acid (e.g., mRNA codon <strong>GUA</strong> pairs with tRNA anticodon <strong>CAU</strong> to bring <strong>valine</strong>)[cite: 8].</li>
-                <li>Ribosomes link <strong>20 types of amino acids</strong> together with <strong>peptide bonds</strong> to form polypeptide chains that fold into functional proteins[cite: 8, 9].</li>
-            </ul>
-        </li>
+        <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/DNA_replication" target="_blank" rel="noopener noreferrer">DNA Replication</a>:</strong> Occurs in the <strong>S (synthesis) stage</strong> of interphase before cell division so new cells get an exact copy (G1 chromosomes have one chromatid; S phase synthesizes sister chromatids). It is <strong>semiconservative</strong>—each daughter DNA keeps one original parental strand and builds one new complementary strand.</li>
+        <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Transcription_(biology)" target="_blank" rel="noopener noreferrer">Transcription</a>:</strong> Happens in the <strong>nucleus</strong>; <strong>RNA polymerase</strong> uses a DNA template strand to build a complementary <strong>mRNA</strong> copy using <strong>U</strong> instead of T with A (and <strong>C</strong> with G), then mRNA moves to the cytoplasm.</li>
+        <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Translation_(biology)" target="_blank" rel="noopener noreferrer">Translation</a>:</strong> Happens in the <strong>cytoplasm</strong> on a <strong>ribosome</strong> reading three-base <a class="wiki-link" href="https://en.wikipedia.org/wiki/Codon" target="_blank" rel="noopener noreferrer"><strong>codons</strong></a> (<strong>AUG</strong> is the start codon for methionine; <strong>UAA</strong>, <strong>UAG</strong>, and <strong>UGA</strong> are stop codons). <strong>tRNA</strong> pairs its <strong>anticodon</strong> with the mRNA codon to bring the right amino acid, linking <strong>20 amino acids</strong> via <strong>peptide bonds</strong> into proteins.</li>
     </ol>
 
-    <ul>
-        <li><strong>Bioinformatics:</strong> An interdisciplinary field combining molecular biology and computer science to store, organize, and analyze large biological and genome datasets[cite: 8].</li>
-    </ul>
+    <details>
+        <summary>Expand: Replication Enzymes &amp; Bioinformatics Notes</summary>
+        <ul>
+            <li><strong>DNA Helicase:</strong> Breaks hydrogen bonds to unwind the double helix into two single strands.</li>
+            <li><strong>DNA Primase:</strong> Initiates the addition of new nucleotides to build new strands.</li>
+            <li><strong>DNA Polymerase:</strong> Adds complementary nucleotides (A–T, C–G) and proofreads for errors as the new strand forms.</li>
+            <li><strong>DNA Ligase:</strong> Seals breaks in new DNA strands and repairs damage from radiation or toxic chemicals.</li>
+            <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Bioinformatics" target="_blank" rel="noopener noreferrer">Bioinformatics</a>:</strong> Combines molecular biology and computer science to store, organize, and analyze large genome and biological datasets.</li>
+        </ul>
+    </details>
+
+    <div class="codon-tool" id="codonTool">
+        <strong>Quick Codon Lookup (mRNA &rarr; Amino Acid)</strong>
+        <div class="codon-controls">
+            <label for="codonInput">mRNA Codon:</label>
+            <input type="text" id="codonInput" maxlength="3" placeholder="e.g. GUA, AUG, UAA" aria-label="mRNA Codon">
+            <button type="button" id="decodeBtn">Decode</button>
+        </div>
+        <div id="codonResult">Type a 3-letter mRNA codon using A, U, G, or C.</div>
+        <div class="codon-grid" id="commonCodons">
+            <div class="codon-box"><strong>AUG</strong><br>Start (Methionine)</div>
+            <div class="codon-box"><strong>GUA</strong><br>Valine (Anticodon: CAU)</div>
+            <div class="codon-box"><strong>AAG / AAA</strong><br>Lysine (Silent pair)</div>
+            <div class="codon-box"><strong>UAA, UAG, UGA</strong><br>Stop Codons</div>
+        </div>
+    </div>
 
     <!-- LESSON 1, PART 2 -->
-    <h2>Lesson 1, Part 2: Mutation – When DNA Changes</h2>
+    <h2 id="part2">Lesson 1, Part 2: Mutation – When DNA Changes</h2>
 
     <h3>2.1 Types of Genetic Mutations</h3>
-    <p>A <strong>mutation</strong> is a change in an organism's DNA sequence or chromosomes, occurring naturally during cell division or triggered by external factors[cite: 10, 16].</p>
+    <p>A <a class="wiki-link" href="https://en.wikipedia.org/wiki/Mutation" target="_blank" rel="noopener noreferrer"><strong>mutation</strong></a> is a change in an organism's DNA sequence or chromosomes, occurring naturally during cell division or triggered by external factors.</p>
 
     <h4>A. Mutations Based on Nucleotide Sequence (Gene Mutations)</h4>
     <ul>
-        <li><strong>Point Mutation (Microlesion):</strong> Addition or deletion of a single nucleotide pair[cite: 10].</li>
-        <li><strong>Frameshift Mutation:</strong> Insertion or deletion of multiple nucleotides that shifts the codon reading frame[cite: 10].</li>
-        <li><strong>Transverse Mutation:</strong> Replacement of a purine base with a pyrimidine base, or vice versa[cite: 10].</li>
-        <li><strong>Substitution Mutation:</strong> One base pair is replaced by another (e.g., in the hemoglobin gene causing sickle cell anemia), or causes no phenotype change (<strong>silent mutation</strong>)[cite: 10].</li>
+        <li><strong>Point Mutation (Microlesion):</strong> Addition or deletion of a single nucleotide pair.</li>
+        <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Frameshift_mutation" target="_blank" rel="noopener noreferrer">Frameshift Mutation</a>:</strong> Insertion or deletion of multiple nucleotides that shifts the reading frame.</li>
+        <li><strong>Transverse Mutation:</strong> Replacement of a purine with a pyrimidine or vice versa.</li>
+        <li><strong>Substitution Mutation:</strong> One base pair replaces another (e.g., in the hemoglobin gene linked to sickle cell anemia), or causes no phenotype change (<strong>silent mutation</strong>).</li>
     </ul>
+
+    <pre><code>/* Nucleotide Sequence Changes (Conceptual) */
+Original :  A T G  C A T  G G A
+Addition :  A T G  C A A  T G G  A ... (shifts reading frame)
+Deletion :  A T G  C A _  G G A
+Substit. :  A T G  C A G  G G A      (one base pair swapped)</code></pre>
 
     <h4>B. Mutations Based on Chromosome Structure</h4>
     <table>
@@ -144,63 +217,57 @@
         </thead>
         <tbody>
             <tr>
-                <td><strong>Deletion</strong>[cite: 11]</td>
-                <td>Loss of a DNA segment or whole chromosome segment[cite: 11].</td>
+                <td><strong>Deletion</strong></td>
+                <td>Loss of a DNA segment or whole chromosome segment.</td>
             </tr>
             <tr>
-                <td><strong>Duplication</strong>[cite: 11]</td>
-                <td>A DNA segment is copied twice in excess of the normal amount[cite: 11].</td>
+                <td><strong>Duplication</strong></td>
+                <td>A DNA segment is copied twice in excess of the normal amount.</td>
             </tr>
             <tr>
-                <td><strong>Inversion</strong>[cite: 11]</td>
-                <td>A chromosome/DNA segment breaks off and flips in the opposite direction[cite: 11].</td>
+                <td><strong>Inversion</strong></td>
+                <td>A chromosome/DNA segment breaks off and flips in the opposite direction.</td>
             </tr>
             <tr>
-                <td><strong>Translocation</strong>[cite: 11]</td>
-                <td>A chromosome/DNA segment moves or transfers to another nonhomologous chromosome[cite: 11].</td>
+                <td><strong>Translocation</strong></td>
+                <td>A chromosome/DNA segment moves or transfers to another nonhomologous chromosome.</td>
             </tr>
         </tbody>
     </table>
 
     <h4>C. Mutations Based on Chromosome Number</h4>
     <ul>
-        <li><strong>Euploidy vs. Aneuploidy:</strong> Errors during cell division (meiosis or mitosis) can alter the whole chromosome set (<strong>euploidy</strong>) or result in one extra or missing chromosome (<strong>aneuploidy</strong>)[cite: 11].</li>
-        <li><strong>Nondisjunction:</strong> The failure of homologous chromosomes to separate properly during cell division, leading to gametes with the wrong number of chromosomes[cite: 11].</li>
-        <li><strong>Common Examples of Aneuploidy:</strong>
+        <li><strong>Euploidy vs. <a class="wiki-link" href="https://en.wikipedia.org/wiki/Aneuploidy" target="_blank" rel="noopener noreferrer">Aneuploidy</a>:</strong> Cell division errors (meiosis or mitosis) can alter a whole genome (<strong>euploidy</strong>) or leave an extra or missing individual chromosome (<strong>aneuploidy</strong>).</li>
+        <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Nondisjunction" target="_blank" rel="noopener noreferrer">Nondisjunction</a>:</strong> Failure of homologous chromosomes to separate properly during cell division, producing gametes with an abnormal chromosome count.</li>
+        <li><strong>Aneuploidy Examples:</strong>
             <ul>
-                <li><strong>Down Syndrome (Trisomy 21):</strong> Three copies of chromosome 21 (<strong>47 chromosomes</strong> total, <code>2n = 47</code>), leading to distinct physical and intellectual developmental differences[cite: 11].</li>
-                <li><strong>Turner Syndrome:</strong> Females with only one X chromosome (<code>2n = 45</code>; 44 autosomes + X)[cite: 11].</li>
-                <li><strong>Klinefelter Syndrome:</strong> Males with an extra X chromosome (<code>2n = 47</code>; 44 autosomes + XXY)[cite: 11].</li>
-                <li><strong>Metafemale (Trisomy X):</strong> Females with three X chromosomes (<code>2n = 47</code>; 44 autosomes + XXX)[cite: 11].</li>
+                <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Down_syndrome" target="_blank" rel="noopener noreferrer">Down Syndrome</a> (Trisomy 21):</strong> Three copies of chromosome 21 (<strong>47 chromosomes</strong> total, <code>2n = 47</code>), resulting in physical and intellectual developmental differences.</li>
+                <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Turner_syndrome" target="_blank" rel="noopener noreferrer">Turner Syndrome</a>:</strong> Females with a single X chromosome (<code>2n = 45</code>; 44 autosomes + X).</li>
+                <li><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Klinefelter_syndrome" target="_blank" rel="noopener noreferrer">Klinefelter Syndrome</a>:</strong> Males with an extra X chromosome (<code>2n = 47</code>; 44 autosomes + XXY).</li>
+                <li><strong>Metafemale (Trisomy X):</strong> Females with three X chromosomes (<code>2n = 47</code>; 44 autosomes + XXX).</li>
             </ul>
         </li>
     </ul>
 
     <h3>2.2 Causes of Mutation (Mutagens)</h3>
-    <p>While some mutations happen spontaneously during replication, many are triggered by external environmental agents called <strong>mutagens</strong>[cite: 12]:</p>
+    <p>Mutations may occur spontaneously during replication or be triggered by external environmental agents called <a class="wiki-link" href="https://en.wikipedia.org/wiki/Mutagen" target="_blank" rel="noopener noreferrer"><strong>mutagens</strong></a>:</p>
     <ul>
-        <li><strong>Radiation:</strong> High-energy ionizing radiation can break DNA strands or alter bases—including <strong>UV rays</strong> from sunlight (linked to skin cancer), <strong>X-rays</strong> (safe in small medical doses, harmful with prolonged/repeated exposure), and nuclear disaster radiation (e.g., <strong>Chernobyl</strong> and <strong>Fukushima</strong>)[cite: 12].</li>
-        <li><strong>Chemicals:</strong> Everyday toxic substances that alter genes—including <strong>cigarette or vape smoke</strong> (over 60 known mutagens linked to lung cancer), agricultural <strong>pesticides and herbicides</strong>, and heavy metals (<strong>lead, arsenic, mercury, cadmium</strong>) from mining, industrial waste, or polluted water[cite: 12].</li>
-        <li><strong>Infectious Agents:</strong> Viruses, bacteria, and parasites that interfere with host DNA or cause chronic inflammation—such as <strong>human papillomavirus (HPV)</strong> linked to cervical cancer and <strong>hepatitis B virus</strong> linked to liver cancer[cite: 12].</li>
+        <li><strong>Radiation:</strong> High-energy ionizing radiation can break DNA strands or alter bases—including <strong>UV rays</strong> from sunlight (linked to skin cancer), <strong>X-rays</strong> (safe in small medical doses, harmful with prolonged or repeated exposure), and radiation from nuclear accidents such as <strong>Chernobyl</strong> and <strong>Fukushima</strong>.</li>
+        <li><strong>Chemicals:</strong> Toxic everyday substances that alter genes—including <strong>cigarette or vape smoke</strong> (over 60 known mutagens linked to lung cancer), agricultural <strong>pesticides and herbicides</strong>, and heavy metals (<strong>lead, arsenic, mercury, cadmium</strong>) from mining, industrial waste, or river pollution.</li>
+        <li><strong>Infectious Agents:</strong> Viruses, bacteria, and parasites that interfere with genetic material or cause chronic inflammation—such as <strong>human papillomavirus (HPV)</strong> linked to cervical cancer and <strong>hepatitis B virus</strong> linked to liver cancer.</li>
     </ul>
 
     <!-- LESSON 1, PART 3 -->
-    <h2>Lesson 1, Part 3: Effects of Mutation on Organisms and Populations</h2>
+    <h2 id="part3">Lesson 1, Part 3: Effects of Mutation on Organisms and Populations</h2>
 
     <h3>3.1 Beneficial, Harmful, and Neutral Mutations</h3>
     <ul>
-        <li><strong>Beneficial Mutations:</strong> Help organisms adapt better, survive, reproduce, or resist diseases, spreading through populations via <strong>natural selection</strong>[cite: 13]:
+        <li><strong>Beneficial Mutations:</strong> Improve adaptation, survival, reproduction, or disease resistance and can become common through <a class="wiki-link" href="https://en.wikipedia.org/wiki/Natural_selection" target="_blank" rel="noopener noreferrer"><strong>natural selection</strong></a>—such as <strong>lactose tolerance</strong> in some adults, the <strong>CCR5-delta32</strong> mutation (linked to <strong>HIV</strong> resistance and atherosclerosis resistance), and <strong>high-altitude adaptations</strong> in the <strong>Andes Mountains</strong> and <strong>Tibetan Plateau</strong> (higher oxygen-carrying capacity and hypoxia blood-pressure regulation).</li>
+        <li><strong>Harmful Mutations:</strong> Damage specific genes and cause <strong>genetic disorders</strong>:
             <ul>
-                <li><strong>Lactose Tolerance:</strong> Allows adults to digest milk, providing a survival advantage in early farming communities[cite: 13].</li>
-                <li><strong>CCR5-delta32 Mutation:</strong> Makes it harder for <strong>HIV</strong> to infect immune cells and offers resistance to atherosclerosis[cite: 13].</li>
-                <li><strong>High-Altitude Adaptations:</strong> Mutations in populations living in the <strong>Andes Mountains</strong> and <strong>Tibetan Plateau</strong> boost oxygen-carrying capacity and regulate blood pressure in low-oxygen (hypoxic) environments[cite: 13].</li>
-            </ul>
-        </li>
-        <li><strong>Harmful Mutations:</strong> Damage specific genes and lead to <strong>genetic disorders</strong>[cite: 13]:
-            <ul>
-                <li><strong>Heritable Genetic Disorders:</strong> Occur in <strong>germ line (sex) cells</strong> and are passed from parents to offspring[cite: 13].</li>
-                <li><strong>Nonheritable Genetic Disorders:</strong> Occur in <strong>somatic (body) cells</strong> and cannot be inherited by offspring[cite: 13].</li>
-                <li>Disorders may come from a single gene mutation or be <strong>multifactorial/polygenic</strong> (multiple genes combined with lifestyle and environment)[cite: 14].</li>
+                <li><strong>Heritable Disorders:</strong> Arise in <strong>germ line (sex) cells</strong> and pass from parents to offspring.</li>
+                <li><strong>Nonheritable Disorders:</strong> Arise in <strong>somatic (body) cells</strong> and are not inherited by offspring.</li>
+                <li>Disorders can come from a single gene mutation or be <strong>multifactorial/polygenic</strong> (multiple genes interacting with lifestyle and environment).</li>
             </ul>
         </li>
     </ul>
@@ -215,67 +282,113 @@
         </thead>
         <tbody>
             <tr>
-                <td><strong>Tay-Sachs Disease</strong>[cite: 14]</td>
-                <td>Autosomal recessive defect in an enzyme gene causing abnormal fatty buildup in nerve cells[cite: 14]</td>
-                <td>Rare, fatal progressive nerve deterioration in brain and spinal cord; muscle weakness, speech/motor/cognitive decline in early childhood[cite: 14]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Tay%E2%80%93Sachs_disease" target="_blank" rel="noopener noreferrer">Tay-Sachs Disease</a></strong></td>
+                <td>Autosomal recessive defect in an enzyme gene causing fatty buildup in nerve cells</td>
+                <td>Rare, fatal progressive nerve deterioration in brain and spinal cord; muscle weakness, speech/motor/cognitive decline in early childhood</td>
             </tr>
             <tr>
-                <td><strong>Phenylketonuria (PKU)</strong>[cite: 14]</td>
-                <td>Autosomal recessive mutation in the <strong>PAH gene</strong> (chromosome 12) preventing breakdown of phenylalanine into tyrosine[cite: 14]</td>
-                <td>Toxic phenylalanine buildup damages brain neurons; causes intellectual disability if untreated, stunted growth, epilepsy, skin rash, mouselike odor[cite: 14]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Phenylketonuria" target="_blank" rel="noopener noreferrer">Phenylketonuria (PKU)</a></strong></td>
+                <td>Autosomal recessive mutation in the <strong>PAH gene</strong> (chromosome 12) preventing phenylalanine breakdown into tyrosine</td>
+                <td>High phenylalanine damages brain neurons; causes intellectual disability if untreated, stunted growth, epilepsy, skin rash, mouselike odor</td>
             </tr>
             <tr>
-                <td><strong>Hemophilia (A &amp; B)</strong>[cite: 14]</td>
-                <td>Mutations in blood-clotting genes located on the <strong>X chromosome</strong>[cite: 14]</td>
-                <td>Prolonged bleeding after cuts or injuries and dangerous internal bleeding that can damage organs and tissues[cite: 14]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Haemophilia" target="_blank" rel="noopener noreferrer">Hemophilia (A &amp; B)</a></strong></td>
+                <td>Mutations in clotting genes on the <strong>X chromosome</strong> impairing blood clotting</td>
+                <td>Prolonged bleeding after cuts/injuries and internal bleeding that can damage organs and tissues</td>
             </tr>
             <tr>
-                <td><strong>Sickle Cell Anemia (SCA)</strong>[cite: 14]</td>
-                <td>Point mutation in the <strong>hemoglobin gene</strong> (chromosome 11) replacing glutamic acid with <strong>valine</strong> in &beta;-globin[cite: 14]</td>
-                <td>Red blood cells become sickle- or crescent-shaped and block blood flow, causing pain episodes (arms, legs, chest, abdomen) and frequent infections[cite: 14]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Sickle_cell_disease" target="_blank" rel="noopener noreferrer">Sickle Cell Anemia (SCA)</a></strong></td>
+                <td>Point mutation in the <strong>hemoglobin gene</strong> (chromosome 11) replacing glutamic acid with <strong>valine</strong> in &beta;-globin</td>
+                <td>Sickle/crescent red blood cells block blood flow, causing pain episodes (arms, legs, chest, abdomen) and recurrent infections</td>
             </tr>
             <tr>
-                <td><strong>Cystic Fibrosis (CF)</strong>[cite: 14]</td>
-                <td>Mutation in a specific gene on <strong>chromosome 7</strong> disrupting chloride and sodium transport across epithelium[cite: 14]</td>
-                <td>Thick, sticky mucus clogs lungs, pancreas, liver, and intestines; chronic cough with phlegm, lung infections, weight loss, bowel issues, salty sweat[cite: 14]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Cystic_fibrosis" target="_blank" rel="noopener noreferrer">Cystic Fibrosis (CF)</a></strong></td>
+                <td>Mutation in a specific gene on <strong>chromosome 7</strong> disrupting chloride and sodium transport across epithelium</td>
+                <td>Thick mucus clogs lungs, pancreas, liver, and intestines; chronic cough with phlegm, frequent lung infections, weight loss, bowel issues, salty sweat</td>
             </tr>
             <tr>
-                <td><strong>Cri-du-chat Syndrome</strong>[cite: 15]</td>
-                <td>Deletion of a portion of <strong>chromosome 5</strong> ("cat's cry syndrome")[cite: 15]</td>
-                <td>Low birth weight, poor growth, severe cognitive/speech/motor delays, and behavioral challenges[cite: 15]</td>
+                <td><strong><a class="wiki-link" href="https://en.wikipedia.org/wiki/Cri_du_chat_syndrome" target="_blank" rel="noopener noreferrer">Cri-du-chat Syndrome</a></strong></td>
+                <td>Deletion of a portion of <strong>chromosome 5</strong> ("cat's cry syndrome")</td>
+                <td>Low birth weight, poor growth, severe cognitive/speech/motor delays, and behavioral problems</td>
             </tr>
         </tbody>
     </table>
 
-    <ul>
-        <li><strong>Neutral &amp; Silent Mutations:</strong>
-            <ul>
-                <li><strong>Neutral Mutations:</strong> Occur mostly in noncoding DNA regions and have no noticeable effect on protein production or the organism[cite: 15].</li>
-                <li><strong>Silent Mutations:</strong> Change a DNA base without changing the resulting amino acid because the genetic code is redundant (e.g., changing mRNA codon <strong>AAG</strong> to <strong>AAA</strong> still codes for <strong>lysine</strong>)[cite: 15].</li>
-            </ul>
-        </li>
-    </ul>
+    <details>
+        <summary>Expand: Quick Comparison of Heritable vs. Nonheritable &amp; Neutral/Silent Mutations</summary>
+        <ul>
+            <li><strong>Germ Line vs. Somatic:</strong> Germ line mutations occur in sex cells and can be passed to offspring; somatic mutations occur in body cells and are not passed down.</li>
+            <li><strong>Neutral Mutations:</strong> Often happen in noncoding DNA regions and have no noticeable effect on protein production or the organism.</li>
+            <li><strong>Silent Mutations:</strong> Change a base without altering the amino acid because the genetic code is redundant (for example, changing mRNA codon <strong>AAG</strong> to <strong>AAA</strong> still codes for <strong>lysine</strong>).</li>
+        </ul>
+    </details>
 
     <h3>3.2 Mutations in Populations</h3>
     <ul>
-        <li><strong>Evolution &amp; Genetic Diversity:</strong> Over generations, inherited mutations increase <strong>genetic variation</strong>, generate new adaptations, cause genetic disorders, and drive species evolution[cite: 15, 16].</li>
-        <li><strong>Context Matters (Environment &amp; Organism):</strong> A single mutation can be beneficial to one organism yet harmful to another—for example, <strong>antibiotic resistance</strong> helps bacteria survive antibiotic medication, but makes infections much harder to treat in human patients[cite: 15].</li>
+        <li><strong>Evolution &amp; <a class="wiki-link" href="https://en.wikipedia.org/wiki/Genetic_diversity" target="_blank" rel="noopener noreferrer">Genetic Variation</a>:</strong> Over generations, inherited mutations increase <strong>genetic variation</strong>, generate new traits or adaptations, cause genetic disorders, and drive species evolution.</li>
+        <li><strong>Environmental Context:</strong> Whether a mutation is helpful or harmful depends on the organism and environment—for example, <strong>antibiotic resistance</strong> helps bacteria survive antibiotics, but makes bacterial infections harder to treat in patients.</li>
     </ul>
 
     <blockquote>
         <strong>Chapter Key Terms Summary:</strong><br>
-        <strong>Part 1:</strong> DNA, nitrogenous bases, gene, chromosome, central dogma, replication, transcription, translation[cite: 16].<br>
-        <strong>Part 2:</strong> mutation, point mutation, chromosomal mutation, mutagen, radiation, chemical mutagen, infectious agent[cite: 16].<br>
-        <strong>Part 3:</strong> beneficial mutation, harmful mutation, neutral mutation, genetic variation[cite: 16].
+        <strong>Part 1:</strong> DNA, nitrogenous bases, gene, chromosome, central dogma, replication, transcription, translation.<br>
+        <strong>Part 2:</strong> mutation, point mutation, chromosomal mutation, mutagen, radiation, chemical mutagen, infectious agent.<br>
+        <strong>Part 3:</strong> beneficial mutation, harmful mutation, neutral mutation, genetic variation.
     </blockquote>
 
     <footer>
-        <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
+        <a href="menu.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+(function () {
+    const codonTable = {
+        UUU: "Phenylalanine", UUC: "Phenylalanine",
+        UUA: "Leucine", UUG: "Leucine", CUU: "Leucine", CUC: "Leucine", CUA: "Leucine", CUG: "Leucine",
+        AUU: "Isoleucine", AUC: "Isoleucine", AUA: "Isoleucine",
+        AUG: "Methionine (Start codon)",
+        GUU: "Valine", GUC: "Valine", GUA: "Valine", GUG: "Valine",
+        UCU: "Serine", UCC: "Serine", UCA: "Serine", UCG: "Serine", AGU: "Serine", AGC: "Serine",
+        CCU: "Proline", CCC: "Proline", CCA: "Proline", CCG: "Proline",
+        ACU: "Threonine", ACC: "Threonine", ACA: "Threonine", ACG: "Threonine",
+        GCU: "Alanine", GCC: "Alanine", GCA: "Alanine", GCG: "Alanine",
+        UAU: "Tyrosine", UAC: "Tyrosine",
+        UAA: "Stop codon", UAG: "Stop codon", UGA: "Stop codon",
+        CAU: "Histidine", CAC: "Histidine",
+        CAA: "Glutamine", CAG: "Glutamine",
+        AAU: "Asparagine", AAC: "Asparagine",
+        AAA: "Lysine", AAG: "Lysine",
+        GAU: "Aspartic acid", GAC: "Aspartic acid",
+        GAA: "Glutamic acid", GAG: "Glutamic acid",
+        UGU: "Cysteine", UGC: "Cysteine",
+        UGG: "Tryptophan",
+        CGU: "Arginine", CGC: "Arginine", CGA: "Arginine", CGG: "Arginine", AGA: "Arginine", AGG: "Arginine",
+        GGU: "Glycine", GGC: "Glycine", GGA: "Glycine", GGG: "Glycine"
+    };
+    const complementMap = { A: "U", U: "A", G: "C", C: "G" };
+
+    const inputEl = document.getElementById("codonInput");
+    const btnEl = document.getElementById("decodeBtn");
+    const resultEl = document.getElementById("codonResult");
+
+    function decodeCodon() {
+        const raw = (inputEl.value || "").trim().toUpperCase().replace(/T/g, "U");
+        if (!/^[AUGC]{3}$/.test(raw)) {
+            resultEl.textContent = "Enter a valid 3-base mRNA codon using A, U, G, or C.";
+            return;
+        }
+        const aminoAcid = codonTable[raw];
+        const anticodon = raw.split("").map((b) => complementMap[b]).join("");
+        resultEl.innerHTML = `<strong>mRNA Codon:</strong> ${raw} &rarr; <strong>tRNA Anticodon:</strong> ${anticodon} &rarr; <strong>Result:</strong> ${aminoAcid}`;
+    }
+
+    btnEl.addEventListener("click", decodeCodon);
+    inputEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") decodeCodon();
+    });
+})();
+</script>
 <script src="theme.js"></script>
-<script src="chat-config.js"></script>
-<script src="chat.js"></script>
 </body>
 </html>
