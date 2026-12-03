@@ -6,13 +6,65 @@
     <title>Aralin Panlipunan 9</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <style>
+        .chamfer-window {
+            clip-path: polygon(
+                18px 0, calc(100% - 18px) 0,
+                100% 18px, 100% calc(100% - 18px),
+                calc(100% - 18px) 100%, 18px 100%,
+                0 calc(100% - 18px), 0 18px
+            );
+        }
+        .quiz-top-alert {
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            border-left: 4px solid currentColor;
+            background: rgba(128, 128, 128, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .quiz-top-alert p {
+            margin: 0;
+            flex: 1 1 260px;
+        }
+        .reviewer-window {
+            margin-top: 28px;
+            padding: 24px;
+            border: 1px solid currentColor;
+            scroll-margin-top: 24px;
+        }
+        .btn-quiz-alert {
+            padding: 10px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            clip-path: polygon(
+                8px 0, calc(100% - 8px) 0,
+                100% 8px, 100% calc(100% - 8px),
+                calc(100% - 8px) 100%, 8px 100%,
+                0 calc(100% - 8px), 0 8px
+            );
+        }
+    </style>
 </head>
 <body data-subject="ap">
 
-<div class="container">
+<div class="container chamfer-window">
     <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <h1>Aralin Panlipunan 9 – Kabanata 9, Kabanata 10, at Kabanata 11</h1>
+    <!-- TOP QUIZ ALERT BANNER WITH SMOOTH TWEEN SCROLL TO REVIEWER -->
+    <div class="quiz-top-alert chamfer-window" role="alert">
+        <p data-en="<strong>Quiz Alert:</strong> There will be a quiz on Kabanata 12—<strong>only up to Hyperinflation</strong>. <em>Dahilan ng Implasyon</em> (Causes of Inflation) is <strong>not included</strong>.">
+            <strong>Quiz Alert:</strong> Magkakaroon ng quiz tungkol sa Kabanata 12 reviewer—<strong>hanggang Hyperinflation lamang</strong> at <strong>hindi kasama</strong> ang <em>Dahilan ng Implasyon</em>[cite: 48, 51, 55].
+        </p>
+        <button type="button" class="btn-quiz-alert" id="btn-jump-reviewer">
+            Go to Reviewer &rarr;
+        </button>
+    </div>
+
+    <h1>Aralin Panlipunan 9 – Kabanata 9, Kabanata 10, Kabanata 11, at Kabanata 12</h1>
 
     <!-- KABANATA 9 -->
     <h2>Kabanata 9: Paikot na Daloy ng Ekonomiya</h2>
@@ -24,10 +76,10 @@
             <strong>Halintulad sa Sirkulasyon ng Dugo:</strong> Dumadaloy ang dugo upang magbigay ng sustansiya sa katawan; sa ekonomiya, tuloy-tuloy na umiikot ang salapi o pera, produkto, at serbisyo upang buhayin ang lipunan[cite: 12].
         </li>
         <li data-en="<strong>Cycle of Income and Spending:</strong> When a worker receives a wage, they buy goods and services. What they spend goes back to businesses as income, and businesses use it again to pay wages.">
-            <strong>Pag-ikot ng Kita at Gastos:</strong> Kapag tumatanggap ng sahod ang manggagawa, bumibili siya ng produkto at serbisyo[cite: 12]. Ang ginastos niya ay bumabalik sa negosyo bilang kita, at muling ginagamit ng negosyo upang magbayad ng sahod[cite: 12].
+            <strong>Pag-ikot ng Kita at Gastos:</strong> Kapag tumatanggap ng sahod ang manggagawa, bumibili siya ng produkto at serbisyo. Ang ginastos niya ay bumabalik sa negosyo bilang kita, at muling ginagamit ng negosyo upang magbayad ng sahod[cite: 12].
         </li>
         <li data-en="<strong>One's Spending, Another's Income:</strong> One sector's spending becomes another's income. Balanced interaction among households, businesses, and government is critical for growth and development.">
-            <strong>Paggasta ng Isa, Kita ng Iba:</strong> Ang paggasta ng isang sektor ay nagiging kita ng iba[cite: 12]. Kritikal ang balanseng interaksiyon ng sambahayan, negosyo, at pamahalaan para sa paglago at kaunlaran[cite: 12].
+            <strong>Paggasta ng Isa, Kita ng Iba:</strong> Ang paggasta ng isang sektor ay nagiging kita ng iba. Kritikal ang balanseng interaksiyon ng sambahayan, negosyo, at pamahalaan para sa paglago at kaunlaran[cite: 12].
         </li>
     </ul>
 
@@ -74,10 +126,10 @@
     <h4>Ugnayan ng Sambahayan at Bahay-Kalakal</h4>
     <ul>
         <li data-en="<strong>Household:</strong> Source of the factors of production (land, labor, capital, and entrepreneurship). Earns income from payments made by firms.">
-            <strong>Sambahayan:</strong> Pinagmumulan ng mga salik ng produksiyon (lupa, paggawa, kapital, at entreprenyur)[cite: 13]. Kumikita mula sa kabayaran ng bahay-kalakal[cite: 13].
+            <strong>Sambahayan:</strong> Pinagmumulan ng mga salik ng produksiyon (lupa, paggawa, kapital, at entreprenyur). Kumikita mula sa kabayaran ng bahay-kalakal[cite: 13].
         </li>
         <li data-en="<strong>Firm:</strong> Produces or creates goods and services for households. Obtains and pays for factors of production from households, treating them as production expenses.">
-            <strong>Bahay-kalakal:</strong> Gumagawa o lumilikha ng mga produkto at serbisyo para sa sambahayan[cite: 13]. Kinukuha at binabayaran ang mga salik ng produksiyon mula sa sambahayan, at itinuturing itong gastos sa produksiyon[cite: 13].
+            <strong>Bahay-kalakal:</strong> Gumagawa o lumilikha ng mga produkto at serbisyo para sa sambahayan. Kinukuha at binabayaran ang mga salik ng produksiyon mula sa sambahayan, at itinuturing itong gastos sa produksiyon[cite: 13].
         </li>
         <li data-en="<strong>Interdependence:</strong> Firms cannot produce goods without factors of production from households, and households have no goods to buy without firms.">
             <strong>Interdependence (Pag-asa sa Isa't Isa):</strong> Hindi makalilikha ng produkto ang bahay-kalakal kung walang salik ng produksiyon mula sa sambahayan, at walang produktong mabibili ang sambahayan kung walang bahay-kalakal[cite: 14].
@@ -204,16 +256,16 @@
     <h4>Sampung Kahalagahan</h4>
     <ol>
         <li data-en="<strong>Household and Firm Relationship:</strong> Households provide labor; firms produce goods and services and pay wages, which are used again to buy goods and services. <em>Example:</em> Due to lower inflation in 2025, Filipino families had greater capacity to buy food and basic goods, boosting market and business income.">
-            <strong>Ugnayan ng sambahayan at bahay-kalakal:</strong> Nagbibigay ng paggawa ang sambahayan; lumilikha ng produkto at serbisyo at nagbibigay ng sahod ang bahay-kalakal, na ginagamit muli pambili ng produkto at serbisyo[cite: 18]. <em>Halimbawa:</em> Dahil sa pagbaba ng antas ng implasyon noong 2025, tumaas ang kakayahan ng mga pamilyang Pilipino na bumili ng pagkain at pangunahing bilihin, kaya lumakas ang kita ng mga pamilihan at negosyo[cite: 18, 19].
+            <strong>Ugnayan ng sambahayan at bahay-kalakal:</strong> Nagbibigay ng paggawa ang sambahayan; lumilikha ng produkto at serbisyo at nagbibigay ng sahod ang bahay-kalakal, na ginagamit muli pambili ng produkto at serbisyo. <em>Halimbawa:</em> Dahil sa pagbaba ng antas ng implasyon noong 2025, tumaas ang kakayahan ng mga pamilyang Pilipino na bumili ng pagkain at pangunahing bilihin, kaya lumakas ang kita ng mga pamilihan at negosyo[cite: 18, 19].
         </li>
         <li data-en="<strong>Flow of Income and Spending:</strong> Household income becomes business spending, and business income becomes capital for new production. <em>Example:</em> <em>Online spending</em> grew as more people used e-commerce like Shopee and Lazada, creating more jobs in logistics and <em>delivery services</em>.">
-            <strong>Daloy ng kita at gastos:</strong> Nagiging gastusin sa negosyo ang kita ng sambahayan, at nagiging puhunan para sa bagong produksiyon ang kita ng negosyo[cite: 19]. <em>Halimbawa:</em> Lumakas ang <em>online spending</em> sa pagdami ng gumagamit ng e-commerce tulad ng Shopee at Lazada, na nagbunga ng mas maraming trabaho sa logistik at <em>delivery service</em>[cite: 19].
+            <strong>Daloy ng kita at gastos:</strong> Nagiging gastusin sa negosyo ang kita ng sambahayan, at nagiging puhunan para sa bagong produksiyon ang kita ng negosyo. <em>Halimbawa:</em> Lumakas ang <em>online spending</em> sa pagdami ng gumagamit ng e-commerce tulad ng Shopee at Lazada, na nagbunga ng mas maraming trabaho sa logistik at <em>delivery service</em>[cite: 19].
         </li>
         <li data-en="<strong>Role of Government and Finance:</strong> The government participates through taxes and public services, while banks issue loans for businesses and consumers. <em>Example:</em> The <em>Build Better More (BBM)</em> program such as <em>railways</em> and <em>airport expansion</em>, funded by taxes and debt, creates thousands of jobs for households.">
-            <strong>Papel ng pamahalaan at pananalapi:</strong> Nakikilahok ang pamahalaan sa pamamagitan ng buwis at serbisyong pampubliko, habang naglalabas ng pautang ang mga bangko para sa negosyo at konsiyumer[cite: 19]. <em>Halimbawa:</em> Ang programang <em>Build Better More (BBM)</em> gaya ng riles ng tren (<em>railways</em>) at <em>airport expansion</em> na pinopondohan mula sa buwis at utang ngunit lumilikha ng libo-libong trabaho para sa sambahayan[cite: 19].
+            <strong>Papel ng pamahalaan at pananalapi:</strong> Nakikilahok ang pamahalaan sa pamamagitan ng buwis at serbisyong pampubliko, habang naglalabas ng pautang ang mga bangko para sa negosyo at konsiyumer. <em>Halimbawa:</em> Ang programang <em>Build Better More (BBM)</em> gaya ng riles ng tren (<em>railways</em>) at <em>airport expansion</em> na pinopondohan mula sa buwis at utang ngunit lumilikha ng libo-libong trabaho para sa sambahayan[cite: 19].
         </li>
         <li data-en="<strong>Link to the Global Economy:</strong> The external sector adds income through exports, imports, and OFW <em>remittances</em>. <em>Example:</em> Growth in Philippine <em>semiconductor</em> exports driven by <em>global demand</em> for AI and electronics, plus high <em>remittances</em> from OFWs in the Middle East and Europe directly boosting family spending in the Philippines.">
-            <strong>Ugnayan sa pandaigdigang ekonomiya:</strong> Nakadaragdag ng kita ang panlabas na sektor sa pamamagitan ng eksport, import, at <em>remittance</em> mula sa mga OFW[cite: 19]. <em>Halimbawa:</em> Paglakas ng eksport ng <em>semiconductor</em> ng Pilipinas dahil sa <em>global demand</em> para sa AI at produktong elektroniko, at mataas na <em>remittance</em> mula sa mga OFW sa Middle East at Europa na direktang nakadaragdag sa panggastos ng kanilang pamilya sa Pilipinas[cite: 19].
+            <strong>Ugnayan sa pandaigdigang ekonomiya:</strong> Nakadaragdag ng kita ang panlabas na sektor sa pamamagitan ng eksport, import, at <em>remittance</em> mula sa mga OFW. <em>Halimbawa:</em> Paglakas ng eksport ng <em>semiconductor</em> ng Pilipinas dahil sa <em>global demand</em> para sa AI at produktong elektroniko, at mataas na <em>remittance</em> mula sa mga OFW sa Middle East at Europa na direktang nakadaragdag sa panggastos ng kanilang pamilya sa Pilipinas[cite: 19].
         </li>
         <li data-en="<strong>Basis for Government Decision-Making:</strong> The government can use these models to see which part of the economy is weakening or needs support (e.g., household aid, business subsidies, or agricultural loans).">
             <strong>Nagiging batayan sa pagpapasiya ng pamahalaan:</strong> Nagagamit ng pamahalaan ang mga modelo upang makita kung aling bahagi ng ekonomiya ang humihina o nangangailangan ng suporta (halimbawa: ayuda sa sambahayan, subsidyo sa negosyo, o pautang sa agrikultura)[cite: 19].
@@ -236,7 +288,7 @@
     </ol>
 
     <blockquote data-en="<strong>Remember:</strong> The circular flow of the economy is a living cycle comparable to blood circulation. When all sectors actively participate and balance, connection, and cooperation are maintained, the economy becomes vibrant, stable, and continuously developing.">
-        <strong>Pakatandaan Mo:</strong> Ang paikot na daloy ng ekonomiya ay isang buhay na siklo na maihahalintulad sa sirkulasyon ng dugo[cite: 20, 21]. Kapag aktibong nakikilahok ang lahat ng sektor at napapanatili ang balanse, pagkakaugnay, at kooperasyon, nagiging masigla, matatag, at patuloy na umuunlad ang ekonomiya[cite: 20, 21].
+        <strong>Pakatandaan Mo:</strong> Ang paikot na daloy ng ekonomiya ay isang buhay na siklo na maihahalintulad sa sirkulasyon ng dugo. Kapag aktibong nakikilahok ang lahat ng sektor at napapanatili ang balanse, pagkakaugnay, at kooperasyon, nagiging masigla, matatag, at patuloy na umuunlad ang ekonomiya[cite: 20, 21].
     </blockquote>
 
     <!-- KABANATA 10 -->
@@ -319,7 +371,7 @@
             <strong>Kabuoang Pinal na Pagkonsumo ng Pamahalaan (Gross Final Government Consumption Expenditure):</strong> Kabuoang halagang ginamit ng lahat ng bahagi ng pamahalaan sa pagbili ng mga pinal na produkto sa loob ng isang taon; may halos 12–15% ambag sa GDP at GNI mula 2022 hanggang unang kuwarter ng 2025[cite: 29, 33].
         </li>
         <li data-en="<strong>Net Export (Balance of Trade):</strong> Total export value minus total import value. Negative when imports exceed exports (often negative for the Philippines), and positive when exports exceed imports.">
-            <strong>Neto ng Export (Net Export = Kabuoang Halaga ng Export &minus; Kabuoang Halaga ng Import):</strong> Balanse ng halaga ng iniluluwas (<em>export</em>) at inaangkat (<em>import</em>), tinatawag ding <em>balance of trade</em>[cite: 29, 33]. Negatibo kapag mas maliit ang export kaysa import (madalas negatibo sa Pilipinas), at positibo kapag mas malaki ang export kaysa import[cite: 33].
+            <strong>Neto ng Export (Net Export = Kabuoang Halaga ng Export &minus; Kabuoang Halaga ng Import):</strong> Balanse ng halaga ng iniluluwas (<em>export</em>) at inaangkat (<em>import</em>), tinatawag ding <em>balance of trade</em>. Negatibo kapag mas maliit ang export kaysa import (madalas negatibo sa Pilipinas), at positibo kapag mas malaki ang export kaysa import[cite: 29, 33].
         </li>
     </ul>
 
@@ -329,13 +381,13 @@
             <strong>Pormula ng GDP:</strong> $\\text{GDP} = C + G + I + (X - M)$, kung saan ang $C$ ay pinal na pagkonsumo ng sambahayan, $G$ ay pinal na pagkonsumo ng pamahalaan, $I$ ay kabuoang domestikong pamumuhunan, at $X - M$ ay <em>net export</em>[cite: 34].
         </li>
         <li data-en="<strong>GNI Formula:</strong> $\\text{GNI} = C + G + I + (X - M) + \\text{Net Factor Income from Abroad}$ (also $\\text{GDP} + \\text{Net Primary/Factor Income from Abroad}$). In the textbook's sample (in million PHP): $C = 20,945,342$, $G = 3,780,554$, $I = 5,998,225$, $(X - M) = -4,200,452$ (exports $6,450,358$ minus imports $10,650,810$), giving $\\text{GDP} = 26,523,669$ million PHP (textbook print shows $30,724,121$ where $(X-M)$ is listed as $4,200,452$), plus Net Primary Income from Abroad ($3,425,885$ million PHP) = $34,150,006$ million PHP in the sample.">
-            <strong>Pormula ng GNI:</strong> $\\text{GNI} = C + G + I + (X - M) + \\text{Net Factor Income from Abroad}$ (o $\\text{GDP} + \\text{Net Primary/Factor Income from Abroad}$)[cite: 34, 36]. Sa halimbawa sa aklat (sa milyong PHP), kasama ang $C = 20,945,342$, $G = 3,780,554$, $I = 5,998,225$, exports na $6,450,358$, imports na $10,650,810$, at Net Primary Income from Abroad na $3,425,885$ (may nakalimbag na $\\text{GDP} = 30,724,121$ at $\\text{GNI} = 34,150,006$ sa halimbawa ng aklat)[cite: 34].
+            <strong>Pormula ng GNI:</strong> $\\text{GNI} = C + G + I + (X - M) + \\text{Net Factor Income from Abroad}$ (o $\\text{GDP} + \\text{Net Primary/Factor Income from Abroad}$). Sa halimbawa sa aklat (sa milyong PHP), kasama ang $C = 20,945,342$, $G = 3,780,554$, $I = 5,998,225$, exports na $6,450,358$, imports na $10,650,810$, at Net Primary Income from Abroad na $3,425,885$ (may nakalimbag na $\\text{GDP} = 30,724,121$ at $\\text{GNI} = 34,150,006$ sa halimbawa ng aklat)[cite: 34, 36].
         </li>
         <li data-en="<strong>1. Production Approach (Pamamaraang Batay sa Produksiyon):</strong> Measures GNI from total goods and services produced in a year by adding Net Factor Income from Abroad (NFIA—difference between income of Filipinos/firms abroad and foreigners in the Philippines) to GDP: $\\text{GNI} = \\text{GDP} + \\text{NFIA}$ (e.g., $\\text{PHP 25 trilyon} + \\text{PHP 2 trilyon} = \\text{PHP 27 trilyon}$).">
             <strong>1. Pamamaraang Batay sa Produksiyon (Production Approach):</strong> Sinusukat ang GNI mula sa kabuoang halaga ng nalikhang produkto at serbisyo sa pamamagitan ng $\\text{GNI} = \\text{GDP} + \\text{Net Factor Income from Abroad (NFIA)}$ (pagkakaiba ng kita ng mga Pilipino/negosyo sa ibang bansa at kita ng dayuhan sa bansa; halimbawa: $\\text{PHP 25 trilyon} + \\text{PHP 2 trilyon} = \\text{PHP 27 trilyon}$)[cite: 36].
         </li>
         <li data-en="<strong>2. Income Approach (Pamamaraang Batay sa Kita):</strong> Measures GNI from income of citizens and businesses locally and abroad: $\\text{GNI} = \\text{Sahod} + \\text{Renta} + \\text{Interes} + \\text{Tubo} + \\text{Indirect Taxes} + \\text{Depreciation} + \\text{NFIA}$. Includes indirect taxes (such as VAT or taxes on alcohol and tobacco) and depreciation (loss of value of machinery, buildings, or equipment over time; e.g., $15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = \\text{PHP 26 trilyon}$).">
-            <strong>2. Pamamaraang Batay sa Kita (Income Approach):</strong> Sinusukat ang GNI batay sa kita ng mga mamamayan at negosyo sa loob at labas ng bansa: $\\text{GNI} = \\text{Sahod} + \\text{Renta} + \\text{Interes} + \\text{Tubo} + \\text{Indirect Taxes} + \\text{Depreciation} + \\text{NFIA}$[cite: 36, 37]. Kasama ang <em>indirect taxes</em> (gaya ng VAT o buwis sa alak at sigarilyo) at <em>depreciation</em> (pagbaba ng halaga ng makinarya, gusali, o kagamitan sa paglipas ng panahon; halimbawa: $15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = \\text{PHP 26 trilyon}$)[cite: 37].
+            <strong>2. Pamamaraang Batay sa Kita (Income Approach):</strong> Sinusukat ang GNI batay sa kita ng mga mamamayan at negosyo sa loob at labas ng bansa: $\\text{GNI} = \\text{Sahod} + \\text{Renta} + \\text{Interes} + \\text{Tubo} + \\text{Indirect Taxes} + \\text{Depreciation} + \\text{NFIA}$. Kasama ang <em>indirect taxes</em> (gaya ng VAT o buwis sa alak at sigarilyo) at <em>depreciation</em> (pagbaba ng halaga ng makinarya, gusali, o kagamitan sa paglipas ng panahon; halimbawa: $15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = \\text{PHP 26 trilyon}$)[cite: 36, 37].
         </li>
         <li data-en="<strong>3. Expenditure Approach (Pamamaraang Batay sa Gastusin):</strong> Measures GNI from total spending of households, government, business, and the foreign sector: $\\text{GNI} = C + I + G + (X - M) + \\text{NFIA}$ (e.g., $15 + 5 + 4 + (3 - 2) + 2 = \\text{PHP 27 trilyon}$).">
             <strong>3. Pamamaraang Batay sa Gastusin (Expenditure Approach):</strong> Sinusukat ang GNI batay sa kabuoang gastusin ng sambahayan, pamahalaan, negosyo, at dayuhang sektor: $\\text{GNI} = C + I + G + (X - M) + \\text{NFIA}$ (halimbawa: $15 + 5 + 4 + (3 - 2) + 2 = \\text{PHP 27 trilyon}$)[cite: 37].
@@ -345,7 +397,7 @@
     <h3>6. Kahulugan, Pagkakaiba, Kahalagahan, Limitasyon, at HDI</h3>
     <ul>
         <li data-en="<strong>GDP vs. GNI:</strong> <strong>GDP</strong> is the total value of all final goods produced within a country's territory in one year (largest <em>product account</em>; includes exports, excludes imports). <strong>GNI</strong> (formerly Gross National Product) is the total income of a country's citizens inside and outside its territory in one year (largest <em>income account</em>).">
-            <strong>GDP vs. GNI:</strong> Ang <strong>GDP</strong> ay ang kabuoang halaga ng lahat ng pinal na produkto na ginawa sa loob ng teritoryo ng bansa sa loob ng isang taon (pinakamalaking <em>product account</em>; kasama ang <em>export</em>, hindi kasama ang <em>import</em>)[cite: 38]. Ang <strong>GNI</strong> (dating <em>Gross National Product</em>) ay ang kabuoang kita ng mga mamamayan sa loob at labas ng bansa sa loob ng isang taon (pinakamalaking <em>income account</em>)[cite: 38].
+            <strong>GDP vs. GNI:</strong> Ang <strong>GDP</strong> ay ang kabuoang halaga ng lahat ng pinal na produkto na ginawa sa loob ng teritoryo ng bansa sa loob ng isang taon (pinakamalaking <em>product account</em>; kasama ang <em>export</em>, hindi kasama ang <em>import</em>). Ang <strong>GNI</strong> (dating <em>Gross National Product</em>) ay ang kabuoang kita ng mga mamamayan sa loob at labas ng bansa sa loob ng isang taon (pinakamalaking <em>income account</em>)[cite: 38].
         </li>
         <li data-en="<strong>Importance of GDP and GNI:</strong> Used by government to plan economic programs/projects, by investors for business decisions, and by citizens to see if the economy is growing or slowing down.">
             <strong>Kahalagahan ng GDP at GNI:</strong> Ginagamit ng pamahalaan sa pagbalangkas ng programa at proyekto, ng namumuhunan sa desisyon sa negosyo, at ng mamamayan upang malaman kung umaangat o bumabagal ang ekonomiya[cite: 38].
@@ -357,7 +409,7 @@
             <strong>Patuloy na Kabuluhan:</strong> Kahit may mga limitasyon, ginagamit pa rin ng mga ekonomista, pamahalaan, at malalaking negosyo ang <em>national accounts</em> dahil wala pang mas epektibong kapalit nito[cite: 39].
         </li>
         <li data-en="<strong>Human Development Index (HDI):</strong> An alternative measure promoted by the United Nations covering broader dimensions of human life beyond GDP/GNI, including healthy living and knowledge. Per the UNDP 2025 Human Development Report, the Philippines scored <strong>0.720</strong> (ranked <strong>117th</strong> out of 193 countries, in the <em>&ldquo;high human development&rdquo;</em> category, though below the East Asia and the Pacific average of <strong>0.775</strong>).">
-            <strong>Ang Human Development Index (HDI):</strong> Alternatibong panukat na itinataguyod ng United Nations na sumasaklaw sa mas malawak na dimensiyon ng buhay ng tao kaysa GDP o GNI, kabilang ang malusog na pamumuhay at kaalaman[cite: 39]. Ayon sa UNDP 2025 Human Development Report, may iskor na <strong>0.720</strong> ang Pilipinas at nasa ika-<strong>117</strong> puwesto sa 193 bansa (kabilang sa kategoryang <em>&ldquo;high human development&rdquo;</em>, ngunit mas mababa kaysa sa average ng East Asia and the Pacific na <strong>0.775</strong>)[cite: 39].
+            <strong>Ang Human Development Index (HDI):</strong> Alternatibong panukat na itinataguyod ng United Nations na sumasaklaw sa mas malawak na dimensiyon ng buhay ng tao kaysa GDP o GNI, kabilang ang malusog na pamumuhay at kaalaman. Ayon sa UNDP 2025 Human Development Report, may iskor na <strong>0.720</strong> ang Pilipinas at nasa ika-<strong>117</strong> puwesto sa 193 bansa (kabilang sa kategoryang <em>&ldquo;high human development&rdquo;</em>, ngunit mas mababa kaysa sa average ng East Asia and the Pacific na <strong>0.775</strong>)[cite: 39].
         </li>
     </ul>
 
@@ -370,8 +422,8 @@
 
     <h3>1. Pangunahing Suliraning Pang-Ekonomiya ng Pilipinas at Kahulugan ng Unemployment</h3>
     <ul>
-        <li data-en="<strong>Economic Concerns &amp; Problems (Pulse Asia Sept 2021 &amp; PSA):</strong> Per a Pulse Asia survey in September 2021, Filipinos' top three economic concerns were inflation, lack of wages and jobs, and poverty[cite: 46]. Per the Philippine Statistics Authority (PSA), economic problems include: (1) curbing inflation (41% top priority), (2) raising workers' wages (40%), (3) reducing poverty (29%), (4) creating more jobs (25%), (5) rising policy rates (higher borrowing costs, possible weaker investment, and challenges for small businesses), (6) unemployment and lack of good infrastructure, and (7) risk of economic slowdown (<em>economic downturn</em> and poverty as key threats per the World Economic Forum).">
-            <strong>Mga Suliraning Pang-Ekonomiya (Pulse Asia Setyembre 2021 at PSA):</strong> Ayon sa sarbey ng Pulse Asia noong Setyembre 2021, ang tatlong pangunahing alalahaning pang-ekonomiya ng mga Pilipino ay ang implasyon, kakulangan sa sahod at trabaho, at kahirapan[cite: 46]. Ayon sa Philippine Statistics Authority (PSA), kabilang dito ang: (1) pagpigil sa implasyon (41% pangunahing priyoridad), (2) pagtaas ng sahod ng manggagawa (40%), (3) pagbawas sa kahirapan (29%), (4) paglikha ng mas maraming trabaho (25%), (5) pagtaas ng <em>policy rates</em> (mas mataas na gastos sa paghiram, posibleng paghina ng pamumuhunan, at dagdag na hamon sa maliliit na negosyo), (6) kawalan ng trabaho at kakulangan sa maayos na impraestruktura, at (7) panganib ng pagbagal ng ekonomiya (<em>economic downturn</em> at kahirapan ayon sa <em>World Economic Forum</em>)[cite: 46].
+        <li data-en="<strong>Economic Concerns &amp; Problems (Pulse Asia Sept 2021 &amp; PSA):</strong> Per a Pulse Asia survey in September 2021, Filipinos' top three economic concerns were inflation, lack of wages and jobs, and poverty. Per the Philippine Statistics Authority (PSA), economic problems include: (1) curbing inflation (41% top priority), (2) raising workers' wages (40%), (3) reducing poverty (29%), (4) creating more jobs (25%), (5) rising policy rates (higher borrowing costs, possible weaker investment, and challenges for small businesses), (6) unemployment and lack of good infrastructure, and (7) risk of economic slowdown (<em>economic downturn</em> and poverty as key threats per the World Economic Forum).">
+            <strong>Mga Suliraning Pang-Ekonomiya (Pulse Asia Setyembre 2021 at PSA):</strong> Ayon sa sarbey ng Pulse Asia noong Setyembre 2021, ang tatlong pangunahing alalahaning pang-ekonomiya ng mga Pilipino ay ang implasyon, kakulangan sa sahod at trabaho, at kahirapan. Ayon sa Philippine Statistics Authority (PSA), kabilang dito ang: (1) pagpigil sa implasyon (41% pangunahing priyoridad), (2) pagtaas ng sahod ng manggagawa (40%), (3) pagbawas sa kahirapan (29%), (4) paglikha ng mas maraming trabaho (25%), (5) pagtaas ng <em>policy rates</em> (mas mataas na gastos sa paghiram, posibleng paghina ng pamumuhunan, at dagdag na hamon sa maliliit na negosyo), (6) kawalan ng trabaho at kakulangan sa maayos na impraestruktura, at (7) panganib ng pagbagal ng ekonomiya (<em>economic downturn</em> at kahirapan ayon sa <em>World Economic Forum</em>)[cite: 46].
         </li>
         <li data-en="<strong>Meaning of Unemployment:</strong> A situation where people who are capable and willing to work lack opportunities to find suitable employment—meaning more jobseekers than available jobs—resulting in lower living standards, higher poverty, and social problems.">
             <strong>Kahulugan ng Kawalan ng Trabaho (Unemployment):</strong> Sitwasyon kung saan ang mga taong may kakayahan at kagustuhang magtrabaho ay walang oportunidad na makahanap ng angkop na trabaho—mas marami ang naghahanap ng trabaho kaysa sa mapapasukang trabaho—na nagreresulta sa pagbaba ng antas ng pamumuhay, mas mataas na antas ng kahirapan, at paglala ng mga suliraning panlipunan[cite: 46].
@@ -387,10 +439,10 @@
             <strong>Cyclical Unemployment:</strong> Dulot ng <em>recession</em> o pagbaba ng ekonomiya—dalawang magkasunod na <em>quarter</em> o anim na magkakasunod na buwan ng negatibong paglago ng ekonomiya batay sa GDP at GNI, na nagdudulot ng pagkalugi ng negosyo at pagtanggal sa trabaho (gaya noong kasagsagan ng COVID-19 pandemic)[cite: 44].
         </li>
         <li data-en="<strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Caused by seasonal or occasion-based shifts in activity—such as mango pickers during the rainy season (since mangoes fruit from dry season through summer) or <em>parol</em> makers after Christmas. Temporary until the season returns. Per PSA, jobless Filipinos rose from <strong>1.6 million</strong> (<strong>3.6%</strong>) in December 2023 to <strong>2.15 million</strong> (<strong>4.5%</strong>) in January 2024.">
-            <strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Bunga ng pagbabago ng panahon at okasyon—halimbawa ang mga tagapitas ng mangga tuwing tag-ulan (dahil namumunga ang mangga tuwing tagtuyot hanggang tag-init) at gumagawa ng parol pagkatapos ng Kapaskuhan[cite: 44]. Pansamantala lamang at bumabalik pagbalik ng panahon ng paggawa[cite: 44]. Ayon sa PSA, mula <strong>1.6 milyon</strong> (<strong>3.6%</strong>) noong Disyembre 2023, umabot sa <strong>2.15 milyon</strong> (<strong>4.5%</strong>) ang walang trabaho noong Enero 2024[cite: 44].
+            <strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Bunga ng pagbabago ng panahon at okasyon—halimbawa ang mga tagapitas ng mangga tuwing tag-ulan (dahil namumunga ang mangga tuwing tagtuyot hanggang tag-init) at gumagawa ng parol pagkatapos ng Kapaskuhan. Pansamantala lamang at bumabalik pagbalik ng panahon ng paggawa. Ayon sa PSA, mula <strong>1.6 milyon</strong> (<strong>3.6%</strong>) noong Disyembre 2023, umabot sa <strong>2.15 milyon</strong> (<strong>4.5%</strong>) ang walang trabaho noong Enero 2024[cite: 44].
         </li>
         <li data-en="<strong>Structural Unemployment:</strong> Occurs when there is a change in the production and distribution system in industries and markets—such as widespread RFID use at SLEX and NLEX toll gates during the COVID-19 pandemic, displacing toll cashiers. Addressed through skills-matched job placement and retraining.">
-            <strong>Structural Unemployment:</strong> Nangyayari kapag may pagbabago sa sistema ng produksiyon at distribusyon ng produkto sa industriya at pamilihan—halimbawa ang malawakang paggamit ng RFID sa <em>toll gates</em> ng SLEX at NLEX noong COVID-19 pandemic na nagpatanggal sa maraming <em>cashiers</em>[cite: 44]. Tinutugunan sa pamamagitan ng pagbibigay ng trabaho ayon sa kakayahan at muling pagsasanay[cite: 44].
+            <strong>Structural Unemployment:</strong> Nangyayari kapag may pagbabago sa sistema ng produksiyon at distribusyon ng produkto sa industriya at pamilihan—halimbawa ang malawakang paggamit ng RFID sa <em>toll gates</em> ng SLEX at NLEX noong COVID-19 pandemic na nagpatanggal sa maraming <em>cashiers</em>. Tinutugunan sa pamamagitan ng pagbibigay ng trabaho ayon sa kakayahan at muling pagsasanay[cite: 44].
         </li>
         <li data-en="<strong>Institutional Unemployment:</strong> Caused by institutional policy changes in employment—often by government to speed up public service delivery at lower cost—such as requiring Civil Service Examination (CSE) eligibility for government roles or abolishing duplicate agencies (e.g., U.S. government layoffs following the creation of the Department of Government Efficiency / DOGE under President Donald Trump).">
             <strong>Institutional Unemployment:</strong> Sanhi ng patakarang nagbabago sa sistema ng pag-eempleo—kadalasang ginagawa ng pamahalaan upang mapabilis ang pamamahagi ng pampublikong produkto at paglilingkod sa pinakamatipid na paraan—gaya ng pag-aatas na pumasa sa <em>Civil Service Examination (CSE)</em> para makapagtrabaho sa pamahalaan o pagbuwag sa ahensiyang may duplikasyon ng tungkulin (halimbawa: pagtanggal sa maraming kawani sa pamahalaan ng Estados Unidos matapos buuin ni Pangulong Donald Trump ang <em>Department of Government Efficiency / DOGE</em>)[cite: 42, 44].
@@ -412,7 +464,7 @@
             <strong>3. Paglaganap ng Impormal na Trabaho:</strong> Dahil sa kawalan ng legal na mapapasukan, napipilitan ang mga tao na maghanap ng ibang paraan para may mapagkakitaan at matugunan ang pangangailangan at kagustuhan[cite: 42].
         </li>
         <li data-en="<strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962):</strong> Signed by President Ferdinand R. Marcos Jr. in September 2023; led by the Department of Economy, Planning and Development (formerly NEDA), DOLE, and DTI under the Philippine Development Plan 2023–2028 and Ambisyon Natin 2040. Targets include: (1) raising Labor Force Participation Rate (LFPR) to <strong>68.2%</strong> in 2034 from <strong>64.4%</strong> in 2024, (2) raising women's LFPR to <strong>54%</strong> in 2028 from <strong>53.8%</strong> in 2024, (3) lowering <em>underemployment</em> to <strong>9%</strong> in 2034 from <strong>13.3%</strong>, and (4) raising total labor productivity to <strong>6.8%</strong> in 2034 from <strong>4.5%</strong> in 2024, including plans to use technologies such as artificial intelligence (AI).">
-            <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (Batas Republika Blg. 11962):</strong> Nilagdaan ni Pangulong Ferdinand R. Marcos Jr. noong Setyembre 2023; pinangungunahan ng <em>Department of Economy, Planning and Development</em> (dating NEDA), DOLE, at DTI alinsunod sa <em>Philippine Development Plan 2023–2028</em> at <em>Ambisyon Natin 2040</em>[cite: 45]. Layuning makamit ang: (1) pagtaas ng <em>Labor Force Participation Rate (LFPR)</em> sa <strong>68.2%</strong> sa 2034 mula sa <strong>64.4%</strong> noong 2024, (2) pagtaas ng LFPR ng kababaihan sa <strong>54%</strong> sa 2028 mula sa <strong>53.8%</strong> noong 2024, (3) pagbawas sa <em>underemployment</em> sa <strong>9%</strong> sa 2034 mula sa <strong>13.3%</strong>, at (4) pagtaas ng kabuoang produktibidad ng paggawa sa <strong>6.8%</strong> sa 2034 mula sa <strong>4.5%</strong> noong 2024, kabilang ang paggamit ng mga bagong teknolohiya gaya ng <em>artificial intelligence (AI)</em>[cite: 45].
+            <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (Batas Republika Blg. 11962):</strong> Nilagdaan ni Pangulong Ferdinand R. Marcos Jr. noong Setyembre 2023; pinangungunahan ng <em>Department of Economy, Planning and Development</em> (dating NEDA), DOLE, at DTI alinsunod sa <em>Philippine Development Plan 2023–2028</em> at <em>Ambisyon Natin 2040</em>. Layuning makamit ang: (1) pagtaas ng <em>Labor Force Participation Rate (LFPR)</em> sa <strong>68.2%</strong> sa 2034 mula sa <strong>64.4%</strong> noong 2024, (2) pagtaas ng LFPR ng kababaihan sa <strong>54%</strong> sa 2028 mula sa <strong>53.8%</strong> noong 2024, (3) pagbawas sa <em>underemployment</em> sa <strong>9%</strong> sa 2034 mula sa <strong>13.3%</strong>, at (4) pagtaas ng kabuoang produktibidad ng paggawa sa <strong>6.8%</strong> sa 2034 mula sa <strong>4.5%</strong> noong 2024, kabilang ang paggamit ng mga bagong teknolohiya gaya ng <em>artificial intelligence (AI)</em>[cite: 45].
         </li>
         <li data-en="<strong>TUPAD (DOLE):</strong> <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> provides temporary employment to displaced/disadvantaged workers in the Philippines under the Department of Labor and Employment (DOLE).">
             <strong>TUPAD (DOLE):</strong> Ang <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> ay nagbibigay ng pansamantalang trabaho sa mga nawalan ng trabaho sa Pilipinas at pinangungunahan ng <em>Department of Labor and Employment (DOLE)</em>[cite: 45].
@@ -420,12 +472,67 @@
     </ul>
 
     <blockquote data-en="<strong>Summary:</strong> Unemployment occurs when capable and willing workers cannot find jobs, taking cyclical, seasonal, structural, institutional, and frictional forms. Its impacts—higher poverty, hunger, and informal work—are addressed through government initiatives like the TBP Plan 2025–2034 and DOLE's TUPAD.">
-        <strong>Pagbubuod:</strong> Nagaganap ang <em>unemployment</em> kapag ang mga may kakayahan at nagnanais magtrabaho ay walang mapasukang trabaho, sa anyong <em>cyclical</em>, <em>seasonal</em>, <em>structural</em>, <em>institutional</em>, at <em>frictional</em>[cite: 43]. Tinutugunan ang mga epekto nito—gaya ng pagtaas ng kahirapan, pagkagutom, at impormal na ekonomiya—sa pamamagitan ng mga programa tulad ng <em>Trabaho Para sa Bayan (TBP) Plan 2025–2034</em> at <em>TUPAD</em> ng DOLE[cite: 43, 45].
+        <strong>Pagbubuod:</strong> Nagaganap ang <em>unemployment</em> kapag ang mga may kakayahan at nagnanais magtrabaho ay walang mapasukang trabaho, sa anyong <em>cyclical</em>, <em>seasonal</em>, <em>structural</em>, <em>institutional</em>, at <em>frictional</em>. Tinutugunan ang mga epekto nito—gaya ng pagtaas ng kahirapan, pagkagutom, at impormal na ekonomiya—sa pamamagitan ng mga programa tulad ng <em>Trabaho Para sa Bayan (TBP) Plan 2025–2034</em> at <em>TUPAD</em> ng DOLE[cite: 43, 45].
     </blockquote>
+
+    <!-- KABANATA 12 (Hanggang Hyperinflation lamang) -->
+    <h2>Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya</h2>
+
+    <h3>1. Introduksiyon at Kahulugan ng Implasyon</h3>
+    <ul>
+        <li data-en="<strong>High-Inflation Economy &amp; Uncertainty:</strong> An economy with high inflation is like a floating balloon that can pop anytime if unchecked. Severe inflation causes price uncertainty, falling money value, and investment insecurity, making planning hard for businesses, consumers, and government.">
+            <strong>Ekonomiyang May Mataas na Implasyon at Kawalang-Katiyakan:</strong> Ang ekonomiyang may mataas na antas ng implasyon ay maihahambing sa lobong palutang-lutang na puputok anumang oras kapag hindi iningatan. Nagdudulot ito ng hindi tiyak na presyo ng bilihin, pagbaba ng halaga ng pera, at kawalang-kasiguruhan sa pamumuhunan, kaya nagiging mahirap para sa negosyo, mamimili, at pamahalaan na planuhin ang kanilang gastusin at operasyon[cite: 47].
+        </li>
+        <li data-en="<strong>Meaning of Inflation:</strong> The rise in the price level of goods over a given period; a macroeconomic problem commonly occurring in any country.">
+            <strong>Kahulugan ng Implasyon (Inflation):</strong> Ang pagtaas sa antas ng presyo ng mga bilihin sa loob ng isang takdang panahon; isang makroekonomikong suliranin na karaniwang nangyayari sa anumang bansa[cite: 48].
+        </li>
+    </ul>
+
+    <h3>2. Mga Uri ng Implasyon (Hanggang Hyperinflation)</h3>
+    <ul>
+        <li data-en="<strong>Creeping Inflation:</strong> Low, slow, yet continuous price increase—typically from <strong>1% to 3%</strong> (not exceeding 3%). Many economists view this range as not harmful and even helpful to the economy because gradual price rises incentivize businesses to produce and supply more goods to meet demand, while consumers still buy needs. However, overall economic impact still depends on the broader economy—such as in <strong>2020</strong> when despite <strong>2.4%</strong> inflation (compared to <strong>2.4%</strong> inflation and <strong>5.9%</strong> GDP growth in 2019), pandemic restrictions limited consumption and production, pushing GDP to <strong>-2.21%</strong> and causing recession.">
+            <strong>Creeping Inflation:</strong> Mababa, mabagal, ngunit tuloy-tuloy na pagtaas ng presyo ng mga bilihin—karaniwang mula <strong>1% hanggang 3%</strong> (hindi hihigit sa 3%). Pinaniniwalaan ng mga ekonomista na hindi mapaminsala at nakatutulong pa sa ekonomiya dahil nagsisilbing insentibo sa negosyo na magprodyus at magsuplay ng mas maraming produkto ayon sa batas ng <em>demand</em> at <em>suplay</em>, at hindi pa gaanong nararamdaman ng konsumer. Gayunman, nakadepende pa rin sa kabuuang takbo ng ekonomiya kung nakabubuti o nakasasama—tulad noong <strong>2020</strong> na may <strong>2.4%</strong> implasyon ngunit bumagsak ang GDP sa <strong>-2.21%</strong> at sumadsad sa <em>recession</em> dahil sa pandemya (kumpara noong <strong>2019</strong> na may <strong>2.4%</strong> implasyon at <strong>5.9%</strong> paglago ng ekonomiya)[cite: 48, 49, 55].
+        </li>
+        <li data-en="<strong>Walking Inflation:</strong> Moves faster than creeping inflation, with price increases between <strong>3% and 10%</strong> (above 3% up to 10%). More concerning as it approaches 10%, signaling the economy is heating up faster than expected and causing gradual erosion of the <em>purchasing power of the country's currency</em>. In the Philippines, walking inflation occurred from <strong>2021 to 2023</strong> per Table 12.1, felt by ordinary citizens and jobseekers even while businesses were still recovering from the pandemic.">
+            <strong>Walking Inflation:</strong> Kumikilos nang mas mabilis kaysa <em>creeping inflation</em>, na nasa pagitan ng <strong>3% at 10%</strong> (higit sa 3% hanggang 10%). Mas nakababahala habang papalapit sa 10% dahil nangangahulugang umiinit ang ekonomiya nang mas mabilis kaysa inaasahan at nagreresulta sa unti-unting pagdausdos ng halaga ng salapi ng bansa (<em>purchasing power of the country's currency</em>). Naranasan ng Pilipinas ang <em>walking inflation</em> mula <strong>2021 hanggang 2023</strong> batay sa Talahanayan 12.1, at ininda ng karaniwang mamamayan habang bumabawi pa ang mga negosyo mula sa pandemya[cite: 49, 50, 55].
+        </li>
+        <li data-en="<strong>Galloping Inflation:</strong> Rapid price increases compared to a horse running, ranging between <strong>10% and 50%</strong>. Rapid price hikes raise factor/production costs; investors avoid economies experiencing galloping inflation because producing goods is costly and profits end up small (experienced by Angola and Argentina in 2024).">
+            <strong>Galloping Inflation:</strong> Mabilis na pag-akyat ng presyo ng mga bilihin na inihahambing sa pagtakbo ng kabayo, nasa pagitan ng <strong>10% at 50%</strong>. Nakapagpapamahal sa presyo ng mga salik ng produksiyon at iniiwasan ng mga namumuhunan dahil magastos magprodyus at maliit ang kita (naranasan ng Angola at Argentina noong 2024)[cite: 50, 55].
+        </li>
+        <li data-en="<strong>Hyperinflation:</strong> Extremely rapid price increases reaching <strong>50% or more per month</strong>. Horrifying because the country's currency loses almost all value—often triggered by excessive money printing and issuance by government to fight severe crises, such as ballooning national debt or financing war. Occurred in Germany in the <strong>1920s</strong>, Zimbabwe in the <strong>2000s</strong>, and Venezuela in the <strong>2010s</strong>; the worst level of inflation a country can experience.">
+            <strong>Hyperinflation:</strong> Napakabilis na pagtaas ng presyo ng mga produkto na umaabot ng <strong>50% kada buwan o mahigit pa</strong> (50% o higit pa). Nakakikilabot dahil halos wala nang halaga ang salapi ng bansa—kadalasang bunga ng labis na pag-imprenta at paglabas ng pera ng pamahalaan para labanan ang matinding krisis, tulad ng lumolobong utang ng bansa o pagpondo sa giyera. Nangyari sa Germany noong <strong>1920s</strong>, Zimbabwe noong <strong>2000s</strong>, at Venezuela noong <strong>2010s</strong>; ang pinakamalalang antas ng implasyon na maaaring mangyari sa isang bansa[cite: 51, 55].
+        </li>
+    </ul>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
+</div>
+
+<!-- BOTTOM CHAMFERED REVIEWER WINDOW (KABANATA 12 UNTIL HYPERINFLATION ONLY) -->
+<div class="container chamfer-window reviewer-window" id="kabanata12-reviewer">
+    <h2>Reviewer: Kabanata 12 (Hanggang Hyperinflation Lamang)</h2>
+    <p data-en="<strong>Scope Note:</strong> This reviewer covers only Kabanata 12 up to <em>Hyperinflation</em>. Causes of inflation (<em>Mga Dahilan ng Implasyon</em>), effects, and solutions are excluded.">
+        <strong>Paalala sa Saklaw:</strong> Saklaw lamang ng reviewer na ito ang Kabanata 12 hanggang sa <strong>Hyperinflation</strong>. Hindi kasama rito ang <em>Mga Dahilan ng Implasyon</em>, mga epekto, at mga solusyon[cite: 48, 51, 55].
+    </p>
+
+    <ul>
+        <li data-en="<strong>Inflation (Implasyon):</strong> General increase in the price level of goods over a specific period; a macroeconomic issue across countries.">
+            <strong>Implasyon (Inflation):</strong> Pagtaas sa antas ng presyo ng mga bilihin sa loob ng isang takdang panahon; isang makroekonomikong suliranin[cite: 48].
+        </li>
+        <li data-en="<strong>Creeping Inflation (1%–3%):</strong> Low, slow, continuous rise (up to 3%); often seen as non-harmful/helpful when paired with healthy economic activity, though overall impact depends on broader economy (e.g., 2.4% inflation in 2020 during pandemic recession vs. 2.4% inflation and 5.9% GDP growth in 2019).">
+            <strong>Creeping Inflation (1%–3%):</strong> Mababa, mabagal, at tuloy-tuloy na pagtaas (hindi hihigit sa 3%); madalas hindi nakapipinsala at nakatutulong pa sa takbo ng negosyo, ngunit nakadepende pa rin sa kabuuang ekonomiya (hal. 2.4% implasyon noong 2020 sa gitna ng <em>recession</em> vs. 2.4% implasyon at 5.9% paglago noong 2019)[cite: 48, 49, 55].
+        </li>
+        <li data-en="<strong>Walking Inflation (3%–10%):</strong> Faster rise above 3% up to 10%; more concerning near 10% as it signals the economy is heating up faster than expected and erodes currency purchasing power (Philippines: 2021–2023).">
+            <strong>Walking Inflation (3%–10%):</strong> Mas mabilis na pagtaas na lampas 3% hanggang 10%; mas nakababahala malapit sa 10% dahil umiinit ang ekonomiya nang mas mabilis sa inaasahan at humihina ang halaga ng salapi (Pilipinas: 2021–2023)[cite: 49, 50, 55].
+        </li>
+        <li data-en="<strong>Galloping Inflation (10%–50%):</strong> Fast price jump compared to a running horse (10% to 50%); raises production costs and discourages investors due to high costs and small profits (Angola and Argentina in 2024).">
+            <strong>Galloping Inflation (10%–50%):</strong> Mabilis na pag-akyat ng presyo gaya ng takbo ng kabayo (10% hanggang 50%); nagpapamahal sa produksiyon at iniiwasan ng namumuhunan dahil magastos at maliit ang kita (Angola at Argentina noong 2024)[cite: 50, 55].
+        </li>
+        <li data-en="<strong>Hyperinflation (50%+ per month):</strong> Extreme monthly price surge of 50% or more; currency nearly loses all value, often from excessive money printing to fund crises/debt/war (Germany 1920s, Zimbabwe 2000s, Venezuela 2010s).">
+            <strong>Hyperinflation (50%+ kada buwan):</strong> Napakabilis na pagtaas na umaabot sa 50% o higit pa bawat buwan; halos wala nang halaga ang pera, kadalasan dahil sa labis na pag-imprenta ng pera para sa krisis, utang, o giyera (Germany 1920s, Zimbabwe 2000s, Venezuela 2010s)[cite: 51, 55].
+        </li>
+    </ul>
 </div>
 
 <script>
@@ -445,6 +552,38 @@
         });
 
         el.append(btn, box);
+    });
+
+    function smoothTweenScrollTo(targetEl, duration = 750) {
+        if (!targetEl) return;
+        const startY = window.scrollY || window.pageYOffset;
+        const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 24;
+        const endY = Math.max(0, targetEl.getBoundingClientRect().top + startY - marginTop);
+        const distance = endY - startY;
+        const startTime = performance.now();
+
+        function easeInOutCubic(t) {
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = easeInOutCubic(progress);
+            window.scrollTo(0, startY + distance * eased);
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    document.getElementById('btn-jump-reviewer').addEventListener('click', () => {
+        smoothTweenScrollTo(document.getElementById('kabanata12-reviewer'), 750);
     });
 </script>
 
