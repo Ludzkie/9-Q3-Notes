@@ -345,6 +345,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.65;
@@ -449,6 +453,53 @@ h1 {
     color: var(--text-muted);
     font-size: 1rem;
     margin: 0 0 30px;
+}
+
+/* --- Lesson Jump Navigation Bar --- */
+.lesson-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 30px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-glow);
+    border-radius: 14px;
+}
+
+.lesson-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-main);
+    background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    transition: all 0.2s ease;
+}
+
+.lesson-nav a:hover {
+    background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.lesson-nav a.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: var(--ink-on-accent);
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.lesson-section {
+    scroll-margin-top: 24px;
 }
 
 /* --- Main Menu Cards --- */
@@ -719,12 +770,16 @@ blockquote {
 }
 
 footer {
-    text-align: center;
+    text-align: left;
     margin-top: 48px;
     font-size: 0.88em;
     color: var(--text-muted);
     border-top: 1px solid rgba(148, 163, 184, 0.15);
     padding-top: 22px;
+}
+
+footer .btn-back {
+    margin-bottom: 0;
 }
 
 /* --- Highlight Text "Ask AI" Floating Pill --- */
