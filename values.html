@@ -6,6 +6,14 @@
     <title>Values Education 9 – 3rd Quarter Reviewer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+    </style>
 </head>
 <body data-subject="values">
 
@@ -14,257 +22,265 @@
 
     <h1>Values Education 9 – 3rd Quarter Notes</h1>
 
-    <!-- LESSON JUMP BAR -->
+    <!-- LESSON SWITCHER (#lesson1 to #lesson4) -->
     <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
-        <a href="#lesson-1">Lesson 1: Social Justice</a>
-        <a href="#lesson-2">Lesson 2: Work Efficiency</a>
-        <a href="#lesson-3">Lesson 3: Hardwork &amp; Frugality</a>
-        <a href="#lesson-4">Lesson 4: Time Management</a>
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Social Justice</a>
+        <a href="#lesson2" data-lesson="lesson2">Lesson 2: Work Efficiency</a>
+        <a href="#lesson3" data-lesson="lesson3">Lesson 3: Hardwork &amp; Frugality</a>
+        <a href="#lesson4" data-lesson="lesson4">Lesson 4: Time Management</a>
     </nav>
 
     <!-- LESSON 1: SOCIAL JUSTICE AND INJUSTICE -->
-    <h2 id="lesson-1" class="lesson-section">1. Social Justice and Injustice</h2>
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Social Justice and Injustice">
+        <h2>1. Social Justice and Injustice</h2>
 
-    <h3>Core Concepts</h3>
-    <ul>
-        <li><strong>What is Justice?</strong> Justice is the moral principle of giving every person their <em>due</em>—what rightfully belongs to them as a human being with inherent dignity.</li>
-        <li><strong>What is Social Justice?</strong> Social justice refers to fairness in society as a whole. It ensures that wealth, opportunities, rights, and privileges are distributed equitably so every citizen can live with dignity and reach their full potential.</li>
-        <li><strong>Distinction Between Equality and Equity:</strong>
-            <ul>
-                <li><em>Equality:</em> Giving everyone the exact same resources or treatment regardless of their starting point.</li>
-                <li><em>Equity:</em> Giving individuals what they specifically need to succeed based on their circumstances and disadvantages.</li>
-            </ul>
-        </li>
-        <li><strong>Fundamental Principles of Social Justice:</strong>
-            <ol>
-                <li><strong>Human Dignity:</strong> Every person has inherent worth regardless of status, gender, race, or background.</li>
-                <li><strong>Common Good:</strong> Social conditions should allow all groups and individuals to thrive together.</li>
-                <li><strong>Rights and Responsibilities:</strong> Every right carries a corresponding duty to respect the rights of others.</li>
-                <li><strong>Preferential Option for the Vulnerable:</strong> Society must prioritize protecting and uplifting the poor, marginalized, and powerless.</li>
-            </ol>
-        </li>
-    </ul>
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>What is Justice?</strong> Justice is the moral principle of giving every person their <em>due</em>—what rightfully belongs to them as a human being with inherent dignity.</li>
+            <li><strong>What is Social Justice?</strong> Social justice refers to fairness in society as a whole. It ensures that wealth, opportunities, rights, and privileges are distributed equitably so every citizen can live with dignity and reach their full potential.</li>
+            <li><strong>Distinction Between Equality and Equity:</strong>
+                <ul>
+                    <li><em>Equality:</em> Giving everyone the exact same resources or treatment regardless of their starting point.</li>
+                    <li><em>Equity:</em> Giving individuals what they specifically need to succeed based on their circumstances and disadvantages.</li>
+                </ul>
+            </li>
+            <li><strong>Fundamental Principles of Social Justice:</strong>
+                <ol>
+                    <li><strong>Human Dignity:</strong> Every person has inherent worth regardless of status, gender, race, or background.</li>
+                    <li><strong>Common Good:</strong> Social conditions should allow all groups and individuals to thrive together.</li>
+                    <li><strong>Rights and Responsibilities:</strong> Every right carries a corresponding duty to respect the rights of others.</li>
+                    <li><strong>Preferential Option for the Vulnerable:</strong> Society must prioritize protecting and uplifting the poor, marginalized, and powerless.</li>
+                </ol>
+            </li>
+        </ul>
 
-    <h3>Social Injustice</h3>
-    <ul>
-        <li><strong>Definition:</strong> Social injustice occurs when unfair practices, policies, or prejudices deny specific individuals or groups their basic human rights, equal opportunities, or fair treatment.</li>
-        <li><strong>Common Forms of Social Injustice:</strong>
-            <ul>
-                <li><em>Poverty and Wage Exploitation:</em> Unfair compensation, unsafe working conditions, and lack of access to basic needs like healthcare and education.</li>
-                <li><em>Discrimination and Prejudice:</em> Unequal treatment based on socioeconomic status, gender, ethnicity, religion, or disability.</li>
-                <li><em>Corruption and Abuse of Power:</em> Misuse of public funds or authority that deprives citizens of essential public services.</li>
-                <li><em>Denial of Due Process:</em> Unfair legal treatment or lack of access to justice for those who cannot afford representation.</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>Social Injustice</h3>
+        <ul>
+            <li><strong>Definition:</strong> Social injustice occurs when unfair practices, policies, or prejudices deny specific individuals or groups their basic human rights, equal opportunities, or fair treatment.</li>
+            <li><strong>Common Forms of Social Injustice:</strong>
+                <ul>
+                    <li><em>Poverty and Wage Exploitation:</em> Unfair compensation, unsafe working conditions, and lack of access to basic needs like healthcare and education.</li>
+                    <li><em>Discrimination and Prejudice:</em> Unequal treatment based on socioeconomic status, gender, ethnicity, religion, or disability.</li>
+                    <li><em>Corruption and Abuse of Power:</em> Misuse of public funds or authority that deprives citizens of essential public services.</li>
+                    <li><em>Denial of Due Process:</em> Unfair legal treatment or lack of access to justice for those who cannot afford representation.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>Comparison: Social Justice vs. Social Injustice</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Aspect</th>
-                <th>Social Justice</th>
-                <th>Social Injustice</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Distribution of Resources</strong></td>
-                <td>Fair and equitable access to education, healthcare, and opportunities.</td>
-                <td>Concentration of wealth and resources among a privileged few.</td>
-            </tr>
-            <tr>
-                <td><strong>Treatment of People</strong></td>
-                <td>Respects human dignity and protects the vulnerable.</td>
-                <td>Promotes discrimination, stereotyping, and marginalization.</td>
-            </tr>
-            <tr>
-                <td><strong>Rule of Law</strong></td>
-                <td>Laws apply fairly to everyone regardless of social standing.</td>
-                <td>Impunity for the powerful; harsh or biased treatment for the poor.</td>
-            </tr>
-            <tr>
-                <td><strong>Result in Society</strong></td>
-                <td>Peace, trust, solidarity, and sustainable progress.</td>
-                <td>Conflict, division, poverty, and social unrest.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>Comparison: Social Justice vs. Social Injustice</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Social Justice</th>
+                    <th>Social Injustice</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Distribution of Resources</strong></td>
+                    <td>Fair and equitable access to education, healthcare, and opportunities.</td>
+                    <td>Concentration of wealth and resources among a privileged few.</td>
+                </tr>
+                <tr>
+                    <td><strong>Treatment of People</strong></td>
+                    <td>Respects human dignity and protects the vulnerable.</td>
+                    <td>Promotes discrimination, stereotyping, and marginalization.</td>
+                </tr>
+                <tr>
+                    <td><strong>Rule of Law</strong></td>
+                    <td>Laws apply fairly to everyone regardless of social standing.</td>
+                    <td>Impunity for the powerful; harsh or biased treatment for the poor.</td>
+                </tr>
+                <tr>
+                    <td><strong>Result in Society</strong></td>
+                    <td>Peace, trust, solidarity, and sustainable progress.</td>
+                    <td>Conflict, division, poverty, and social unrest.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>How Students Can Practice Social Justice</h3>
-    <ul>
-        <li>Refuse to participate in bullying, body-shaming, or excluding classmates.</li>
-        <li>Speak up respectfully when witnessing unfairness or dishonesty.</li>
-        <li>Follow school rules and respect the rights and property of peers and school staff.</li>
-        <li>Support community outreach programs and share resources with those in need.</li>
-    </ul>
+        <h3>How Students Can Practice Social Justice</h3>
+        <ul>
+            <li>Refuse to participate in bullying, body-shaming, or excluding classmates.</li>
+            <li>Speak up respectfully when witnessing unfairness or dishonesty.</li>
+            <li>Follow school rules and respect the rights and property of peers and school staff.</li>
+            <li>Support community outreach programs and share resources with those in need.</li>
+        </ul>
+    </section>
 
     <!-- LESSON 2: WORK EFFICIENCY -->
-    <h2 id="lesson-2" class="lesson-section">2. Work Efficiency (Kagalingan sa Paggawa)</h2>
+    <section id="lesson2" class="lesson-panel" aria-label="Lesson 2: Work Efficiency">
+        <h2>2. Work Efficiency (Kagalingan sa Paggawa)</h2>
 
-    <h3>Meaning and Purpose of Work</h3>
-    <ul>
-        <li><strong>More Than Just Earning Money:</strong> Work is an expression of human creativity, service to others, and personal growth. Through quality work, we contribute to the common good.</li>
-        <li><strong>What is Work Efficiency?</strong> Work efficiency is the ability to produce high-quality results using the least amount of wasted time, effort, and resources—doing things <em>right</em> (efficiency) while doing the <em>right things</em> (effectiveness).</li>
-    </ul>
+        <h3>Meaning and Purpose of Work</h3>
+        <ul>
+            <li><strong>More Than Just Earning Money:</strong> Work is an expression of human creativity, service to others, and personal growth. Through quality work, we contribute to the common good.</li>
+            <li><strong>What is Work Efficiency?</strong> Work efficiency is the ability to produce high-quality results using the least amount of wasted time, effort, and resources—doing things <em>right</em> (efficiency) while doing the <em>right things</em> (effectiveness).</li>
+        </ul>
 
-    <h3>Qualities of an Efficient and Excellent Worker</h3>
-    <ol>
-        <li><strong>Focus and Intentionality:</strong> Having a clear goal before starting a task instead of working blindly.</li>
-        <li><strong>Resourcefulness and Innovation:</strong> Finding practical solutions when tools, materials, or time are limited.</li>
-        <li><strong>Attention to Detail and Quality:</strong> Avoiding the <em>"pwede na 'yan"</em> (good enough) mentality; taking pride in clean, accurate output.</li>
-        <li><strong>Continuous Learning:</strong> Staying open to feedback, mastering new skills, and adapting to better methods.</li>
-        <li><strong>Self-Discipline and Accountability:</strong> Owning mistakes, meeting deadlines without constant supervision, and finishing what was started.</li>
-    </ol>
+        <h3>Qualities of an Efficient and Excellent Worker</h3>
+        <ol>
+            <li><strong>Focus and Intentionality:</strong> Having a clear goal before starting a task instead of working blindly.</li>
+            <li><strong>Resourcefulness and Innovation:</strong> Finding practical solutions when tools, materials, or time are limited.</li>
+            <li><strong>Attention to Detail and Quality:</strong> Avoiding the <em>"pwede na 'yan"</em> (good enough) mentality; taking pride in clean, accurate output.</li>
+            <li><strong>Continuous Learning:</strong> Staying open to feedback, mastering new skills, and adapting to better methods.</li>
+            <li><strong>Self-Discipline and Accountability:</strong> Owning mistakes, meeting deadlines without constant supervision, and finishing what was started.</li>
+        </ol>
 
-    <h3>Barriers to Work Efficiency</h3>
-    <ul>
-        <li><strong>Procrastination:</strong> Delaying tasks until the last minute, leading to rushed and low-quality work.</li>
-        <li><strong>Distractions and Multitasking:</strong> Constantly switching between schoolwork, social media, and notifications reduces concentration and increases errors.</li>
-        <li><strong>Lack of Planning:</strong> Jumping into projects without organizing materials, steps, or timelines.</li>
-        <li><strong>Mediocre Mindset:</strong> Doing the bare minimum simply to pass rather than striving for genuine mastery.</li>
-    </ul>
+        <h3>Barriers to Work Efficiency</h3>
+        <ul>
+            <li><strong>Procrastination:</strong> Delaying tasks until the last minute, leading to rushed and low-quality work.</li>
+            <li><strong>Distractions and Multitasking:</strong> Constantly switching between schoolwork, social media, and notifications reduces concentration and increases errors.</li>
+            <li><strong>Lack of Planning:</strong> Jumping into projects without organizing materials, steps, or timelines.</li>
+            <li><strong>Mediocre Mindset:</strong> Doing the bare minimum simply to pass rather than striving for genuine mastery.</li>
+        </ul>
 
-    <blockquote>
-        <strong>Key Takeaway:</strong> Excellence in work is not an accident—it is the result of clear intention, sincere effort, intelligent direction, and skillful execution.
-    </blockquote>
+        <blockquote>
+            <strong>Key Takeaway:</strong> Excellence in work is not an accident—it is the result of clear intention, sincere effort, intelligent direction, and skillful execution.
+        </blockquote>
+    </section>
 
     <!-- LESSON 3: HARDWORK, DETERMINATION, AND FRUGALITY -->
-    <h2 id="lesson-3" class="lesson-section">3. Hardwork, Determination, and Frugality</h2>
+    <section id="lesson3" class="lesson-panel" aria-label="Lesson 3: Hardwork, Determination, and Frugality">
+        <h2>3. Hardwork, Determination, and Frugality</h2>
 
-    <h3>1. Hardwork (Kasipagan)</h3>
-    <ul>
-        <li><strong>Definition:</strong> The willingness to exert consistent physical, mental, and emotional effort to complete tasks well without complaining or taking dishonest shortcuts.</li>
-        <li><strong>Signs of a Hardworking Student:</strong>
-            <ul>
-                <li>Prepares ahead for quizzes and performance tasks instead of cramming.</li>
-                <li>Does their fair share in group projects without relying on others to carry the workload.</li>
-                <li>Maintains consistent effort even when a subject is difficult or uninteresting.</li>
-            </ul>
-        </li>
-        <li><strong>Opposite Attitude:</strong> <em>Laziness (Katamaran)</em>—avoiding responsibility, making excuses, and expecting rewards without effort.</li>
-    </ul>
+        <h3>1. Hardwork (Kasipagan)</h3>
+        <ul>
+            <li><strong>Definition:</strong> The willingness to exert consistent physical, mental, and emotional effort to complete tasks well without complaining or taking dishonest shortcuts.</li>
+            <li><strong>Signs of a Hardworking Student:</strong>
+                <ul>
+                    <li>Prepares ahead for quizzes and performance tasks instead of cramming.</li>
+                    <li>Does their fair share in group projects without relying on others to carry the workload.</li>
+                    <li>Maintains consistent effort even when a subject is difficult or uninteresting.</li>
+                </ul>
+            </li>
+            <li><strong>Opposite Attitude:</strong> <em>Laziness (Katamaran)</em>—avoiding responsibility, making excuses, and expecting rewards without effort.</li>
+        </ul>
 
-    <h3>2. Determination / Perseverance (Pagpupunyagi)</h3>
-    <ul>
-        <li><strong>Definition:</strong> Firmness of purpose and resilience to keep moving forward despite obstacles, failures, fatigue, or discouragement.</li>
-        <li><strong>Why It Matters:</strong> Hardwork starts the journey, but determination keeps you going when things get tough.</li>
-        <li><strong>How to Build Determination:</strong>
-            <ul>
-                <li>Treat mistakes and low scores as feedback for improvement rather than proof of inability.</li>
-                <li>Break overwhelming goals into smaller, manageable milestones.</li>
-                <li>Keep your long-term purpose (dreams, family, personal growth) in mind during stressful moments.</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>2. Determination / Perseverance (Pagpupunyagi)</h3>
+        <ul>
+            <li><strong>Definition:</strong> Firmness of purpose and resilience to keep moving forward despite obstacles, failures, fatigue, or discouragement.</li>
+            <li><strong>Why It Matters:</strong> Hardwork starts the journey, but determination keeps you going when things get tough.</li>
+            <li><strong>How to Build Determination:</strong>
+                <ul>
+                    <li>Treat mistakes and low scores as feedback for improvement rather than proof of inability.</li>
+                    <li>Break overwhelming goals into smaller, manageable milestones.</li>
+                    <li>Keep your long-term purpose (dreams, family, personal growth) in mind during stressful moments.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>3. Frugality (Pagtitipid)</h3>
-    <ul>
-        <li><strong>Definition:</strong> The wise, mindful, and responsible management of money, materials, energy, and natural resources.</li>
-        <li><strong>Frugality vs. Stinginess:</strong>
-            <ul>
-                <li><em>Frugality:</em> Avoiding waste and spending intentionally on needs so you can save and share with others.</li>
-                <li><em>Stinginess (Kakuriputan):</em> Hoarding resources out of greed and refusing to help even when capable.</li>
-            </ul>
-        </li>
-        <li><strong>Practical Ways to Practice Frugality:</strong>
-            <ul>
-                <li>Distinguish between <strong>needs</strong> (essentials) and <strong>wants</strong> (impulsive desires).</li>
-                <li>Take care of school supplies, gadgets, uniforms, and school property so they last longer.</li>
-                <li>Conserve electricity, water, and food at home and in school.</li>
-                <li>Set aside a portion of your allowance regularly as savings.</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>3. Frugality (Pagtitipid)</h3>
+        <ul>
+            <li><strong>Definition:</strong> The wise, mindful, and responsible management of money, materials, energy, and natural resources.</li>
+            <li><strong>Frugality vs. Stinginess:</strong>
+                <ul>
+                    <li><em>Frugality:</em> Avoiding waste and spending intentionally on needs so you can save and share with others.</li>
+                    <li><em>Stinginess (Kakuriputan):</em> Hoarding resources out of greed and refusing to help even when capable.</li>
+                </ul>
+            </li>
+            <li><strong>Practical Ways to Practice Frugality:</strong>
+                <ul>
+                    <li>Distinguish between <strong>needs</strong> (essentials) and <strong>wants</strong> (impulsive desires).</li>
+                    <li>Take care of school supplies, gadgets, uniforms, and school property so they last longer.</li>
+                    <li>Conserve electricity, water, and food at home and in school.</li>
+                    <li>Set aside a portion of your allowance regularly as savings.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>How These Three Virtues Work Together</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Virtue</th>
-                <th>Primary Role</th>
-                <th>Real-Life Student Example</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Hardwork</strong></td>
-                <td>Generates effort and output</td>
-                <td>Reviewing notes daily and practicing math problems diligently.</td>
-            </tr>
-            <tr>
-                <td><strong>Determination</strong></td>
-                <td>Sustains effort through difficulty</td>
-                <td>Retaking or studying harder after failing a difficult exam without giving up.</td>
-            </tr>
-            <tr>
-                <td><strong>Frugality</strong></td>
-                <td>Protects and multiplies resources</td>
-                <td>Saving baon instead of impulse buying, and reusing notebooks or materials wisely.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>How These Three Virtues Work Together</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Virtue</th>
+                    <th>Primary Role</th>
+                    <th>Real-Life Student Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Hardwork</strong></td>
+                    <td>Generates effort and output</td>
+                    <td>Reviewing notes daily and practicing math problems diligently.</td>
+                </tr>
+                <tr>
+                    <td><strong>Determination</strong></td>
+                    <td>Sustains effort through difficulty</td>
+                    <td>Retaking or studying harder after failing a difficult exam without giving up.</td>
+                </tr>
+                <tr>
+                    <td><strong>Frugality</strong></td>
+                    <td>Protects and multiplies resources</td>
+                    <td>Saving baon instead of impulse buying, and reusing notebooks or materials wisely.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
     <!-- LESSON 4: TIME MANAGEMENT -->
-    <h2 id="lesson-4" class="lesson-section">4. Time Management (Pamamahala sa Paggamit ng Oras)</h2>
+    <section id="lesson4" class="lesson-panel" aria-label="Lesson 4: Time Management">
+        <h2>4. Time Management (Pamamahala sa Paggamit ng Oras)</h2>
 
-    <h3>Why Time Management Matters</h3>
-    <ul>
-        <li><strong>Time is Non-Renewable:</strong> Unlike money or material items, lost time can never be earned back. Everyone has the exact same 24 hours each day.</li>
-        <li><strong>Benefits of Managing Time Well:</strong> Reduces academic stress, prevents cramming, improves grades, creates balance between study and rest, and builds reliability.</li>
-    </ul>
+        <h3>Why Time Management Matters</h3>
+        <ul>
+            <li><strong>Time is Non-Renewable:</strong> Unlike money or material items, lost time can never be earned back. Everyone has the exact same 24 hours each day.</li>
+            <li><strong>Benefits of Managing Time Well:</strong> Reduces academic stress, prevents cramming, improves grades, creates balance between study and rest, and builds reliability.</li>
+        </ul>
 
-    <h3>The Eisenhower Priority Matrix</h3>
-    <p>Effective time management is not about doing <em>everything</em>—it is about prioritizing what truly matters based on <strong>urgency</strong> and <strong>importance</strong>:</p>
-    <table>
-        <thead>
-            <tr>
-                <th>Quadrant</th>
-                <th>Category</th>
-                <th>Examples</th>
-                <th>Action to Take</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Quadrant 1</strong></td>
-                <td>Urgent &amp; Important</td>
-                <td>Tomorrow's exam, project due today, family emergency.</td>
-                <td><strong>Do Immediately</strong></td>
-            </tr>
-            <tr>
-                <td><strong>Quadrant 2</strong></td>
-                <td>Not Urgent, but Important</td>
-                <td>Advance reviewing, long-term projects, exercise, skill-building.</td>
-                <td><strong>Schedule &amp; Prioritize</strong> (Zone of Excellence)</td>
-            </tr>
-            <tr>
-                <td><strong>Quadrant 3</strong></td>
-                <td>Urgent, but Not Important</td>
-                <td>Non-essential group chats, minor interruptions, sudden favors.</td>
-                <td><strong>Limit or Delegate</strong></td>
-            </tr>
-            <tr>
-                <td><strong>Quadrant 4</strong></td>
-                <td>Not Urgent &amp; Not Important</td>
-                <td>Endless scrolling, binge-watching during exam week, unproductive gossip.</td>
-                <td><strong>Eliminate / Minimize</strong></td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>The Eisenhower Priority Matrix</h3>
+        <p>Effective time management is not about doing <em>everything</em>—it is about prioritizing what truly matters based on <strong>urgency</strong> and <strong>importance</strong>:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quadrant</th>
+                    <th>Category</th>
+                    <th>Examples</th>
+                    <th>Action to Take</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Quadrant 1</strong></td>
+                    <td>Urgent &amp; Important</td>
+                    <td>Tomorrow's exam, project due today, family emergency.</td>
+                    <td><strong>Do Immediately</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Quadrant 2</strong></td>
+                    <td>Not Urgent, but Important</td>
+                    <td>Advance reviewing, long-term projects, exercise, skill-building.</td>
+                    <td><strong>Schedule &amp; Prioritize</strong> (Zone of Excellence)</td>
+                </tr>
+                <tr>
+                    <td><strong>Quadrant 3</strong></td>
+                    <td>Urgent, but Not Important</td>
+                    <td>Non-essential group chats, minor interruptions, sudden favors.</td>
+                    <td><strong>Limit or Delegate</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Quadrant 4</strong></td>
+                    <td>Not Urgent &amp; Not Important</td>
+                    <td>Endless scrolling, binge-watching during exam week, unproductive gossip.</td>
+                    <td><strong>Eliminate / Minimize</strong></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>Practical Strategies for Students</h3>
-    <ol>
-        <li><strong>Use a Daily To-Do List or Planner:</strong> Write down all assignments, deadlines, and exam dates so nothing is forgotten.</li>
-        <li><strong>Apply the Pomodoro Technique:</strong> Study with full focus for <strong>25 minutes</strong>, then take a <strong>5-minute break</strong>. After 4 cycles, take a longer 15–20 minute rest.</li>
-        <li><strong>Tackle the Hardest Task First ("Eat the Frog"):</strong> Finish your most difficult subject while your energy and focus are highest.</li>
-        <li><strong>Eliminate Digital Distractions:</strong> Put your phone on <em>Do Not Disturb</em> or place it in another room while studying.</li>
-        <li><strong>Respect Punctuality (Anti-"Filipino Time"):</strong> Arriving on time for classes, meetings, and deadlines shows respect for other people's time.</li>
-    </ol>
+        <h3>Practical Strategies for Students</h3>
+        <ol>
+            <li><strong>Use a Daily To-Do List or Planner:</strong> Write down all assignments, deadlines, and exam dates so nothing is forgotten.</li>
+            <li><strong>Apply the Pomodoro Technique:</strong> Study with full focus for <strong>25 minutes</strong>, then take a <strong>5-minute break</strong>. After 4 cycles, take a longer 15–20 minute rest.</li>
+            <li><strong>Tackle the Hardest Task First ("Eat the Frog"):</strong> Finish your most difficult subject while your energy and focus are highest.</li>
+            <li><strong>Eliminate Digital Distractions:</strong> Put your phone on <em>Do Not Disturb</em> or place it in another room while studying.</li>
+            <li><strong>Respect Punctuality (Anti-"Filipino Time"):</strong> Arriving on time for classes, meetings, and deadlines shows respect for other people's time.</li>
+        </ol>
 
-    <blockquote>
-        <strong>Remember:</strong> How you spend your hours today shapes the person you become tomorrow. Manage your time with discipline, work with excellence, practice justice, and live with purpose.
-    </blockquote>
+        <blockquote>
+            <strong>Remember:</strong> How you spend your hours today shapes the person you become tomorrow. Manage your time with discipline, work with excellence, practice justice, and live with purpose.
+        </blockquote>
+    </section>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
@@ -272,24 +288,51 @@
 </div>
 
 <script>
-    const navLinks = document.querySelectorAll('.lesson-nav a');
-    const sections = document.querySelectorAll('.lesson-section');
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
 
-    function updateActiveLesson() {
-        let currentId = '';
-        sections.forEach(section => {
-            if (section.getBoundingClientRect().top <= 140) {
-                currentId = section.getAttribute('id');
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
             }
-        });
+        }
 
         navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
         });
-    }
 
-    window.addEventListener('scroll', updateActiveLesson, { passive: true });
-    updateActiveLesson();
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
 </script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
