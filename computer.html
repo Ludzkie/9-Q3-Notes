@@ -6,6 +6,14 @@
     <title>Computer 9</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+    </style>
 </head>
 <body data-subject="computer">
 
@@ -14,25 +22,34 @@
 
     <h1>Computer 9 – Unit III: CSS (Cascading Style Sheet) for Web Design</h1>
 
+    <!-- LESSON SWITCHER (#lesson1 to #lesson4) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Syntax &amp; Selectors</a>
+        <a href="#lesson2" data-lesson="lesson2">Lesson 2: What is CSS?</a>
+        <a href="#lesson3" data-lesson="lesson3">Lesson 3: Colors &amp; Backgrounds</a>
+        <a href="#lesson4" data-lesson="lesson4">Lesson 4: Fonts &amp; Text</a>
+    </nav>
+
     <!-- LESSON 1: SYNTAX AND SELECTORS -->
-    <h2>Lesson 1: Syntax and Selectors</h2>
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Syntax and Selectors">
+        <h2>Lesson 1: Syntax and Selectors</h2>
 
-    <h3>1.1 CSS Syntax and Rule-Sets</h3>
-    <ul>
-        <li><strong>Syntax:</strong> The logical arrangement of words, codes, and symbols to form a cohesive statement that ensures the correct CSS rule-set is executed[cite: 21].</li>
-        <li><strong>Rule-Set:</strong> A CSS statement composed of two major parts: a <strong>selector</strong> and a <strong>declaration block</strong>[cite: 22, 28].</li>
-        <li><strong>Parts of a Rule-Set:</strong>
-            <ul>
-                <li><strong>Selector:</strong> Identifies the HTML element you want to style (e.g., <code>h1</code>)[cite: 22].</li>
-                <li><strong>Declaration Block:</strong> Contains one or more declarations enclosed inside a pair of curly brackets <code>{ }</code>[cite: 22, 28].</li>
-                <li><strong>Declaration:</strong> A single styling instruction consisting of a <strong>property</strong> and a <strong>value</strong> separated by a colon (<code>:</code>), and always ending with a semicolon (<code>;</code>)[cite: 22, 28].</li>
-                <li><strong>Property:</strong> Identifies which aspect of the element you want to style (e.g., <code>color</code>, <code>background</code>, <code>font</code>, <code>padding</code>)[cite: 22].</li>
-                <li><strong>Value:</strong> Identifies the specific style assigned to the property (e.g., <code>blue</code>, <code>white</code>, <code>center</code>)[cite: 22].</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>1.1 CSS Syntax and Rule-Sets</h3>
+        <ul>
+            <li><strong>Syntax:</strong> The logical arrangement of words, codes, and symbols to form a cohesive statement that ensures the correct CSS rule-set is executed.</li>
+            <li><strong>Rule-Set:</strong> A CSS statement composed of two major parts: a <strong>selector</strong> and a <strong>declaration block</strong>.</li>
+            <li><strong>Parts of a Rule-Set:</strong>
+                <ul>
+                    <li><strong>Selector:</strong> Identifies the HTML element you want to style (e.g., <code>h1</code>).</li>
+                    <li><strong>Declaration Block:</strong> Contains one or more declarations enclosed inside a pair of curly brackets <code>{ }</code>.</li>
+                    <li><strong>Declaration:</strong> A single styling instruction consisting of a <strong>property</strong> and a <strong>value</strong> separated by a colon (<code>:</code>), and always ending with a semicolon (<code>;</code>).</li>
+                    <li><strong>Property:</strong> Identifies which aspect of the element you want to style (e.g., <code>color</code>, <code>background</code>, <code>font</code>, <code>padding</code>).</li>
+                    <li><strong>Value:</strong> Identifies the specific style assigned to the property (e.g., <code>blue</code>, <code>white</code>, <code>center</code>).</li>
+                </ul>
+            </li>
+        </ul>
 
-    <pre><code>/* Anatomy of a CSS Rule-Set */
+        <pre><code>/* Anatomy of a CSS Rule-Set */
 selector {
     property: value;
     property: value;
@@ -44,46 +61,46 @@ h1 {
     background: white;
 }</code></pre>
 
-    <h3>1.2 Four Types of CSS Selectors</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Selector Type</th>
-                <th>Symbol / Syntax</th>
-                <th>Purpose &amp; Scope</th>
-                <th>Example</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Element Selector</strong>[cite: 22]</td>
-                <td>Element name without angle brackets <code>&lt;&gt;</code>[cite: 22, 30]</td>
-                <td>Styles all instances of a specific HTML tag on the page[cite: 22].</td>
-                <td><code>h1 { color: darkgreen; text-align: center; }</code>[cite: 22]</td>
-            </tr>
-            <tr>
-                <td><strong>ID Selector</strong>[cite: 23]</td>
-                <td>Pound/number sign (<code>#</code>) + name (cannot start with a number)[cite: 23]</td>
-                <td>Unique identifier that styles <strong>only one</strong> single element matching <code>id="name"</code>[cite: 23, 28].</td>
-                <td><code>#sample123 { text-align: center; color: cyan; }</code>[cite: 23]</td>
-            </tr>
-            <tr>
-                <td><strong>Class Selector</strong>[cite: 25]</td>
-                <td>Period (<code>.</code>) + name (cannot start with a number)[cite: 25]</td>
-                <td>Styles <strong>multiple</strong> elements that share the same <code>class="name"</code> attribute[cite: 25, 28].</td>
-                <td><code>.sample123 { text-align: center; color: gray; }</code>[cite: 25]</td>
-            </tr>
-            <tr>
-                <td><strong>Group Selector</strong>[cite: 26]</td>
-                <td>Selectors separated by a comma (<code>,</code>)[cite: 26]</td>
-                <td>Minimizes code by applying the exact same style rules to multiple elements at once[cite: 26, 28].</td>
-                <td><code>h1, h2, p { text-align: center; color: black; }</code>[cite: 26]</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>1.2 Four Types of CSS Selectors</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Selector Type</th>
+                    <th>Symbol / Syntax</th>
+                    <th>Purpose &amp; Scope</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Element Selector</strong></td>
+                    <td>Element name without angle brackets <code>&lt;&gt;</code></td>
+                    <td>Styles all instances of a specific HTML tag on the page.</td>
+                    <td><code>h1 { color: darkgreen; text-align: center; }</code></td>
+                </tr>
+                <tr>
+                    <td><strong>ID Selector</strong></td>
+                    <td>Pound/number sign (<code>#</code>) + name (cannot start with a number)</td>
+                    <td>Unique identifier that styles <strong>only one</strong> single element matching <code>id="name"</code>.</td>
+                    <td><code>#sample123 { text-align: center; color: cyan; }</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Class Selector</strong></td>
+                    <td>Period (<code>.</code>) + name (cannot start with a number)</td>
+                    <td>Styles <strong>multiple</strong> elements that share the same <code>class="name"</code> attribute.</td>
+                    <td><code>.sample123 { text-align: center; color: gray; }</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Group Selector</strong></td>
+                    <td>Selectors separated by a comma (<code>,</code>)</td>
+                    <td>Minimizes code by applying the exact same style rules to multiple elements at once.</td>
+                    <td><code>h1, h2, p { text-align: center; color: black; }</code></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h4>Code Examples of Selectors in HTML</h4>
-    <pre><code>&lt;!DOCTYPE html&gt;
+        <h4>Code Examples of Selectors in HTML</h4>
+        <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;
 &lt;style&gt;
@@ -104,63 +121,65 @@ h1 {
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 
-    <h3>1.3 CSS Comments</h3>
-    <ul>
-        <li><strong>Syntax:</strong> Enclosed between an opening comment bar (<code>/*</code>) and a closing comment bar (<code>*/</code>)[cite: 27].</li>
-        <li><strong>Purpose:</strong> Acts as side notes, explanations, or bookmarks for developers reading the source code[cite: 27, 28].</li>
-        <li><strong>Browser Behavior:</strong> Ignored by the web browser—comments are not executed as code and never appear on the rendered web page[cite: 27, 30]. Can be placed anywhere inside CSS or within <code>&lt;style&gt;</code> blocks[cite: 27].</li>
-    </ul>
+        <h3>1.3 CSS Comments</h3>
+        <ul>
+            <li><strong>Syntax:</strong> Enclosed between an opening comment bar (<code>/*</code>) and a closing comment bar (<code>*/</code>).</li>
+            <li><strong>Purpose:</strong> Acts as side notes, explanations, or bookmarks for developers reading the source code.</li>
+            <li><strong>Browser Behavior:</strong> Ignored by the web browser—comments are not executed as code and never appear on the rendered web page. Can be placed anywhere inside CSS or within <code>&lt;style&gt;</code> blocks.</li>
+        </ul>
 
-    <pre><code>/* Attention! This is a CSS comment and will not show up in the browser. */</code></pre>
+        <pre><code>/* Attention! This is a CSS comment and will not show up in the browser. */</code></pre>
+    </section>
 
     <!-- LESSON 2: WHAT IS CSS? -->
-    <h2>Lesson 2: What is CSS?</h2>
+    <section id="lesson2" class="lesson-panel" aria-label="Lesson 2: What is CSS?">
+        <h2>Lesson 2: What is CSS?</h2>
 
-    <h3>2.1 Core Concept &amp; Relationship with HTML</h3>
-    <ul>
-        <li><strong>Cascading Style Sheet (CSS):</strong> A style sheet language used to manage the visual presentation, layout, and design of HTML elements on a web page[cite: 31, 38].</li>
-        <li><strong>HTML vs. CSS Analogy:</strong>
-            <ul>
-                <li><strong>Building Analogy:</strong> <em>HTML</em> is the structure (foundation, walls, floors, roof)[cite: 32]; <em>CSS</em> is the visual design (paint colors, lighting, furniture, fixtures)[cite: 32].</li>
-                <li><strong>Pizza Analogy:</strong> <em>HTML</em> is the crust/dough[cite: 32]; <em>CSS</em> is the toppings[cite: 32].</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>2.1 Core Concept &amp; Relationship with HTML</h3>
+        <ul>
+            <li><strong>Cascading Style Sheet (CSS):</strong> A style sheet language used to manage the visual presentation, layout, and design of HTML elements on a web page.</li>
+            <li><strong>HTML vs. CSS Analogy:</strong>
+                <ul>
+                    <li><strong>Building Analogy:</strong> <em>HTML</em> is the structure (foundation, walls, floors, roof); <em>CSS</em> is the visual design (paint colors, lighting, furniture, fixtures).</li>
+                    <li><strong>Pizza Analogy:</strong> <em>HTML</em> is the crust/dough; <em>CSS</em> is the toppings.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>2.2 Three Ways to Insert CSS in HTML</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Method</th>
-                <th>Where It Is Placed</th>
-                <th>Best Used For</th>
-                <th>Key Syntax / Requirement</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>1. External Style Sheet</strong>[cite: 32]</td>
-                <td>A separate <code>.css</code> file linked inside the HTML <code>&lt;head&gt;</code> using <code>&lt;link&gt;</code>[cite: 32, 33].</td>
-                <td>Styling an entire multi-page website from a single centralized file[cite: 32, 36].</td>
-                <td>Saved with <code>.css</code> extension; <strong>must not</strong> contain any HTML tags[cite: 33, 37].</td>
-            </tr>
-            <tr>
-                <td><strong>2. Internal Style Sheet</strong>[cite: 33]</td>
-                <td>Inside the <code>&lt;style&gt;</code> element within the HTML <code>&lt;head&gt;</code> section[cite: 33].</td>
-                <td>Applying unique styles to a single HTML web page only[cite: 33].</td>
-                <td>Enclosed within <code>&lt;style&gt; ... &lt;/style&gt;</code> tags[cite: 33].</td>
-            </tr>
-            <tr>
-                <td><strong>3. Inline Style Sheet</strong>[cite: 34]</td>
-                <td>Directly inside a specific HTML opening tag using the <code>style</code> attribute[cite: 34].</td>
-                <td>Quick, one-off styling for a single specific element (use sparingly)[cite: 34, 37].</td>
-                <td><code>&lt;tag style="property: value;"&gt;</code>[cite: 34]</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>2.2 Three Ways to Insert CSS in HTML</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Where It Is Placed</th>
+                    <th>Best Used For</th>
+                    <th>Key Syntax / Requirement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. External Style Sheet</strong></td>
+                    <td>A separate <code>.css</code> file linked inside the HTML <code>&lt;head&gt;</code> using <code>&lt;link&gt;</code>.</td>
+                    <td>Styling an entire multi-page website from a single centralized file.</td>
+                    <td>Saved with <code>.css</code> extension; <strong>must not</strong> contain any HTML tags.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Internal Style Sheet</strong></td>
+                    <td>Inside the <code>&lt;style&gt;</code> element within the HTML <code>&lt;head&gt;</code> section.</td>
+                    <td>Applying unique styles to a single HTML web page only.</td>
+                    <td>Enclosed within <code>&lt;style&gt; ... &lt;/style&gt;</code> tags.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Inline Style Sheet</strong></td>
+                    <td>Directly inside a specific HTML opening tag using the <code>style</code> attribute.</td>
+                    <td>Quick, one-off styling for a single specific element (use sparingly).</td>
+                    <td><code>&lt;tag style="property: value;"&gt;</code></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h4>Syntax Examples for All Three Methods</h4>
-    <pre><code>&lt;!-- 1. EXTERNAL STYLE SHEET (in index.html) --&gt;
+        <h4>Syntax Examples for All Three Methods</h4>
+        <pre><code>&lt;!-- 1. EXTERNAL STYLE SHEET (in index.html) --&gt;
 &lt;head&gt;
     &lt;link rel="stylesheet" type="text/css" href="samplestylesheet.css"&gt;
 &lt;/head&gt;
@@ -180,111 +199,113 @@ h1 { color: white; margin-left: 30px; }
 &lt;!-- 3. INLINE STYLE SHEET --&gt;
 &lt;h2 style="color: black; background-color: yellow; margin-left: 20px;"&gt;Sample Heading&lt;/h2&gt;</code></pre>
 
-    <h3>2.3 Advantages of Using CSS</h3>
-    <ol>
-        <li><strong>Worry-free Coding:</strong> Automatically resolves redundant styles by applying the last defined rule, eliminating manual proofreading for conflicting styles[cite: 36].</li>
-        <li><strong>Efficient:</strong> Saves time from tedious line-by-line editing, making large websites much easier to build and maintain[cite: 36].</li>
-        <li><strong>Consistent Design:</strong> Keeps design uniform, clean, and elegant across pages so visitors focus on content[cite: 36].</li>
-        <li><strong>Faster Loading:</strong> Centralizing styles in one <code>.css</code> file reduces repeated inline code, helping web pages load faster[cite: 36].</li>
-        <li><strong>Browser Compatibility:</strong> Optimizes website layouts so content renders properly across major web browsers[cite: 36].</li>
-    </ol>
+        <h3>2.3 Advantages of Using CSS</h3>
+        <ol>
+            <li><strong>Worry-free Coding:</strong> Automatically resolves redundant styles by applying the last defined rule, eliminating manual proofreading for conflicting styles.</li>
+            <li><strong>Efficient:</strong> Saves time from tedious line-by-line editing, making large websites much easier to build and maintain.</li>
+            <li><strong>Consistent Design:</strong> Keeps design uniform, clean, and elegant across pages so visitors focus on content.</li>
+            <li><strong>Faster Loading:</strong> Centralizing styles in one <code>.css</code> file reduces repeated inline code, helping web pages load faster.</li>
+            <li><strong>Browser Compatibility:</strong> Optimizes website layouts so content renders properly across major web browsers.</li>
+        </ol>
 
-    <h3>2.4 CSS Order of Priority (Cascading Rules)</h3>
-    <p>When multiple styles target the same HTML element and overlap, CSS follows a strict priority hierarchy from highest to lowest[cite: 36, 39]:</p>
-    <ol>
-        <li><strong>Inline Style Sheet (Highest Priority):</strong> Always overrides both internal and external styles[cite: 36, 39].</li>
-        <li><strong>Internal and External Style Sheets:</strong> Evaluated in the order they appear in the HTML document—<strong>whichever comes last wins</strong>[cite: 34, 35, 36]. (If <code>&lt;style&gt;</code> is placed after <code>&lt;link&gt;</code>, internal overrides external; if <code>&lt;link&gt;</code> is placed after <code>&lt;style&gt;</code>, external overrides internal)[cite: 35].</li>
-        <li><strong>Browser Default Style (Lowest Priority):</strong> Applied automatically when no CSS rules are defined[cite: 36, 39].</li>
-    </ol>
+        <h3>2.4 CSS Order of Priority (Cascading Rules)</h3>
+        <p>When multiple styles target the same HTML element and overlap, CSS follows a strict priority hierarchy from highest to lowest:</p>
+        <ol>
+            <li><strong>Inline Style Sheet (Highest Priority):</strong> Always overrides both internal and external styles.</li>
+            <li><strong>Internal and External Style Sheets:</strong> Evaluated in the order they appear in the HTML document—<strong>whichever comes last wins</strong>. (If <code>&lt;style&gt;</code> is placed after <code>&lt;link&gt;</code>, internal overrides external; if <code>&lt;link&gt;</code> is placed after <code>&lt;style&gt;</code>, external overrides internal).</li>
+            <li><strong>Browser Default Style (Lowest Priority):</strong> Applied automatically when no CSS rules are defined.</li>
+        </ol>
+    </section>
 
     <!-- LESSON 3: COLORS AND BACKGROUNDS -->
-    <h2>Lesson 3: Colors and Backgrounds</h2>
+    <section id="lesson3" class="lesson-panel" aria-label="Lesson 3: Colors and Backgrounds">
+        <h2>Lesson 3: Colors and Backgrounds</h2>
 
-    <h3>3.1 Three Ways to Define Colors in CSS</h3>
-    <p>CSS allows you to add colors to text and backgrounds using three standard formats recognized by all web browsers (HTML supports <strong>140 standard color names</strong>)[cite: 42, 53].</p>
-    <table>
-        <thead>
-            <tr>
-                <th>Color Format</th>
-                <th>Syntax / Pattern</th>
-                <th>How It Works</th>
-                <th>Example</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>1. Color Name</strong>[cite: 42]</td>
-                <td>Standard English color keyword[cite: 42, 53]</td>
-                <td>Uses one of the 140 predefined HTML/CSS color names directly[cite: 42, 53].</td>
-                <td><code>color: white; background-color: red;</code>[cite: 42]</td>
-            </tr>
-            <tr>
-                <td><strong>2. RGB Value</strong>[cite: 43]</td>
-                <td><code>rgb(red, green, blue)</code>[cite: 43]</td>
-                <td>Combines Red, Green, and Blue intensities ranging from <code>0</code> to <code>255</code> (<code>rgb(0,0,0)</code> is black; <code>rgb(255,255,255)</code> is white)[cite: 43, 53].</td>
-                <td><code>background-color: rgb(255, 0, 0);</code> (Red)[cite: 43]</td>
-            </tr>
-            <tr>
-                <td><strong>3. HEX Value</strong>[cite: 44]</td>
-                <td><code>#RRGGBB</code> (6-digit hexadecimal)[cite: 44, 53]</td>
-                <td>Uses hex pairs from <code>00</code> (lowest intensity) to <code>FF</code> (highest intensity) for Red, Green, and Blue[cite: 44, 53].</td>
-                <td><code>background-color: #FF0000;</code> (Red)[cite: 44]</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>3.1 Three Ways to Define Colors in CSS</h3>
+        <p>CSS allows you to add colors to text and backgrounds using three standard formats recognized by all web browsers (HTML supports <strong>140 standard color names</strong>).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Color Format</th>
+                    <th>Syntax / Pattern</th>
+                    <th>How It Works</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Color Name</strong></td>
+                    <td>Standard English color keyword</td>
+                    <td>Uses one of the 140 predefined HTML/CSS color names directly.</td>
+                    <td><code>color: white; background-color: red;</code></td>
+                </tr>
+                <tr>
+                    <td><strong>2. RGB Value</strong></td>
+                    <td><code>rgb(red, green, blue)</code></td>
+                    <td>Combines Red, Green, and Blue intensities ranging from <code>0</code> to <code>255</code> (<code>rgb(0,0,0)</code> is black; <code>rgb(255,255,255)</code> is white).</td>
+                    <td><code>background-color: rgb(255, 0, 0);</code> (Red)</td>
+                </tr>
+                <tr>
+                    <td><strong>3. HEX Value</strong></td>
+                    <td><code>#RRGGBB</code> (6-digit hexadecimal)</td>
+                    <td>Uses hex pairs from <code>00</code> (lowest intensity) to <code>FF</code> (highest intensity) for Red, Green, and Blue.</td>
+                    <td><code>background-color: #FF0000;</code> (Red)</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h4>Color Pickers &amp; Web Design Best Practices</h4>
-    <ul>
-        <li><strong>Online Color Pickers:</strong> Visual tools on the web that let you pick any shade and immediately copy its corresponding <strong>HEX</strong> (e.g., <code>#39E812</code>) or <strong>RGB</strong> (e.g., <code>57, 232, 18</code>) values[cite: 45, 53].</li>
-        <li><strong>Readability First:</strong> Always prioritize text readability—<strong>dark text on a light background</strong> (such as white) causes the least eye strain[cite: 45, 53].</li>
-        <li><strong>Color Harmony:</strong> Tone down harsh "hot" colors (bright red, yellow, orange) and use complementary colors so page elements do not clash[cite: 45].</li>
-    </ul>
+        <h4>Color Pickers &amp; Web Design Best Practices</h4>
+        <ul>
+            <li><strong>Online Color Pickers:</strong> Visual tools on the web that let you pick any shade and immediately copy its corresponding <strong>HEX</strong> (e.g., <code>#39E812</code>) or <strong>RGB</strong> (e.g., <code>57, 232, 18</code>) values.</li>
+            <li><strong>Readability First:</strong> Always prioritize text readability—<strong>dark text on a light background</strong> (such as white) causes the least eye strain.</li>
+            <li><strong>Color Harmony:</strong> Tone down harsh "hot" colors (bright red, yellow, orange) and use complementary colors so page elements do not clash.</li>
+        </ul>
 
-    <h3>3.2 CSS Background Properties</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Property</th>
-                <th>Function</th>
-                <th>Common Values</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>background-color</code></td>
-                <td>Sets a solid background color for an element[cite: 42, 52].</td>
-                <td>Color name (<code>red</code>), RGB (<code>rgb(255,0,0)</code>), or HEX (<code>#FF0000</code>)[cite: 42, 43, 44].</td>
-            </tr>
-            <tr>
-                <td><code>background-image</code>[cite: 52]</td>
-                <td>Sets one or more images as the element's background (tiles/repeats across the entire element by default)[cite: 46, 52].</td>
-                <td><code>url("image.png")</code>[cite: 46]</td>
-            </tr>
-            <tr>
-                <td><code>background-repeat</code>[cite: 52]</td>
-                <td>Controls if and how a background image repeats[cite: 47, 48, 52].</td>
-                <td><code>repeat-x</code> (horizontal), <code>repeat-y</code> (vertical), <code>no-repeat</code> (once only)[cite: 47, 48, 54].</td>
-            </tr>
-            <tr>
-                <td><code>background-position</code>[cite: 52]</td>
-                <td>Sets the starting placement of a background image so it doesn't clash with foreground text[cite: 48, 52].</td>
-                <td><code>left top</code>, <code>left center</code>, <code>left bottom</code>, <code>right top</code>, <code>right center</code>, <code>right bottom</code>, <code>center top</code>, <code>center center</code>, <code>center bottom</code>[cite: 48, 53].</td>
-            </tr>
-            <tr>
-                <td><code>background-attachment</code>[cite: 52]</td>
-                <td>Determines whether the background image scrolls with the page or stays fixed in place[cite: 50, 52].</td>
-                <td><code>scroll</code> (default), <code>fixed</code> (immovable), <code>local</code>, <code>initial</code>, <code>inherit</code>[cite: 50].</td>
-            </tr>
-            <tr>
-                <td><code>background</code>[cite: 52]</td>
-                <td><strong>Shorthand property</strong> that sets multiple background properties in a single line[cite: 51, 52].</td>
-                <td>Must follow the exact order: <code>color</code> &rarr; <code>image</code> &rarr; <code>repeat</code> &rarr; <code>attachment</code> &rarr; <code>position</code>[cite: 52].</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>3.2 CSS Background Properties</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Function</th>
+                    <th>Common Values</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>background-color</code></td>
+                    <td>Sets a solid background color for an element.</td>
+                    <td>Color name (<code>red</code>), RGB (<code>rgb(255,0,0)</code>), or HEX (<code>#FF0000</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>background-image</code></td>
+                    <td>Sets one or more images as the element's background (tiles/repeats across the entire element by default).</td>
+                    <td><code>url("image.png")</code></td>
+                </tr>
+                <tr>
+                    <td><code>background-repeat</code></td>
+                    <td>Controls if and how a background image repeats.</td>
+                    <td><code>repeat-x</code> (horizontal), <code>repeat-y</code> (vertical), <code>no-repeat</code> (once only).</td>
+                </tr>
+                <tr>
+                    <td><code>background-position</code></td>
+                    <td>Sets the starting placement of a background image so it doesn't clash with foreground text.</td>
+                    <td><code>left top</code>, <code>left center</code>, <code>left bottom</code>, <code>right top</code>, <code>right center</code>, <code>right bottom</code>, <code>center top</code>, <code>center center</code>, <code>center bottom</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>background-attachment</code></td>
+                    <td>Determines whether the background image scrolls with the page or stays fixed in place.</td>
+                    <td><code>scroll</code> (default), <code>fixed</code> (immovable), <code>local</code>, <code>initial</code>, <code>inherit</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>background</code></td>
+                    <td><strong>Shorthand property</strong> that sets multiple background properties in a single line.</td>
+                    <td>Must follow the exact order: <code>color</code> &rarr; <code>image</code> &rarr; <code>repeat</code> &rarr; <code>attachment</code> &rarr; <code>position</code>.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h4>Code Examples: Background Control &amp; Shorthand Syntax</h4>
-    <pre><code>/* 1. Full Background Control (No-repeat, Positioned, Fixed) */
+        <h4>Code Examples: Background Control &amp; Shorthand Syntax</h4>
+        <pre><code>/* 1. Full Background Control (No-repeat, Positioned, Fixed) */
 body {
     background-image: url("lightyellow.png");
     background-repeat: no-repeat;
@@ -304,19 +325,260 @@ body {
 body {
     background: #00ffff url("pattern.jpg") no-repeat fixed right top;
 }</code></pre>
+    </section>
 
-    <blockquote>
-        <strong>Important Coding Reminders:</strong><br>
-        1. Never put a space between a number and its unit (write <code>margin-left: 30px;</code>, <strong>not</strong> <code>30 px;</code>), or the browser will ignore the property[cite: 37].<br>
-        2. Avoid excessive inline styles—overusing them defeats the efficiency and maintainability of CSS[cite: 37].<br>
-        3. When using the <code>background</code> shorthand property, always follow the proper sequence: <code>background-color</code> &rarr; <code>background-image</code> &rarr; <code>background-repeat</code> &rarr; <code>background-attachment</code> &rarr; <code>background-position</code>[cite: 52].
-    </blockquote>
+    <!-- LESSON 4: FONTS AND TEXT FORMATTING (COMPLETE) -->
+    <section id="lesson4" class="lesson-panel" aria-label="Lesson 4: Fonts and Text Formatting">
+        <h2>Lesson 4: Fonts and Text Formatting</h2>
+
+        <h3>4.0 Overview: Text vs. Font Properties</h3>
+        <p>CSS lets you style both text layout and font appearance to make web typography clean, readable, and credible across devices.</p>
+        <ul>
+            <li><strong>CSS Text Properties:</strong> Include <code>color</code>, alignment, decoration, transformation, <code>letter-spacing</code>, height, text direction, word spacing, <code>line-height</code>, and <code>text-shadow</code></li>
+            <li><strong>CSS Font Properties:</strong> Include <code>font-family</code>, <code>font-style</code>, <code>font-size</code>, <code>font-weight</code>, and <code>font-variant</code>.</li>
+        </ul>
+
+        <h3>4.1 CSS Text Formatting &amp; Choosing the Right Font</h3>
+        <p>Hard-to-read text or overly noisy styling hurts site credibility and visitor engagement; once a font is chosen, it can be embedded using <code>@font-face</code>.</p>
+        <ul>
+            <li><strong>Clarity:</strong> Keep text clear and easy to read; avoid fancy styles for body/paragraph content</li>
+            <li><strong>Emphasis:</strong> Reserve bold and italic styles for emphasizing select words, headings, and key terms</li>
+            <li><strong>Licensing:</strong> Verify usage rights before using any font—not all free downloads allow website embedding.</li>
+        </ul>
+
+        <h4>Sample Multi-Property Styling Rule</h4>
+        <pre><code>p {
+    font-family: 'Open Sans', 'Trebuchet MS', 'Arial', 'sans-serif';
+    font-size: 14px;
+    color: #333;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    font-weight: normal;
+    font-style: italic;
+    text-transform: none;
+    text-align: center;
+    text-decoration: none;
+    text-indent: 10px;
+    text-shadow: 3px 3px 3px #ccc;
+}</code></pre>
+
+        <h3>4.2 CSS Font Families</h3>
+        <p>CSS distinguishes between preferred font names and fallback <strong>generic families</strong> used when a browser does not support the primary font.</p>
+        <ul>
+            <li><strong>Font Family (Preferred Font):</strong> Specifies a chosen typeface name (e.g., <code>"Palatino Linotype"</code>, <code>"Times New Roman"</code>); any font name containing more than one word <strong>must be enclosed in quotation marks</strong></li>
+            <li><strong>Generic Family (Fallback):</strong> Acts as a default fallback when preferred fonts are unavailable—includes <strong>Serif</strong>, <strong>Sans-serif</strong>, <strong>Cursive</strong>, <strong>Fantasy</strong>, and <strong>Monospace</strong></li>
+            <li><strong>Serif vs. Sans-serif:</strong> <em>Serifs</em> are small strokes/lines at the ends of characters (e.g., Times New Roman, Palatino Linotype, Bookman Old Style); <em>Sans-serif</em> means "without" serifs and is generally easier to read on screens due to smoother edges.</li>
+        </ul>
+
+        <pre><code>p.serif {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+}
+
+p.sans-serif {
+    font-family: "Times New Roman", Times, sans-serif;
+}</code></pre>
+
+        <h3>4.3 CSS Font Size (Pixels, Em, and Percent)</h3>
+        <p>Normal text defaults to <code>16px</code> when no <code>font-size</code> is specified; sizes can be set using <strong>absolute</strong> or <strong>relative</strong> approaches across three units.</p>
+        <ul>
+            <li><strong>Absolute vs. Relative Sizing:</strong> Absolute sizing fixes size directly (restricting user scaling in some contexts), whereas relative sizing allows text/elements to scale smoothly with surrounding elements and browser zoom/text-resize controls</li>
+            <li><strong>Pixels (<code>px</code>):</strong> Gives direct control over exact pixel dimensions while still working with browser zoom</li>
+            <li><strong>Em (<code>em</code>):</strong> Relative unit where <code>1em</code> equals the current font size (<code>16px</code> by default), calculated via <code>em = pixels / 16</code>; older versions of Internet Explorer do not support <code>em</code></li>
+            <li><strong>Percent (<code>%</code>):</strong> Scales font size as a percentage relative to the base/parent size; setting a default <code>font-size</code> on <code>body</code> pairs well with <code>em</code> values scaling up or down.</li>
+        </ul>
+
+        <pre><code>/* Pixels Example */
+h1 { font-size: 50px; }
+h2 { font-size: 20px; }
+p  { font-size: 15px; }
+
+/* Em &amp; Percent Example (1em = 16px base -&gt; 50/16 = 3.125em, 20/16 = 1.25em, 15/16 = 0.9375em) */
+body { font-size: 120%; }
+h1   { font-size: 3.125em; }
+h2   { font-size: 1.25em; }
+p    { font-size: 0.9375em; }</code></pre>
+
+        <h3>4.4 The Text Color</h3>
+        <ul>
+            <li><strong>Color Formats:</strong> Just like background colors, text <code>color</code> can be set using <strong>color names</strong>, <strong>RGB values</strong>, or <strong>HEX values</strong>.</li>
+        </ul>
+
+        <pre><code>body {
+    color: black;
+    background-color: cyan;
+}
+h1 {
+    color: cyan;
+}</code></pre>
+
+        <h3>4.5 Letter-Spacing &amp; Line-Height</h3>
+        <ul>
+            <li><strong><code>letter-spacing</code>:</strong> Adjusts horizontal spacing between characters (supports positive values like <code>3px</code>, <code>0px</code>, or negative values like <code>-1px</code>); results can vary by <code>font-family</code>, so test with your chosen font</li>
+            <li><strong><code>line-height</code>:</strong> Controls vertical spacing before and after each line in a paragraph using three value types:
+                <ul>
+                    <li><strong>Number:</strong> Multiplies <code>font-size</code> by the number (e.g., <code>14px</code> &times; <code>1.2</code> = <code>16.8px</code>)</li>
+                    <li><strong>Percentage:</strong> Multiplies <code>font-size</code> by the percentage converted to decimal (e.g., <code>120%</code> = <code>1.2</code>)</li>
+                    <li><strong>Absolute Measurement:</strong> Sets an explicit fixed height such as <code>line-height: 17px;</code> (update manually if <code>font-size</code> changes, unlike relative values that scale automatically).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>4.6 Font Weight</h3>
+        <p>The <code>font-weight</code> property controls letter thickness; loading too many font styles (such as from Google Fonts) can slow down page load time, so select only the weights you need.</p>
+        <ul>
+            <li><strong>Numerical Weight:</strong> Uses numeric weights available in the font (e.g., <code>300</code>, <code>400</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code>, with higher numbers appearing heavier)</li>
+            <li><strong><code>bold</code>:</strong> Applies generic bold styling in CSS</li>
+            <li><strong><code>normal</code>:</strong> Renders default weight (note that if a bold font choice is set, text may still appear bold even when set to <code>normal</code>)</li>
+            <li><strong><code>bolder</code> / <code>lighter</code>:</strong> Shifts weight relatively heavier or lighter than the surrounding/inherited style, when supported.</li>
+        </ul>
+
+        <pre><code>p.thicker { font-weight: 900; }
+p.thick   { font-weight: bold; }
+p.light   { font-weight: lighter; }
+p.normal  { font-weight: normal; }</code></pre>
+
+        <h3>4.7 CSS Font Style</h3>
+        <p>The <code>font-style</code> property controls slant/italic styling using three values:</p>
+        <ul>
+            <li><strong><code>normal</code>:</strong> Displays the font family as it appears before slant modification</li>
+            <li><strong><code>italic</code>:</strong> Displays the italicized form of the selected text</li>
+            <li><strong><code>oblique</code>:</strong> Produces a slanted/oblique variant (similar to a bold-italic slant effect when supported).</li>
+        </ul>
+
+        <pre><code>p.italic  { font-style: italic; }
+p.normal  { font-style: normal; }
+p.oblique { font-style: oblique; }</code></pre>
+
+        <h3>4.8 Text Alignment &amp; Vertical Alignment</h3>
+        <p>The <code>text-align</code> property sets horizontal text alignment and only works on <strong>block-level elements</strong> (elements that create line breaks around themselves, such as <code>h1</code>, <code>p</code>, and <code>div</code>).</p>
+        <ul>
+            <li><strong>Horizontal Values (<code>text-align</code>):</strong> <code>left</code>, <code>right</code>, <code>center</code>, and <code>justify</code> (aligns flush to both left and right edges like a newspaper, though web use is limited because uneven word spacing can reduce readability)</li>
+            <li><strong>Vertical Alignment (<code>vertical-align</code>):</strong> Aligns text/elements relative to their parent element or inline image:
+                <ul>
+                    <li><code>top</code>: Aligns top of element with tallest parent element on the same line</li>
+                    <li><code>bottom</code>: Aligns bottom of element with bottom of parent element on the same line</li>
+                    <li><code>text-top</code>: Aligns top of element with top of parent element's font</li>
+                    <li><code>text-bottom</code>: Aligns bottom of element with bottom of parent element's font</li>
+                    <li><code>baseline</code>: Aligns baseline of element with baseline of parent element</li>
+                    <li><code>middle</code>: Aligns midpoint of element with midpoint of parent element.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <pre><code>/* Horizontal Alignment */
+h1        { text-align: center; }
+p.left    { text-align: left; }
+p.right   { text-align: right; }
+p.justify { text-align: justify; }
+
+/* Vertical Alignment next to an Image */
+img {
+    vertical-align: top;
+    margin: 10px; /* Adds breathing room between text and image */
+}</code></pre>
+
+        <h3>4.9 Text Decoration &amp; Text Transform</h3>
+        <ul>
+            <li><strong><code>text-decoration</code> Values:</strong>
+                <ul>
+                    <li><code>blink</code>: Flashes text on and off (distracting; mostly unsupported in modern browsers, sometimes mentioned for warnings)</li>
+                    <li><code>underline</code>: Draws a line beneath text (use sparingly so visitors do not mistake non-link text for clickable links)</li>
+                    <li><code>overline</code>: Draws a line above text (useful alongside underline, such as for invoice totals)</li>
+                    <li><code>line-through</code>: Strikes a line through text (similar to <code>&lt;s&gt;</code>)</li>
+                </ul>
+            </li>
+            <li><strong><code>text-transform</code> Values:</strong> Controls letter casing across rendered output—<code>normal</code>/<code>none</code>, <code>uppercase</code> (ALL CAPS), <code>lowercase</code> (all lowercase), and <code>capitalize</code> (First Letter Of Each Word Capitalized).</li>
+        </ul>
+
+        <pre><code>/* Text Transform Examples */
+.normal-case     { text-transform: none; }
+.upper-case      { text-transform: uppercase; }
+.lower-case      { text-transform: lowercase; }
+.capitalize-case { text-transform: capitalize; }
+
+/* Text Decoration Examples */
+.strike-text     { text-decoration: line-through; }
+.over-under      { text-decoration: overline underline; }</code></pre>
+
+        <h3>4.10 Text Indent &amp; Text Shadow</h3>
+        <ul>
+            <li><strong><code>text-indent</code>:</strong> Indents lines of a paragraph—especially the first line (e.g., <code>text-indent: 40px;</code>).</li>
+            <li><strong><code>text-shadow</code>:</strong> Adds a shadow behind text using the syntax <code>text-shadow: [left shadow] [top shadow] [blur size] [color];</code> (e.g., <code>text-shadow: 3px 3px 3px #000000;</code>); use sparingly on key emphasis words since excessive shadows can slow page rendering.</li>
+        </ul>
+
+        <pre><code>/* Text Indent with Justified Paragraph */
+p.justify {
+    text-align: justify;
+    text-indent: 40px;
+}
+
+/* Text Shadow Declaration */
+h1 {
+    color: cyan;
+    text-shadow: 3px 3px 3px #000000;
+}</code></pre>
+
+        <blockquote>
+            <strong>Important Coding Reminders:</strong><br>
+1. Never put a space between a number and its unit (write <code>margin-left: 30px;</code>, <strong>not</strong> <code>30 px;</code>), or the browser will ignore the property.<br>
+2. Avoid excessive inline styles—overusing them defeats the efficiency and maintainability of CSS.<br>
+3. When using the <code>background</code> shorthand property, always follow the proper sequence: <code>background-color</code> &rarr; <code>background-image</code> &rarr; <code>background-repeat</code> &rarr; <code>background-attachment</code> &rarr; <code>background-position</code>.<br>
+4. Enclose multi-word font names in quotation marks (e.g., <code>"Palatino Linotype"</code>), keep body text readable (avoid heavy <code>justify</code> or overused <code>underline</code>/<code>text-shadow</code>), and only load the font weights you actually need.
+        </blockquote>
+    </section>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
