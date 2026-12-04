@@ -5,762 +5,1180 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nihongo 9 – Quarter 3</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="chat.css">
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+
+        /* Interactive Character Practice System Styles (Inherits your page theme) */
+        .practice-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border: 2px solid currentColor;
+            border-radius: 10px;
+        }
+        .practice-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            align-items: center;
+        }
+        .practice-controls label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .char-display {
+            font-size: 4.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            border: 1px dashed currentColor;
+            border-radius: 8px;
+            user-select: none;
+        }
+        .char-tag {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0.8;
+            margin-top: 0.35rem;
+        }
+        .practice-input-row {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .practice-input-row input {
+            padding: 0.6rem 1rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            border: 1px solid #888;
+            width: 220px;
+            text-align: center;
+        }
+        .practice-input-row button {
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .practice-feedback {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1rem;
+            min-height: 1.5rem;
+        }
+        .practice-stats {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            opacity: 0.85;
+        }
+    </style>
 </head>
-<body data-subject="language">
+<body>
 
 <div class="container">
-    <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
+    <a href="menu.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <h1>Nihongo 9 – Quarter 3: Hiragana, Katakana, Particles, Vocabulary &amp; Numbers (1–100)</h1>
+    <h1>Nihongo 9 – Quarter 3: Hiragana, Katakana, Kanji, Particles, Vocabulary &amp; Numbers</h1>
+
+    <!-- LESSON SWITCHER (#lesson1 to #lesson7 + Quiz Jump Button) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Hiragana</a>
+        <a href="#lesson2" data-lesson="lesson2">Lesson 2: Katakana</a>
+        <a href="#lesson3" data-lesson="lesson3">Lesson 3: Kanji</a>
+        <a href="#lesson4" data-lesson="lesson4">Lesson 4: Particles</a>
+        <a href="#lesson5" data-lesson="lesson5">Lesson 5: Vocabulary</a>
+        <a href="#lesson6" data-lesson="lesson6">Lesson 6: Numbers (1–100)</a>
+        <a href="#lesson7" data-lesson="lesson7" class="btn-quiz-jump">Romaji Quiz</a>
+    </nav>
 
     <!-- LESSON 1: HIRAGANA -->
-    <h2>Lesson 1: Hiragana (ひらがな)</h2>
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Hiragana">
+        <h2>Lesson 1: Hiragana (ひらがな)</h2>
 
-    <h3>1.1 Overview &amp; Usage</h3>
-    <ul>
-        <li><strong>Hiragana:</strong> The foundational Japanese phonetic syllabary made up of 46 basic characters, each representing a specific syllable sound.</li>
-        <li><strong>Primary Uses:</strong>
-            <ul>
-                <li>Native Japanese words that do not use Kanji.</li>
-                <li>Grammatical elements such as <strong>particles</strong> (<em>wa, o, ni, de</em>) and verb/adjective endings (<em>okurigana</em>).</li>
-                <li><em>Furigana</em> (small phonetic guides written above Kanji to show how they are read).</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>1.1 Overview &amp; Usage</h3>
+        <ul>
+            <li><strong>Hiragana:</strong> The foundational Japanese phonetic syllabary made up of 46 basic characters, each representing a specific syllable sound.</li>
+            <li><strong>Primary Uses:</strong>
+                <ul>
+                    <li>Native Japanese words that do not use Kanji.</li>
+                    <li>Grammatical elements such as <strong>particles</strong> (<em>wa, o, ni, de</em>) and verb/adjective endings (<em>okurigana</em>).</li>
+                    <li><em>Furigana</em> (small phonetic guides written above Kanji to show how they are read).</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>1.2 Basic Hiragana Chart (Gojūon – 46 Characters)</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Consonant / Vowel</th>
-                <th>A (あ)</th>
-                <th>I (い)</th>
-                <th>U (う)</th>
-                <th>E (え)</th>
-                <th>O (お)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Vowels</strong></td>
-                <td>あ (a)</td>
-                <td>い (i)</td>
-                <td>う (u)</td>
-                <td>え (e)</td>
-                <td>お (o)</td>
-            </tr>
-            <tr>
-                <td><strong>K-row</strong></td>
-                <td>か (ka)</td>
-                <td>き (ki)</td>
-                <td>く (ku)</td>
-                <td>け (ke)</td>
-                <td>こ (ko)</td>
-            </tr>
-            <tr>
-                <td><strong>S-row</strong></td>
-                <td>さ (sa)</td>
-                <td>し (shi)</td>
-                <td>す (su)</td>
-                <td>せ (se)</td>
-                <td>そ (so)</td>
-            </tr>
-            <tr>
-                <td><strong>T-row</strong></td>
-                <td>た (ta)</td>
-                <td>ち (chi)</td>
-                <td>つ (tsu)</td>
-                <td>て (te)</td>
-                <td>と (to)</td>
-            </tr>
-            <tr>
-                <td><strong>N-row</strong></td>
-                <td>な (na)</td>
-                <td>に (ni)</td>
-                <td>ぬ (nu)</td>
-                <td>ね (ne)</td>
-                <td>の (no)</td>
-            </tr>
-            <tr>
-                <td><strong>H-row</strong></td>
-                <td>は (ha)</td>
-                <td>ひ (hi)</td>
-                <td>ふ (fu)</td>
-                <td>へ (he)</td>
-                <td>ほ (ho)</td>
-            </tr>
-            <tr>
-                <td><strong>M-row</strong></td>
-                <td>ま (ma)</td>
-                <td>み (mi)</td>
-                <td>む (mu)</td>
-                <td>め (me)</td>
-                <td>も (mo)</td>
-            </tr>
-            <tr>
-                <td><strong>Y-row</strong></td>
-                <td>や (ya)</td>
-                <td>—</td>
-                <td>ゆ (yu)</td>
-                <td>—</td>
-                <td>よ (yo)</td>
-            </tr>
-            <tr>
-                <td><strong>R-row</strong></td>
-                <td>ら (ra)</td>
-                <td>り (ri)</td>
-                <td>る (ru)</td>
-                <td>れ (re)</td>
-                <td>ろ (ro)</td>
-            </tr>
-            <tr>
-                <td><strong>W-row &amp; N</strong></td>
-                <td>わ (wa)</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>を (wo / o) &nbsp;|&nbsp; ん (n)</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>1.2 Basic Hiragana Chart (Gojūon – 46 Characters)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Consonant / Vowel</th>
+                    <th>A (あ)</th>
+                    <th>I (い)</th>
+                    <th>U (う)</th>
+                    <th>E (え)</th>
+                    <th>O (お)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Vowels</strong></td>
+                    <td>あ (a)</td>
+                    <td>い (i)</td>
+                    <td>う (u)</td>
+                    <td>え (e)</td>
+                    <td>お (o)</td>
+                </tr>
+                <tr>
+                    <td><strong>K-row</strong></td>
+                    <td>か (ka)</td>
+                    <td>き (ki)</td>
+                    <td>く (ku)</td>
+                    <td>け (ke)</td>
+                    <td>こ (ko)</td>
+                </tr>
+                <tr>
+                    <td><strong>S-row</strong></td>
+                    <td>さ (sa)</td>
+                    <td>し (shi)</td>
+                    <td>す (su)</td>
+                    <td>せ (se)</td>
+                    <td>そ (so)</td>
+                </tr>
+                <tr>
+                    <td><strong>T-row</strong></td>
+                    <td>た (ta)</td>
+                    <td>ち (chi)</td>
+                    <td>つ (tsu)</td>
+                    <td>て (te)</td>
+                    <td>と (to)</td>
+                </tr>
+                <tr>
+                    <td><strong>N-row</strong></td>
+                    <td>な (na)</td>
+                    <td>に (ni)</td>
+                    <td>ぬ (nu)</td>
+                    <td>ね (ne)</td>
+                    <td>の (no)</td>
+                </tr>
+                <tr>
+                    <td><strong>H-row</strong></td>
+                    <td>は (ha)</td>
+                    <td>ひ (hi)</td>
+                    <td>ふ (fu)</td>
+                    <td>へ (he)</td>
+                    <td>ほ (ho)</td>
+                </tr>
+                <tr>
+                    <td><strong>M-row</strong></td>
+                    <td>ま (ma)</td>
+                    <td>み (mi)</td>
+                    <td>む (mu)</td>
+                    <td>め (me)</td>
+                    <td>も (mo)</td>
+                </tr>
+                <tr>
+                    <td><strong>Y-row</strong></td>
+                    <td>や (ya)</td>
+                    <td>—</td>
+                    <td>ゆ (yu)</td>
+                    <td>—</td>
+                    <td>よ (yo)</td>
+                </tr>
+                <tr>
+                    <td><strong>R-row</strong></td>
+                    <td>ら (ra)</td>
+                    <td>り (ri)</td>
+                    <td>る (ru)</td>
+                    <td>れ (re)</td>
+                    <td>ろ (ro)</td>
+                </tr>
+                <tr>
+                    <td><strong>W-row &amp; N</strong></td>
+                    <td>わ (wa)</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>を (wo / o) &nbsp;|&nbsp; ん (n)</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>1.3 Hiragana Sound Rules &amp; Modifiers</h3>
-    <ul>
-        <li><strong>Dakuten (゛) &amp; Handakuten (゜):</strong> Small diacritic marks placed on the top-right corner of specific characters to change unvoiced consonants into voiced sounds:
-            <ul>
-                <li><strong>K &rarr; G:</strong> が (ga), ぎ (gi), ぐ (gu), げ (ge), ご (go)</li>
-                <li><strong>S &rarr; Z:</strong> ざ (za), じ (ji), ず (zu), ぜ (ze), ぞ (zo)</li>
-                <li><strong>T &rarr; D:</strong> だ (da), ぢ (ji), づ (zu), で (de), ど (do)</li>
-                <li><strong>H &rarr; B:</strong> ば (ba), び (bi), ぶ (bu), べ (be), ぼ (bo)</li>
-                <li><strong>H &rarr; P (Handakuten):</strong> ぱ (pa), ぴ (pi), ぷ (pu), ぺ (pe), ぽ (po)</li>
-            </ul>
-        </li>
-        <li><strong>Yōon (Contracted Sounds):</strong> Combining an <em>-i</em> column character with a small ゃ (ya), ゅ (yu), or ょ (yo) creates a single blended syllable (e.g., き + ゃ = きゃ <em>kya</em>; し + ゅ = しゅ <em>shu</em>; ち + ょ = ちょ <em>cho</em>).</li>
-        <li><strong>Sokuon (Small っ):</strong> Doubles the consonant sound that immediately follows it, creating a brief pause (e.g., きって <em>kitte</em> – stamp).</li>
-    </ul>
+        <h3>1.3 Hiragana Sound Rules &amp; Modifiers</h3>
+        <ul>
+            <li><strong>Dakuten (゛) &amp; Handakuten (゜):</strong> Small diacritic marks placed on the top-right corner of specific characters to change unvoiced consonants into voiced sounds:
+                <ul>
+                    <li><strong>K &rarr; G:</strong> が (ga), ぎ (gi), ぐ (gu), げ (ge), ご (go)</li>
+                    <li><strong>S &rarr; Z:</strong> ざ (za), じ (ji), ず (zu), ぜ (ze), ぞ (zo)</li>
+                    <li><strong>T &rarr; D:</strong> だ (da), ぢ (ji), づ (zu), で (de), ど (do)</li>
+                    <li><strong>H &rarr; B:</strong> ば (ba), び (bi), ぶ (bu), べ (be), ぼ (bo)</li>
+                    <li><strong>H &rarr; P (Handakuten):</strong> ぱ (pa), ぴ (pi), ぷ (pu), ぺ (pe), ぽ (po)</li>
+                </ul>
+            </li>
+            <li><strong>Yōon (Contracted Sounds):</strong> Combining an <em>-i</em> column character with a small ゃ (ya), ゅ (yu), or ょ (yo) creates a single blended syllable (e.g., き + ゃ = きゃ <em>kya</em>; し + ゅ = しゅ <em>shu</em>; ち + ょ = ちょ <em>cho</em>).</li>
+            <li><strong>Sokuon (Small っ):</strong> Doubles the consonant sound that immediately follows it, creating a brief pause (e.g., きって <em>kitte</em> – stamp).</li>
+        </ul>
+    </section>
 
     <!-- LESSON 2: KATAKANA -->
-    <h2>Lesson 2: Katakana (カタカナ)</h2>
+    <section id="lesson2" class="lesson-panel" aria-label="Lesson 2: Katakana">
+        <h2>Lesson 2: Katakana (カタカナ)</h2>
 
-    <h3>2.1 Overview &amp; Usage</h3>
-    <ul>
-        <li><strong>Katakana:</strong> The second Japanese phonetic syllabary, featuring sharper, more angular strokes than Hiragana while representing the exact same 46 syllable sounds.</li>
-        <li><strong>Primary Uses:</strong>
-            <ul>
-                <li><strong>Gairaigo (Loanwords):</strong> Words borrowed from foreign languages like English (e.g., コンピューター <em>konpyūtā</em> – computer).</li>
-                <li><strong>Foreign Names &amp; Places:</strong> Non-Japanese personal names, countries, and cities (e.g., フィリピン <em>Firipin</em> – Philippines).</li>
-                <li><strong>Onomatopoeia &amp; Emphasis:</strong> Sound effects, animal noises, and visual emphasis (similar to <em>italics</em> in English).</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>2.1 Overview &amp; Usage</h3>
+        <ul>
+            <li><strong>Katakana:</strong> The second Japanese phonetic syllabary, featuring sharper, more angular strokes than Hiragana while representing the exact same 46 syllable sounds.</li>
+            <li><strong>Primary Uses:</strong>
+                <ul>
+                    <li><strong>Gairaigo (Loanwords):</strong> Words borrowed from foreign languages like English (e.g., コンピューター <em>konpyūtā</em> – computer).</li>
+                    <li><strong>Foreign Names &amp; Places:</strong> Non-Japanese personal names, countries, and cities (e.g., フィリピン <em>Firipin</em> – Philippines).</li>
+                    <li><strong>Onomatopoeia &amp; Emphasis:</strong> Sound effects, animal noises, and visual emphasis (similar to <em>italics</em> in English).</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>2.2 Basic Katakana Chart (46 Characters)</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Consonant / Vowel</th>
-                <th>A (ア)</th>
-                <th>I (イ)</th>
-                <th>U (ウ)</th>
-                <th>E (エ)</th>
-                <th>O (オ)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Vowels</strong></td>
-                <td>ア (a)</td>
-                <td>イ (i)</td>
-                <td>ウ (u)</td>
-                <td>エ (e)</td>
-                <td>オ (o)</td>
-            </tr>
-            <tr>
-                <td><strong>K-row</strong></td>
-                <td>カ (ka)</td>
-                <td>キ (ki)</td>
-                <td>ク (ku)</td>
-                <td>ケ (ke)</td>
-                <td>コ (ko)</td>
-            </tr>
-            <tr>
-                <td><strong>S-row</strong></td>
-                <td>サ (sa)</td>
-                <td>シ (shi)</td>
-                <td>ス (su)</td>
-                <td>セ (se)</td>
-                <td>ソ (so)</td>
-            </tr>
-            <tr>
-                <td><strong>T-row</strong></td>
-                <td>タ (ta)</td>
-                <td>チ (chi)</td>
-                <td>ツ (tsu)</td>
-                <td>テ (te)</td>
-                <td>ト (to)</td>
-            </tr>
-            <tr>
-                <td><strong>N-row</strong></td>
-                <td>ナ (na)</td>
-                <td>ニ (ni)</td>
-                <td>ヌ (nu)</td>
-                <td>ネ (ne)</td>
-                <td>ノ (no)</td>
-            </tr>
-            <tr>
-                <td><strong>H-row</strong></td>
-                <td>ハ (ha)</td>
-                <td>ヒ (hi)</td>
-                <td>フ (fu)</td>
-                <td>ヘ (he)</td>
-                <td>ホ (ho)</td>
-            </tr>
-            <tr>
-                <td><strong>M-row</strong></td>
-                <td>マ (ma)</td>
-                <td>ミ (mi)</td>
-                <td>ム (mu)</td>
-                <td>メ (me)</td>
-                <td>モ (mo)</td>
-            </tr>
-            <tr>
-                <td><strong>Y-row</strong></td>
-                <td>ヤ (ya)</td>
-                <td>—</td>
-                <td>ユ (yu)</td>
-                <td>—</td>
-                <td>ヨ (yo)</td>
-            </tr>
-            <tr>
-                <td><strong>R-row</strong></td>
-                <td>ラ (ra)</td>
-                <td>リ (ri)</td>
-                <td>ル (ru)</td>
-                <td>レ (re)</td>
-                <td>ロ (ro)</td>
-            </tr>
-            <tr>
-                <td><strong>W-row &amp; N</strong></td>
-                <td>ワ (wa)</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>ヲ (wo / o) &nbsp;|&nbsp; ン (n)</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>2.2 Basic Katakana Chart (46 Characters)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Consonant / Vowel</th>
+                    <th>A (ア)</th>
+                    <th>I (イ)</th>
+                    <th>U (ウ)</th>
+                    <th>E (エ)</th>
+                    <th>O (オ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Vowels</strong></td>
+                    <td>ア (a)</td>
+                    <td>イ (i)</td>
+                    <td>ウ (u)</td>
+                    <td>エ (e)</td>
+                    <td>オ (o)</td>
+                </tr>
+                <tr>
+                    <td><strong>K-row</strong></td>
+                    <td>カ (ka)</td>
+                    <td>キ (ki)</td>
+                    <td>ク (ku)</td>
+                    <td>ケ (ke)</td>
+                    <td>コ (ko)</td>
+                </tr>
+                <tr>
+                    <td><strong>S-row</strong></td>
+                    <td>サ (sa)</td>
+                    <td>シ (shi)</td>
+                    <td>ス (su)</td>
+                    <td>セ (se)</td>
+                    <td>ソ (so)</td>
+                </tr>
+                <tr>
+                    <td><strong>T-row</strong></td>
+                    <td>タ (ta)</td>
+                    <td>チ (chi)</td>
+                    <td>ツ (tsu)</td>
+                    <td>テ (te)</td>
+                    <td>ト (to)</td>
+                </tr>
+                <tr>
+                    <td><strong>N-row</strong></td>
+                    <td>ナ (na)</td>
+                    <td>ニ (ni)</td>
+                    <td>ヌ (nu)</td>
+                    <td>ネ (ne)</td>
+                    <td>ノ (no)</td>
+                </tr>
+                <tr>
+                    <td><strong>H-row</strong></td>
+                    <td>ハ (ha)</td>
+                    <td>ヒ (hi)</td>
+                    <td>フ (fu)</td>
+                    <td>ヘ (he)</td>
+                    <td>ホ (ho)</td>
+                </tr>
+                <tr>
+                    <td><strong>M-row</strong></td>
+                    <td>マ (ma)</td>
+                    <td>ミ (mi)</td>
+                    <td>ム (mu)</td>
+                    <td>メ (me)</td>
+                    <td>モ (mo)</td>
+                </tr>
+                <tr>
+                    <td><strong>Y-row</strong></td>
+                    <td>ヤ (ya)</td>
+                    <td>—</td>
+                    <td>ユ (yu)</td>
+                    <td>—</td>
+                    <td>ヨ (yo)</td>
+                </tr>
+                <tr>
+                    <td><strong>R-row</strong></td>
+                    <td>ラ (ra)</td>
+                    <td>リ (ri)</td>
+                    <td>ル (ru)</td>
+                    <td>レ (re)</td>
+                    <td>ロ (ro)</td>
+                </tr>
+                <tr>
+                    <td><strong>W-row &amp; N</strong></td>
+                    <td>ワ (wa)</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>ヲ (wo / o) &nbsp;|&nbsp; ン (n)</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>2.3 Special Katakana Rules &amp; Commonly Confused Pairs</h3>
-    <ul>
-        <li><strong>Chōonpu (ー):</strong> A long dash used in Katakana to extend the preceding vowel sound by one beat (e.g., ケーキ <em>kēki</em> – cake; ノート <em>nōto</em> – notebook).</li>
-        <li><strong>Look-Alike Characters (Stroke Direction Check):</strong>
-            <ul>
-                <li><strong>シ (shi) vs. ツ (tsu):</strong> <strong>シ (shi)</strong> has horizontal-leaning ticks and sweeps <em>upward</em> from bottom to top; <strong>ツ (tsu)</strong> has vertical-leaning ticks and sweeps <em>downward</em> from top to bottom.</li>
-                <li><strong>ン (n) vs. ソ (so):</strong> <strong>ン (n)</strong> sweeps <em>upward</em> like シ; <strong>ソ (so)</strong> sweeps <em>downward</em> like ツ.</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>2.3 Special Katakana Rules &amp; Commonly Confused Pairs</h3>
+        <ul>
+            <li><strong>Chōonpu (ー):</strong> A long dash used in Katakana to extend the preceding vowel sound by one beat (e.g., ケーキ <em>kēki</em> – cake; ノート <em>nōto</em> – notebook).</li>
+            <li><strong>Look-Alike Characters (Stroke Direction Check):</strong>
+                <ul>
+                    <li><strong>シ (shi) vs. ツ (tsu):</strong> <strong>シ (shi)</strong> has horizontal-leaning ticks and sweeps <em>upward</em> from bottom to top; <strong>ツ (tsu)</strong> has vertical-leaning ticks and sweeps <em>downward</em> from top to bottom.</li>
+                    <li><strong>ン (n) vs. ソ (so):</strong> <strong>ン (n)</strong> sweeps <em>upward</em> like シ; <strong>ソ (so)</strong> sweeps <em>downward</em> like ツ.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
 
-    <!-- LESSON 3: JAPANESE PARTICLES -->
-    <h2>Lesson 3: Japanese Particles (助詞 – Joshi)</h2>
+    <!-- LESSON 3: ESSENTIAL BEGINNER KANJI (JLPT N5 / GRADE 1) -->
+    <section id="lesson3" class="lesson-panel" aria-label="Lesson 3: Essential Beginner Kanji">
+        <h2>Lesson 3: Essential Beginner Kanji (漢字 – Kanji)</h2>
 
-    <h3>3.1 How Japanese Particles Work</h3>
-    <ul>
-        <li><strong>Definition:</strong> Particles (<em>joshi</em>) are short Hiragana words placed <strong>immediately after</strong> a noun, phrase, or sentence to show its grammatical role (topic, object, location, direction, time, etc.).</li>
-        <li><strong>Sentence Structure:</strong> Japanese follows a <strong>Subject – Object – Verb (SOV)</strong> word order, meaning the verb always goes at the very end.</li>
-        <li><strong>Spelling vs. Pronunciation Rule:</strong> Three particles keep their traditional Hiragana spelling but change pronunciation when used as particles:
-            <ul>
-                <li><strong>は</strong> (normally <em>ha</em>) &rarr; pronounced <strong>"wa"</strong></li>
-                <li><strong>を</strong> (normally <em>wo</em>) &rarr; pronounced <strong>"o"</strong></li>
-                <li><strong>へ</strong> (normally <em>he</em>) &rarr; pronounced <strong>"e"</strong></li>
-            </ul>
-        </li>
-    </ul>
+        <h3>3.1 How Kanji Works (On'yomi vs. Kun'yomi)</h3>
+        <ul>
+            <li><strong>Kanji:</strong> Logographic characters borrowed from Chinese where each character carries both a <strong>meaning</strong> and <strong>pronunciations</strong>.</li>
+            <li><strong>Two Types of Readings:</strong>
+                <ul>
+                    <li><strong>Kun'yomi (Japanese reading):</strong> Used when a Kanji stands alone as a single word or is followed by Hiragana (<em>okurigana</em>) — e.g., 山 = <em>yama</em> (mountain).</li>
+                    <li><strong>On'yomi (Chinese-derived reading):</strong> Usually used when two or more Kanji are combined into a compound word — e.g., 富士山 = <em>Fuji-san</em> (Mt. Fuji).</li>
+                </ul>
+            </li>
+            <li><strong>Golden Stroke Order Rules:</strong> Always write <strong>Top to Bottom</strong>, <strong>Left to Right</strong>, and <strong>Horizontal before Vertical</strong>.</li>
+        </ul>
 
-    <h3>3.2 Complete Guide to Discussed Particles (with Multiple Uses &amp; Examples)</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Particle &amp; Reading</th>
-                <th>Functions / Uses</th>
-                <th>Examples (Hiragana / Romaji / English)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>は</strong><br><em>wa</em><br>(written as <em>ha</em>)</td>
-                <td>
-                    <strong>1. Topic Marker:</strong> Introduces what the sentence is about ("As for...").<br>
-                    <strong>2. Contrast Marker:</strong> Contrasts two things ("X is..., but Y is...").
-                </td>
-                <td>
-                    1. わたし<strong>は</strong>がくせいです。<br><em>Watashi <strong>wa</strong> gakusei desu.</em> (I am a student.)<br>
-                    2. にく<strong>は</strong>たべますが、さかな<strong>は</strong>たべません。<br><em>Niku <strong>wa</strong> tabemasu ga, sakana <strong>wa</strong> tabemasen.</em> (I eat meat, <strong>but</strong> I don't eat fish.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>が</strong><br><em>ga</em></td>
-                <td>
-                    <strong>1. Subject / Identifier Marker:</strong> Highlights <em>who</em> or <em>what</em> performs an action.<br>
-                    <strong>2. Likes, Wants &amp; Existence:</strong> Used with <em>suki</em> (like), <em>hoshii</em> (want), <em>arimasu/imasu</em> (exist).<br>
-                    <strong>3. Conjunction ("But"):</strong> Connects two contrasting clauses at the end of the first clause.
-                </td>
-                <td>
-                    1. だれ<strong>が</strong>きましたか。<br><em>Dare <strong>ga</strong> kimashita ka.</em> (Who came?)<br>
-                    2. いぬ<strong>が</strong>すきです。<br><em>Inu <strong>ga</strong> suki desu.</em> (I like dogs.)<br>
-                    3. にほんごはむずかしいです<strong>が</strong>、おもしろいです。<br><em>Nihongo wa muzukashii desu <strong>ga</strong>, omoshiroi desu.</em> (Japanese is hard, <strong>but</strong> it's interesting.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>を</strong><br><em>o</em> (or <em>wo</em>)</td>
-                <td>
-                    <strong>1. Direct Object Marker:</strong> Marks the noun directly receiving the action of a verb.<br>
-                    <strong>2. Movement Through / Leaving a Space:</strong> Used with verbs like walking through, crossing, or leaving.
-                </td>
-                <td>
-                    1. パン<strong>を</strong>たべます。<br><em>Pan <strong>o</strong> tabemasu.</em> (I eat bread.)<br>
-                    2. こうえん<strong>を</strong>さんぽします。<br><em>Kōen <strong>o</strong> sanpo shimasu.</em> (I take a walk <strong>through</strong> the park.)<br>
-                    3. うち<strong>を</strong>でます。<br><em>Uchi <strong>o</strong> demasu.</em> (I leave the house.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>に</strong><br><em>ni</em></td>
-                <td>
-                    <strong>1. Specific Time:</strong> Marks exact clock time, days, or dates.<br>
-                    <strong>2. Destination / Arrival Point:</strong> Marks where someone is going or arriving.<br>
-                    <strong>3. Static Location (Existence):</strong> Marks where someone/something is located (<em>imasu / arimasu</em>).
-                </td>
-                <td>
-                    1. ろくじ<strong>に</strong>おきます。<br><em>Roku-ji <strong>ni</strong> okimasu.</em> (I wake up <strong>at</strong> 6 o'clock.)<br>
-                    2. がっこう<strong>に</strong>いきます。<br><em>Gakkō <strong>ni</strong> ikimasu.</em> (I go <strong>to</strong> school.)<br>
-                    3. つくえのうえ<strong>に</strong>ほんがあります。<br><em>Tsukue no ue <strong>ni</strong> hon ga arimasu.</em> (There is a book <strong>on</strong> the desk.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>で</strong><br><em>de</em></td>
-                <td>
-                    <strong>1. Location of Action:</strong> Marks <em>where</em> an activity takes place.<br>
-                    <strong>2. Means / Tool / Transport:</strong> Marks "by" or "using" (vehicle, language, tool).
-                </td>
-                <td>
-                    1. としょかん<strong>で</strong>べんきょうします。<br><em>Toshokan <strong>de</strong> benkyō shimasu.</em> (I study <strong>at</strong> the library.)<br>
-                    2. バス<strong>で</strong>いきます。<br><em>Basu <strong>de</strong> ikimasu.</em> (I go <strong>by</strong> bus.)<br>
-                    3. はし<strong>で</strong>たべます。<br><em>Hashi <strong>de</strong> tabemasu.</em> (I eat <strong>with/using</strong> chopsticks.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>へ</strong><br><em>e</em><br>(written as <em>he</em>)</td>
-                <td>
-                    <strong>1. Direction Marker:</strong> Emphasizes the general direction or heading toward a place ("toward...").<br>
-                    <em>(Note: <strong>へ</strong> and <strong>に</strong> are the exact same character—<strong>へ</strong> is pronounced <strong>"e"</strong> when used as a particle.)</em>
-                </td>
-                <td>
-                    1. にほん<strong>へ</strong>いきます。<br><em>Nihon <strong>e</strong> ikimasu.</em> (I am heading <strong>to/toward</strong> Japan.)<br>
-                    2. うち<strong>へ</strong>かえります。<br><em>Uchi <strong>e</strong> kaerimasu.</em> (I return <strong>home</strong>.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>の</strong><br><em>no</em></td>
-                <td>
-                    <strong>1. Possession / Ownership:</strong> Works like <em>'s</em> or <em>of</em>.<br>
-                    <strong>2. Noun Modifier / Description:</strong> Connects two nouns where the first describes the second (type, origin, affiliation).<br>
-                    <strong>3. Pronoun ("One"):</strong> Replaces a repeated noun ("the red one", "mine").
-                </td>
-                <td>
-                    1. わたし<strong>の</strong>かばん<br><em>Watashi <strong>no</strong> kaban</em> (<strong>My</strong> bag)<br>
-                    2. にほんご<strong>の</strong>せんせい<br><em>Nihongo <strong>no</strong> sensei</em> (Japanese language teacher)<br>
-                    3. これはわたし<strong>の</strong>です。<br><em>Kore wa watashi <strong>no</strong> desu.</em> (This is <strong>mine</strong>.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>と</strong><br><em>to</em></td>
-                <td>
-                    <strong>1. Complete List ("And"):</strong> Connects nouns exhaustively (implies a complete list).<br>
-                    <strong>2. Companion ("Together with"):</strong> Marks the person you do an action with.<br>
-                    <strong>3. Quotation Marker:</strong> Marks thoughts or spoken words before <em>iimasu</em> (say) or <em>omoimasu</em> (think).
-                </td>
-                <td>
-                    1. りんごとバナナ<strong>と</strong>みかんをかいました。<br><em>Ringo <strong>to</strong> banana <strong>to</strong> mikan o kaimashita.</em> (I bought apples, bananas, <strong>and</strong> oranges.)<br>
-                    2. ともだち<strong>と</strong>えいがをみます。<br><em>Tomodachi <strong>to</strong> eiga o mimasu.</em> (I watch a movie <strong>with</strong> a friend.)<br>
-                    3. 「おはよう」<strong>と</strong>いいました。<br><em>"Ohayō" <strong>to</strong> iimashita.</em> (He/She said, "Good morning.")
-                </td>
-            </tr>
-            <tr>
-                <td><strong>か</strong><br><em>ka</em></td>
-                <td>
-                    <strong>1. Question Marker:</strong> Placed at the end of a sentence to make it a question (replaces <code>?</code>).<br>
-                    <strong>2. Alternative ("Or"):</strong> Placed between two nouns to mean "A or B".
-                </td>
-                <td>
-                    1. がくせいです<strong>か</strong>。<br><em>Gakusei desu <strong>ka</strong>.</em> (Are you a student?)<br>
-                    2. コーヒー<strong>か</strong>おちゃをのみますか。<br><em>Kōhī <strong>ka</strong> ocha o nomimasu ka.</em> (Will you drink coffee <strong>or</strong> tea?)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>や</strong><br><em>ya</em></td>
-                <td>
-                    <strong>1. Incomplete List ("And / Such as"):</strong> Lists examples of nouns while implying there are other items not mentioned (often paired with <strong>など / nado</strong>).
-                </td>
-                <td>
-                    1. つくえのうえにペン<strong>や</strong>ノートがあります。<br><em>Tsukue no ue ni pen <strong>ya</strong> nōto ga arimasu.</em> (On the desk, there are pens, notebooks, <strong>and so on</strong>.)<br>
-                    2. りんご<strong>や</strong>バナナをたべます。<br><em>Ringo <strong>ya</strong> banana o tabemasu.</em> (I eat things like apples <strong>and</strong> bananas.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>よ</strong><br><em>yo</em></td>
-                <td>
-                    <strong>1. Sentence-Ending Emphasis ("You know / I tell you"):</strong> Placed at the very end of a sentence to share new information, give advice, or add certainty.
-                </td>
-                <td>
-                    1. このケーキはおいしいです<strong>よ</strong>。<br><em>Kono kēki wa oishii desu <strong>yo</strong>.</em> (This cake is delicious, <strong>you know</strong>!)<br>
-                    2. あしたはテストです<strong>よ</strong>。<br><em>Ashita wa tesuto desu <strong>yo</strong>.</em> (Tomorrow is the test, <strong>remember</strong>!)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>も</strong><br><em>mo</em></td>
-                <td>
-                    <strong>1. Inclusive Marker ("Also / Too"):</strong> Replaces <strong>は</strong>, <strong>が</strong>, or <strong>を</strong> to show similarity.<br>
-                    <strong>2. "Both... and..." / "Neither... nor...":</strong> Used twice (A <em>mo</em> B <em>mo</em>) to include both items.
-                </td>
-                <td>
-                    1. わたし<strong>も</strong>がくせいです。<br><em>Watashi <strong>mo</strong> gakusei desu.</em> (I am <strong>also</strong> a student.)<br>
-                    2. いぬ<strong>も</strong>ねこ<strong>も</strong>すきです。<br><em>Inu <strong>mo</strong> neko <strong>mo</strong> suki desu.</em> (I like <strong>both</strong> dogs <strong>and</strong> cats.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>から</strong><br><em>kara</em></td>
-                <td>
-                    <strong>1. Starting Point ("From / Since"):</strong> Marks where a time period, distance, or action begins.<br>
-                    <strong>2. Reason / Cause ("Because / So"):</strong> Placed after a clause to explain <em>why</em>.
-                </td>
-                <td>
-                    1. がっこうははちじ<strong>から</strong>です。<br><em>Gakkō wa hachi-ji <strong>kara</strong> desu.</em> (School starts <strong>from</strong> 8 o'clock.)<br>
-                    2. フィリピン<strong>から</strong>きました。<br><em>Firipin <strong>kara</strong> kimashita.</em> (I came <strong>from</strong> the Philippines.)<br>
-                    3. あつい<strong>から</strong>、まどをあけます。<br><em>Atsui <strong>kara</strong>, mado o akemasu.</em> (<strong>Because</strong> it's hot, I'll open the window.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>まで</strong><br><em>made</em></td>
-                <td>
-                    <strong>1. Ending Point / Limit ("Until / Up to / To"):</strong> Marks where a time period, distance, or action ends (often paired with <strong>から</strong>).<br>
-                    <strong>2. Extreme Emphasis ("Even"):</strong> Shows an unexpected extent ("even X").
-                </td>
-                <td>
-                    1. はちじ<strong>から</strong>さんじ<strong>まで</strong>べんきょうします。<br><em>Hachi-ji kara san-ji <strong>made</strong> benkyō shimasu.</em> (I study from 8:00 <strong>until</strong> 3:00.)<br>
-                    2. えき<strong>まで</strong>あるきます。<br><em>Eki <strong>made</strong> arukimasu.</em> (I walk <strong>to/as far as</strong> the station.)<br>
-                    3. こども<strong>まで</strong>しっています。<br><em>Kodomo <strong>made</strong> shitte imasu.</em> (<strong>Even</strong> children know it.)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>など</strong><br><em>nado</em></td>
-                <td>
-                    <strong>1. "Et cetera / And so on / Things like":</strong> Placed at the end of a list of examples (frequently paired with <strong>や / ya</strong>).
-                </td>
-                <td>
-                    1. かばんのなかにほんやペン<strong>など</strong>があります。<br><em>Kaban no naka ni hon ya pen <strong>nado</strong> ga arimasu.</em> (Inside the bag there are books, pens, <strong>etc.</strong>)<br>
-                    2. アニメやゲーム<strong>など</strong>がすきです。<br><em>Anime ya gēmu <strong>nado</strong> ga suki desu.</em> (I like anime, games, <strong>and things like that</strong>.)
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>3.2 Numbers &amp; Time Kanji</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kanji</th>
+                    <th>Meaning</th>
+                    <th>Kun'yomi (Japanese)</th>
+                    <th>On'yomi (Compound)</th>
+                    <th>Example Word</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>一</strong></td><td>One</td><td>ひと (<em>hito</em>)</td><td>いち (<em>ichi</em>)</td><td>一月 (<em>ichi-gatsu</em> – January)</td></tr>
+                <tr><td><strong>二</strong></td><td>Two</td><td>ふた (<em>futa</em>)</td><td>に (<em>ni</em>)</td><td>二人 (<em>futari</em> – two people)</td></tr>
+                <tr><td><strong>三</strong></td><td>Three</td><td>み (<em>mi</em>)</td><td>さん (<em>san</em>)</td><td>三月 (<em>san-gatsu</em> – March)</td></tr>
+                <tr><td><strong>四</strong></td><td>Four</td><td>よん / よ (<em>yon / yo</em>)</td><td>し (<em>shi</em>)</td><td>四時 (<em>yo-ji</em> – 4 o'clock)</td></tr>
+                <tr><td><strong>五</strong></td><td>Five</td><td>いつ (<em>itsu</em>)</td><td>ご (<em>go</em>)</td><td>五円 (<em>go-en</em> – 5 yen)</td></tr>
+                <tr><td><strong>六</strong></td><td>Six</td><td>む (<em>mu</em>)</td><td>ろく (<em>roku</em>)</td><td>六日 (<em>muika</em> – 6th day)</td></tr>
+                <tr><td><strong>七</strong></td><td>Seven</td><td>なな (<em>nana</em>)</td><td>しち (<em>shichi</em>)</td><td>七時 (<em>shichi-ji</em> – 7 o'clock)</td></tr>
+                <tr><td><strong>八</strong></td><td>Eight</td><td>や (<em>ya</em>)</td><td>はち (<em>hachi</em>)</td><td>八百 (<em>happyaku</em> – 800)</td></tr>
+                <tr><td><strong>九</strong></td><td>Nine</td><td>ここの (<em>kokono</em>)</td><td>きゅう / く (<em>kyū / ku</em>)</td><td>九月 (<em>ku-gatsu</em> – September)</td></tr>
+                <tr><td><strong>十</strong></td><td>Ten</td><td>とお (<em>tō</em>)</td><td>じゅう (<em>jū</em>)</td><td>十人 (<em>jū-nin</em> – 10 people)</td></tr>
+                <tr><td><strong>百</strong></td><td>Hundred</td><td>—</td><td>ひゃく (<em>hyaku</em>)</td><td>三百 (<em>san-byaku</em> – 300)</td></tr>
+                <tr><td><strong>日</strong></td><td>Day / Sun</td><td>ひ / び (<em>hi / bi</em>)</td><td>にち / じつ (<em>nichi / jitsu</em>)</td><td>日本 (<em>Nihon</em> – Japan)</td></tr>
+                <tr><td><strong>月</strong></td><td>Month / Moon</td><td>つき (<em>tsuki</em>)</td><td>げつ / がつ (<em>getsu / gatsu</em>)</td><td>月曜日 (<em>getsuyōbi</em> – Monday)</td></tr>
+                <tr><td><strong>年</strong></td><td>Year</td><td>とし (<em>toshi</em>)</td><td>ねん (<em>nen</em>)</td><td>今年 (<em>kotoshi</em> – this year)</td></tr>
+                <tr><td><strong>時</strong></td><td>Time / Hour</td><td>とき (<em>toki</em>)</td><td>じ (<em>ji</em>)</td><td>時間 (<em>jikan</em> – time/hours)</td></tr>
+            </tbody>
+        </table>
 
-    <h4>Sentence Pattern Breakdown</h4>
-    <pre><code>/* Basic Japanese Sentence Formula */
-[Topic] は  [Time] に  [Place] で  [Companion] と  [Object] を  [Verb]。
+        <h3>3.3 Nature, People, Directions &amp; School Kanji</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kanji</th>
+                    <th>Meaning</th>
+                    <th>Kun'yomi (Japanese)</th>
+                    <th>On'yomi (Compound)</th>
+                    <th>Example Word</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>火</strong></td><td>Fire</td><td>ひ (<em>hi</em>)</td><td>か (<em>ka</em>)</td><td>火曜日 (<em>kayōbi</em> – Tuesday)</td></tr>
+                <tr><td><strong>水</strong></td><td>Water</td><td>みず (<em>mizu</em>)</td><td>すい (<em>sui</em>)</td><td>水曜日 (<em>suiyōbi</em> – Wednesday)</td></tr>
+                <tr><td><strong>木</strong></td><td>Tree / Wood</td><td>き (<em>ki</em>)</td><td>もく / ぼく (<em>moku / boku</em>)</td><td>木曜日 (<em>mokuyōbi</em> – Thursday)</td></tr>
+                <tr><td><strong>金</strong></td><td>Gold / Money / Metal</td><td>かね (<em>kane</em>)</td><td>きん (<em>kin</em>)</td><td>金曜日 (<em>kin'yōbi</em> – Friday)</td></tr>
+                <tr><td><strong>土</strong></td><td>Soil / Earth</td><td>つち (<em>tsuchi</em>)</td><td>ど / と (<em>do / to</em>)</td><td>土曜日 (<em>doyōbi</em> – Saturday)</td></tr>
+                <tr><td><strong>山</strong></td><td>Mountain</td><td>やま (<em>yama</em>)</td><td>さん (<em>san</em>)</td><td>富士山 (<em>Fuji-san</em> – Mt. Fuji)</td></tr>
+                <tr><td><strong>川</strong></td><td>River</td><td>かわ (<em>kawa</em>)</td><td>せん (<em>sen</em>)</td><td>川口 (<em>Kawaguchi</em> – surname/place)</td></tr>
+                <tr><td><strong>人</strong></td><td>Person</td><td>ひと (<em>hito</em>)</td><td>じん / にん (<em>jin / nin</em>)</td><td>日本人 (<em>Nihon-jin</em> – Japanese person)</td></tr>
+                <tr><td><strong>男</strong></td><td>Man / Male</td><td>おとこ (<em>otoko</em>)</td><td>だん (<em>dan</em>)</td><td>男の子 (<em>otokonoko</em> – boy)</td></tr>
+                <tr><td><strong>女</strong></td><td>Woman / Female</td><td>おんな (<em>onna</em>)</td><td>じょ (<em>jo</em>)</td><td>女の子 (<em>onnanoko</em> – girl)</td></tr>
+                <tr><td><strong>子</strong></td><td>Child</td><td>こ (<em>ko</em>)</td><td>し (<em>shi</em>)</td><td>子ども (<em>kodomo</em> – child)</td></tr>
+                <tr><td><strong>学</strong></td><td>Study / Learning</td><td>まな-ぶ (<em>manabu</em>)</td><td>がく (<em>gaku</em>)</td><td>学生 (<em>gakusei</em> – student)</td></tr>
+                <tr><td><strong>校</strong></td><td>School</td><td>—</td><td>こう (<em>kō</em>)</td><td>学校 (<em>gakkō</em> – school)</td></tr>
+                <tr><td><strong>生</strong></td><td>Life / Birth / Student</td><td>い-きる / う-まれる (<em>ikiru / umareru</em>)</td><td>せい / しょう (<em>sei / shō</em>)</td><td>先生 (<em>sensei</em> – teacher)</td></tr>
+                <tr><td><strong>先</strong></td><td>Previous / Ahead</td><td>さき (<em>saki</em>)</td><td>せん (<em>sen</em>)</td><td>先週 (<em>senshū</em> – last week)</td></tr>
+                <tr><td><strong>大</strong></td><td>Big / Large</td><td>おお-きい (<em>ōkii</em>)</td><td>だい / たい (<em>dai / tai</em>)</td><td>大学 (<em>daigaku</em> – university)</td></tr>
+                <tr><td><strong>小</strong></td><td>Small / Little</td><td>ちい-さい (<em>chīsai</em>)</td><td>しょう (<em>shō</em>)</td><td>小学校 (<em>shōgakkō</em> – elementary school)</td></tr>
+                <tr><td><strong>中</strong></td><td>Inside / Middle</td><td>なか (<em>naka</em>)</td><td>ちゅう (<em>chū</em>)</td><td>中学校 (<em>chūgakkō</em> – junior high)</td></tr>
+                <tr><td><strong>上</strong></td><td>Up / Above / On</td><td>うえ / あ-がる (<em>ue / agaru</em>)</td><td>じょう (<em>jō</em>)</td><td>上手 (<em>jōzu</em> – skillful/good at)</td></tr>
+                <tr><td><strong>下</strong></td><td>Down / Below / Under</td><td>した / さ-がる (<em>shita / sagaru</em>)</td><td>か / げ (<em>ka / ge</em>)</td><td>地下鉄 (<em>chikatetsu</em> – subway)</td></tr>
+                <tr><td><strong>本</strong></td><td>Book / Origin</td><td>もと (<em>moto</em>)</td><td>ほん (<em>hon</em>)</td><td>日本語 (<em>Nihongo</em> – Japanese language)</td></tr>
+                <tr><td><strong>語</strong></td><td>Language / Word</td><td>かた-る (<em>kataru</em>)</td><td>ご (<em>go</em>)</td><td>英語 (<em>Eigo</em> – English language)</td></tr>
+            </tbody>
+        </table>
+    </section>
 
-/* Complete Example */
-わたし は  しちじ に  うち で  かぞく と  ごはん を  たべます。
-Watashi wa shichi-ji ni uchi de kazoku to gohan o tabemasu.
-(As for me, at 7 o'clock, at home, with family, rice/a meal, I eat.)
-&rarr; "I eat a meal at home with my family at 7 o'clock."</code></pre>
+    <!-- LESSON 4: JAPANESE PARTICLES -->
+    <section id="lesson4" class="lesson-panel" aria-label="Lesson 4: Japanese Particles">
+        <h2>Lesson 4: Japanese Particles (助詞 – Joshi)</h2>
 
-    <!-- LESSON 4: BASIC JAPANESE WORDS & TRANSLATIONS -->
-    <h2>Lesson 4: Basic Japanese Words &amp; Translations (基本単語 – Kihon Tango)</h2>
+        <h3>4.1 How Japanese Particles Work</h3>
+        <ul>
+            <li><strong>Definition:</strong> Particles (<em>joshi</em>) are short Hiragana words placed <strong>immediately after</strong> a noun, phrase, or sentence to show its grammatical role (topic, object, location, direction, time, etc.).</li>
+            <li><strong>Sentence Structure:</strong> Japanese follows a <strong>Subject – Object – Verb (SOV)</strong> word order, meaning the verb always goes at the very end.</li>
+            <li><strong>Spelling vs. Pronunciation Rule:</strong> Three particles keep their traditional Hiragana spelling but change pronunciation when used as particles:
+                <ul>
+                    <li><strong>は</strong> (normally <em>ha</em>) &rarr; pronounced <strong>"wa"</strong></li>
+                    <li><strong>を</strong> (normally <em>wo</em>) &rarr; pronounced <strong>"o"</strong></li>
+                    <li><strong>へ</strong> (normally <em>he</em>) &rarr; pronounced <strong>"e"</strong></li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>4.1 Everyday Greetings &amp; Classroom Expressions</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Kana</th>
-                <th>Romaji</th>
-                <th>English Meaning</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>おはようございます</td><td><em>ohayō gozaimasu</em></td><td>Good morning (polite)</td></tr>
-            <tr><td>こんにちは</td><td><em>konnichiwa</em></td><td>Hello / Good afternoon</td></tr>
-            <tr><td>こんばんは</td><td><em>konbanwa</em></td><td>Good evening</td></tr>
-            <tr><td>おやすみなさい</td><td><em>oyasuminasai</em></td><td>Good night</td></tr>
-            <tr><td>ありがとうございます</td><td><em>arigatō gozaimasu</em></td><td>Thank you (polite)</td></tr>
-            <tr><td>すみません</td><td><em>sumimasen</em></td><td>Excuse me / I'm sorry</td></tr>
-            <tr><td>ごめんなさい</td><td><em>gomen nasai</em></td><td>I'm sorry (casual/apologetic)</td></tr>
-            <tr><td>はい</td><td><em>hai</em></td><td>Yes</td></tr>
-            <tr><td>いいえ</td><td><em>iie</em></td><td>No</td></tr>
-            <tr><td>わかりました</td><td><em>wakarimashita</em></td><td>I understood / Got it</td></tr>
-            <tr><td>わかりません</td><td><em>wakarimasen</em></td><td>I don't understand</td></tr>
-            <tr><td>おねがいします</td><td><em>onegaishimasu</em></td><td>Please (requesting a favor)</td></tr>
-            <tr><td>はじめまして</td><td><em>hajimemashite</em></td><td>Nice to meet you (first time)</td></tr>
-            <tr><td>よろしくおねがいします</td><td><em>yoroshiku onegaishimasu</em></td><td>Please treat me well / Nice to meet you</td></tr>
-            <tr><td>さようなら</td><td><em>sayōnara</em></td><td>Goodbye</td></tr>
-        </tbody>
-    </table>
+        <h3>4.2 Complete Guide to Discussed Particles (with Multiple Uses &amp; Examples)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Particle &amp; Reading</th>
+                    <th>Functions / Uses</th>
+                    <th>Examples (Hiragana / Romaji / English)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>は</strong><br><em>wa</em><br>(written as <em>ha</em>)</td>
+                    <td>
+                        <strong>1. Topic Marker:</strong> Introduces what the sentence is about ("As for...").<br>
+                        <strong>2. Contrast Marker:</strong> Contrasts two things ("X is..., but Y is...").
+                    </td>
+                    <td>
+1. わたし<strong>は</strong>がくせいです。<br><em>Watashi <strong>wa</strong> gakusei desu.</em> (I am a student.)<br>
+2. にく<strong>は</strong>たべますが、さかな<strong>は</strong>たべません。<br><em>Niku <strong>wa</strong> tabemasu ga, sakana <strong>wa</strong> tabemasen.</em> (I eat meat, <strong>but</strong> I don't eat fish.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>が</strong><br><em>ga</em></td>
+                    <td>
+                        <strong>1. Subject / Identifier Marker:</strong> Highlights <em>who</em> or <em>what</em> performs an action.<br>
+                        <strong>2. Likes, Wants &amp; Existence:</strong> Used with <em>suki</em> (like), <em>hoshii</em> (want), <em>arimasu/imasu</em> (exist).<br>
+                        <strong>3. Conjunction ("But"):</strong> Connects two contrasting clauses at the end of the first clause.
+                    </td>
+                    <td>
+1. だれ<strong>が</strong>きましたか。<br><em>Dare <strong>ga</strong> kimashita ka.</em> (Who came?)<br>
+2. いぬ<strong>が</strong>すきです。<br><em>Inu <strong>ga</strong> suki desu.</em> (I like dogs.)<br>
+3. にほんごはむずかしいです<strong>が</strong>、おもしろいです。<br><em>Nihongo wa muzukashii desu <strong>ga</strong>, omoshiroi desu.</em> (Japanese is hard, <strong>but</strong> it's interesting.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>を</strong><br><em>o</em> (or <em>wo</em>)</td>
+                    <td>
+                        <strong>1. Direct Object Marker:</strong> Marks the noun directly receiving the action of a verb.<br>
+                        <strong>2. Movement Through / Leaving a Space:</strong> Used with verbs like walking through, crossing, or leaving.
+                    </td>
+                    <td>
+1. パン<strong>を</strong>たべます。<br><em>Pan <strong>o</strong> tabemasu.</em> (I eat bread.)<br>
+2. こうえん<strong>を</strong>さんぽします。<br><em>Kōen <strong>o</strong> sanpo shimasu.</em> (I take a walk <strong>through</strong> the park.)<br>
+3. うち<strong>を</strong>でます。<br><em>Uchi <strong>o</strong> demasu.</em> (I leave the house.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>に</strong><br><em>ni</em></td>
+                    <td>
+                        <strong>1. Specific Time:</strong> Marks exact clock time, days, or dates.<br>
+                        <strong>2. Destination / Arrival Point:</strong> Marks where someone is going or arriving.<br>
+                        <strong>3. Static Location (Existence):</strong> Marks where someone/something is located (<em>imasu / arimasu</em>).
+                    </td>
+                    <td>
+1. ろくじ<strong>に</strong>おきます。<br><em>Roku-ji <strong>ni</strong> okimasu.</em> (I wake up <strong>at</strong> 6 o'clock.)<br>
+2. がっこう<strong>に</strong>いきます。<br><em>Gakkō <strong>ni</strong> ikimasu.</em> (I go <strong>to</strong> school.)<br>
+3. つくえのうえ<strong>に</strong>ほんがあります。<br><em>Tsukue no ue <strong>ni</strong> hon ga arimasu.</em> (There is a book <strong>on</strong> the desk.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>で</strong><br><em>de</em></td>
+                    <td>
+                        <strong>1. Location of Action:</strong> Marks <em>where</em> an activity takes place.<br>
+                        <strong>2. Means / Tool / Transport:</strong> Marks "by" or "using" (vehicle, language, tool).
+                    </td>
+                    <td>
+1. としょかん<strong>で</strong>べんきょうします。<br><em>Toshokan <strong>de</strong> benkyō shimasu.</em> (I study <strong>at</strong> the library.)<br>
+2. バス<strong>で</strong>いきます。<br><em>Basu <strong>de</strong> ikimasu.</em> (I go <strong>by</strong> bus.)<br>
+3. はし<strong>で</strong>たべます。<br><em>Hashi <strong>de</strong> tabemasu.</em> (I eat <strong>with/using</strong> chopsticks.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>へ</strong><br><em>e</em><br>(written as <em>he</em>)</td>
+                    <td>
+                        <strong>1. Direction Marker:</strong> Emphasizes the general direction or heading toward a place ("toward...").<br>
+                        <em>(Note: <strong>へ</strong> and <strong>に</strong> are the exact same character—<strong>へ</strong> is pronounced <strong>"e"</strong> when used as a particle.)</em>
+                    </td>
+                    <td>
+1. にほん<strong>へ</strong>いきます。<br><em>Nihon <strong>e</strong> ikimasu.</em> (I am heading <strong>to/toward</strong> Japan.)<br>
+2. うち<strong>へ</strong>かえります。<br><em>Uchi <strong>e</strong> kaerimasu.</em> (I return <strong>home</strong>.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>の</strong><br><em>no</em></td>
+                    <td>
+                        <strong>1. Possession / Ownership:</strong> Works like <em>'s</em> or <em>of</em>.<br>
+                        <strong>2. Noun Modifier / Description:</strong> Connects two nouns where the first describes the second (type, origin, affiliation).<br>
+                        <strong>3. Pronoun ("One"):</strong> Replaces a repeated noun ("the red one", "mine").
+                    </td>
+                    <td>
+1. わたし<strong>の</strong>かばん<br><em>Watashi <strong>no</strong> kaban</em> (<strong>My</strong> bag)<br>
+2. にほんご<strong>の</strong>せんせい<br><em>Nihongo <strong>no</strong> sensei</em> (Japanese language teacher)<br>
+3. これはわたし<strong>の</strong>です。<br><em>Kore wa watashi <strong>no</strong> desu.</em> (This is <strong>mine</strong>.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>と</strong><br><em>to</em></td>
+                    <td>
+                        <strong>1. Complete List ("And"):</strong> Connects nouns exhaustively (implies a complete list).<br>
+                        <strong>2. Companion ("Together with"):</strong> Marks the person you do an action with.<br>
+                        <strong>3. Quotation Marker:</strong> Marks thoughts or spoken words before <em>iimasu</em> (say) or <em>omoimasu</em> (think).
+                    </td>
+                    <td>
+1. りんごとバナナ<strong>と</strong>みかんをかいました。<br><em>Ringo <strong>to</strong> banana <strong>to</strong> mikan o kaimashita.</em> (I bought apples, bananas, <strong>and</strong> oranges.)<br>
+2. ともだち<strong>と</strong>えいがをみます。<br><em>Tomodachi <strong>to</strong> eiga o mimasu.</em> (I watch a movie <strong>with</strong> a friend.)<br>
+3. 「おはよう」<strong>と</strong>いいました。<br><em>"Ohayō" <strong>to</strong> iimashita.</em> (He/She said, "Good morning.")
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>か</strong><br><em>ka</em></td>
+                    <td>
+                        <strong>1. Question Marker:</strong> Placed at the end of a sentence to make it a question (replaces <code>?</code>).<br>
+                        <strong>2. Alternative ("Or"):</strong> Placed between two nouns to mean "A or B".
+                    </td>
+                    <td>
+1. がくせいです<strong>か</strong>。<br><em>Gakusei desu <strong>ka</strong>.</em> (Are you a student?)<br>
+2. コーヒー<strong>か</strong>おちゃをのみますか。<br><em>Kōhī <strong>ka</strong> ocha o nomimasu ka.</em> (Will you drink coffee <strong>or</strong> tea?)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>や</strong><br><em>ya</em></td>
+                    <td>
+                        <strong>1. Incomplete List ("And / Such as"):</strong> Lists examples of nouns while implying there are other items not mentioned (often paired with <strong>など / nado</strong>).
+                    </td>
+                    <td>
+1. つくえのうえにペン<strong>や</strong>ノートがあります。<br><em>Tsukue no ue ni pen <strong>ya</strong> nōto ga arimasu.</em> (On the desk, there are pens, notebooks, <strong>and so on</strong>.)<br>
+2. りんご<strong>や</strong>バナナをたべます。<br><em>Ringo <strong>ya</strong> banana o tabemasu.</em> (I eat things like apples <strong>and</strong> bananas.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>よ</strong><br><em>yo</em></td>
+                    <td>
+                        <strong>1. Sentence-Ending Emphasis ("You know / I tell you"):</strong> Placed at the very end of a sentence to share new information, give advice, or add certainty.
+                    </td>
+                    <td>
+1. このケーキはおいしいです<strong>よ</strong>。<br><em>Kono kēki wa oishii desu <strong>yo</strong>.</em> (This cake is delicious, <strong>you know</strong>!)<br>
+2. あしたはテストです<strong>よ</strong>。<br><em>Ashita wa tesuto desu <strong>yo</strong>.</em> (Tomorrow is the test, <strong>remember</strong>!)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>も</strong><br><em>mo</em></td>
+                    <td>
+                        <strong>1. Inclusive Marker ("Also / Too"):</strong> Replaces <strong>は</strong>, <strong>が</strong>, or <strong>を</strong> to show similarity.<br>
+                        <strong>2. "Both... and..." / "Neither... nor...":</strong> Used twice (A <em>mo</em> B <em>mo</em>) to include both items.
+                    </td>
+                    <td>
+1. わたし<strong>も</strong>がくせいです。<br><em>Watashi <strong>mo</strong> gakusei desu.</em> (I am <strong>also</strong> a student.)<br>
+2. いぬ<strong>も</strong>ねこ<strong>も</strong>すきです。<br><em>Inu <strong>mo</strong> neko <strong>mo</strong> suki desu.</em> (I like <strong>both</strong> dogs <strong>and</strong> cats.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>から</strong><br><em>kara</em></td>
+                    <td>
+                        <strong>1. Starting Point ("From / Since"):</strong> Marks where a time period, distance, or action begins.<br>
+                        <strong>2. Reason / Cause ("Because / So"):</strong> Placed after a clause to explain <em>why</em>.
+                    </td>
+                    <td>
+1. がっこうははちじ<strong>から</strong>です。<br><em>Gakkō wa hachi-ji <strong>kara</strong> desu.</em> (School starts <strong>from</strong> 8 o'clock.)<br>
+2. フィリピン<strong>から</strong>きました。<br><em>Firipin <strong>kara</strong> kimashita.</em> (I came <strong>from</strong> the Philippines.)<br>
+3. あつい<strong>から</strong>、まどをあけます。<br><em>Atsui <strong>kara</strong>, mado o akemasu.</em> (<strong>Because</strong> it's hot, I'll open the window.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>まで</strong><br><em>made</em></td>
+                    <td>
+                        <strong>1. Ending Point / Limit ("Until / Up to / To"):</strong> Marks where a time period, distance, or action ends (often paired with <strong>から</strong>).<br>
+                        <strong>2. Extreme Emphasis ("Even"):</strong> Shows an unexpected extent ("even X").
+                    </td>
+                    <td>
+1. はちじ<strong>から</strong>さんじ<strong>まで</strong>べんきょうします。<br><em>Hachi-ji kara san-ji <strong>made</strong> benkyō shimasu.</em> (I study from 8:00 <strong>until</strong> 3:00.)<br>
+2. えき<strong>まで</strong>あるきます。<br><em>Eki <strong>made</strong> arukimasu.</em> (I walk <strong>to/as far as</strong> the station.)<br>
+3. こども<strong>まで</strong>しっています。<br><em>Kodomo <strong>made</strong> shitte imasu.</em> (<strong>Even</strong> children know it.)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>など</strong><br><em>nado</em></td>
+                    <td>
+                        <strong>1. "Et cetera / And so on / Things like":</strong> Placed at the end of a list of examples (frequently paired with <strong>や / ya</strong>).
+                    </td>
+                    <td>
+1. かばんのなかにほんやペン<strong>など</strong>があります。<br><em>Kaban no naka ni hon ya pen <strong>nado</strong> ga arimasu.</em> (Inside the bag there are books, pens, <strong>etc.</strong>)<br>
+2. アニメやゲーム<strong>など</strong>がすきです。<br><em>Anime ya gēmu <strong>nado</strong> ga suki desu.</em> (I like anime, games, <strong>and things like that</strong>.)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <h3>4.2 Pronouns, People, Places &amp; Everyday Nouns</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Category</th>
-                <th>Kana</th>
-                <th>Romaji</th>
-                <th>English Meaning</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Pronoun</td><td>わたし</td><td><em>watashi</em></td><td>I / Me</td></tr>
-            <tr><td>Pronoun</td><td>あなた</td><td><em>anata</em></td><td>You</td></tr>
-            <tr><td>Pronoun</td><td>かれ / かのじょ</td><td><em>kare / kanojo</em></td><td>He / She</td></tr>
-            <tr><td>Pronoun</td><td>これ / それ / あれ</td><td><em>kore / sore / are</em></td><td>This / That (near listener) / That (over there)</td></tr>
-            <tr><td>Person</td><td>せんせい</td><td><em>sensei</em></td><td>Teacher / Sensei</td></tr>
-            <tr><td>Person</td><td>がくせい</td><td><em>gakusei</em></td><td>Student</td></tr>
-            <tr><td>Person</td><td>ともだち</td><td><em>tomodachi</em></td><td>Friend</td></tr>
-            <tr><td>Person</td><td>かぞく</td><td><em>kazoku</em></td><td>Family</td></tr>
-            <tr><td>Place</td><td>がっこう</td><td><em>gakkō</em></td><td>School</td></tr>
-            <tr><td>Place</td><td>うち / いえ</td><td><em>uchi / ie</em></td><td>Home / House</td></tr>
-            <tr><td>Place</td><td>としょかん</td><td><em>toshokan</em></td><td>Library</td></tr>
-            <tr><td>Place</td><td>えき</td><td><em>eki</em></td><td>Train station</td></tr>
-            <tr><td>Noun</td><td>みず</td><td><em>mizu</em></td><td>Water</td></tr>
-            <tr><td>Noun</td><td>ごはん</td><td><em>gohan</em></td><td>Cooked rice / Meal</td></tr>
-            <tr><td>Noun</td><td>ほん</td><td><em>hon</em></td><td>Book</td></tr>
-            <tr><td>Noun</td><td>かばん</td><td><em>kaban</em></td><td>Bag</td></tr>
-        </tbody>
-    </table>
+    <!-- LESSON 5: BASIC JAPANESE WORDS & TRANSLATIONS -->
+    <section id="lesson5" class="lesson-panel" aria-label="Lesson 5: Basic Japanese Words and Translations">
+        <h2>Lesson 5: Basic Japanese Words &amp; Translations (基本単語 – Kihon Tango)</h2>
 
-    <h3>4.3 Common Verbs &amp; Adjectives</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Type</th>
-                <th>Kana</th>
-                <th>Romaji</th>
-                <th>English Meaning</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Verb</td><td>いきます</td><td><em>ikimasu</em></td><td>To go</td></tr>
-            <tr><td>Verb</td><td>きます</td><td><em>kimasu</em></td><td>To come</td></tr>
-            <tr><td>Verb</td><td>かえります</td><td><em>kaerimasu</em></td><td>To return / Go home</td></tr>
-            <tr><td>Verb</td><td>たべます</td><td><em>tabemasu</em></td><td>To eat</td></tr>
-            <tr><td>Verb</td><td>のみます</td><td><em>nomimasu</em></td><td>To drink</td></tr>
-            <tr><td>Verb</td><td>みます</td><td><em>mimasu</em></td><td>To see / Watch / Look</td></tr>
-            <tr><td>Verb</td><td>ききます</td><td><em>kikimasu</em></td><td>To listen / Hear / Ask</td></tr>
-            <tr><td>Verb</td><td>よみます</td><td><em>yomimasu</em></td><td>To read</td></tr>
-            <tr><td>Verb</td><td>かきます</td><td><em>kakimasu</em></td><td>To write / Draw</td></tr>
-            <tr><td>Verb</td><td>べんきょうします</td><td><em>benkyō shimasu</em></td><td>To study</td></tr>
-            <tr><td>Adjective (い)</td><td>おおきい</td><td><em>ōkii</em></td><td>Big / Large</td></tr>
-            <tr><td>Adjective (い)</td><td>ちいさい</td><td><em>chīsai</em></td><td>Small</td></tr>
-            <tr><td>Adjective (い)</td><td>あたらしい</td><td><em>atarashii</em></td><td>New</td></tr>
-            <tr><td>Adjective (い)</td><td>ふるい</td><td><em>furui</em></td><td>Old</td></tr>
-            <tr><td>Adjective (い)</td><td>おいしい</td><td><em>oishii</em></td><td>Delicious / Tasty</td></tr>
-            <tr><td>Adjective (な)</td><td>すき（な）</td><td><em>suki (na)</em></td><td>Liked / Favorite</td></tr>
-        </tbody>
-    </table>
+        <h3>5.1 Everyday Greetings &amp; Classroom Expressions</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kana</th>
+                    <th>Romaji</th>
+                    <th>English Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>おはようございます</td><td><em>ohayō gozaimasu</em></td><td>Good morning (polite)</td></tr>
+                <tr><td>こんにちは</td><td><em>konnichiwa</em></td><td>Hello / Good afternoon</td></tr>
+                <tr><td>こんばんは</td><td><em>konbanwa</em></td><td>Good evening</td></tr>
+                <tr><td>おやすみなさい</td><td><em>oyasuminasai</em></td><td>Good night</td></tr>
+                <tr><td>ありがとうございます</td><td><em>arigatō gozaimasu</em></td><td>Thank you (polite)</td></tr>
+                <tr><td>すみません</td><td><em>sumimasen</em></td><td>Excuse me / I'm sorry</td></tr>
+                <tr><td>ごめんなさい</td><td><em>gomen nasai</em></td><td>I'm sorry (casual/apologetic)</td></tr>
+                <tr><td>はい</td><td><em>hai</em></td><td>Yes</td></tr>
+                <tr><td>いいえ</td><td><em>iie</em></td><td>No</td></tr>
+                <tr><td>わかりました</td><td><em>wakarimashita</em></td><td>I understood / Got it</td></tr>
+                <tr><td>わかりません</td><td><em>wakarimasen</em></td><td>I don't understand</td></tr>
+                <tr><td>おねがいします</td><td><em>onegaishimasu</em></td><td>Please (requesting a favor)</td></tr>
+                <tr><td>はじめまして</td><td><em>hajimemashite</em></td><td>Nice to meet you (first time)</td></tr>
+                <tr><td>よろしくおねがいします</td><td><em>yoroshiku onegaishimasu</em></td><td>Please treat me well / Nice to meet you</td></tr>
+                <tr><td>さようなら</td><td><em>sayōnara</em></td><td>Goodbye</td></tr>
+            </tbody>
+        </table>
 
-    <!-- LESSON 5: NUMBERS 1 TO 100 -->
-    <h2>Lesson 5: Japanese Numbers 1 to 100 (数字 – Sūji)</h2>
+        <h3>5.2 Pronouns, People, Places &amp; Everyday Nouns</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Kana</th>
+                    <th>Romaji</th>
+                    <th>English Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Pronoun</td><td>わたし</td><td><em>watashi</em></td><td>I / Me</td></tr>
+                <tr><td>Pronoun</td><td>あなた</td><td><em>anata</em></td><td>You</td></tr>
+                <tr><td>Pronoun</td><td>かれ / かのじょ</td><td><em>kare / kanojo</em></td><td>He / She</td></tr>
+                <tr><td>Pronoun</td><td>これ / それ / あれ</td><td><em>kore / sore / are</em></td><td>This / That (near listener) / That (over there)</td></tr>
+                <tr><td>Person</td><td>せんせい</td><td><em>sensei</em></td><td>Teacher / Sensei</td></tr>
+                <tr><td>Person</td><td>がくせい</td><td><em>gakusei</em></td><td>Student</td></tr>
+                <tr><td>Person</td><td>ともだち</td><td><em>tomodachi</em></td><td>Friend</td></tr>
+                <tr><td>Person</td><td>かぞく</td><td><em>kazoku</em></td><td>Family</td></tr>
+                <tr><td>Place</td><td>がっこう</td><td><em>gakkō</em></td><td>School</td></tr>
+                <tr><td>Place</td><td>うち / いえ</td><td><em>uchi / ie</em></td><td>Home / House</td></tr>
+                <tr><td>Place</td><td>としょかん</td><td><em>toshokan</em></td><td>Library</td></tr>
+                <tr><td>Place</td><td>えき</td><td><em>eki</em></td><td>Train station</td></tr>
+                <tr><td>Noun</td><td>みず</td><td><em>mizu</em></td><td>Water</td></tr>
+                <tr><td>Noun</td><td>ごはん</td><td><em>gohan</em></td><td>Cooked rice / Meal</td></tr>
+                <tr><td>Noun</td><td>ほん</td><td><em>hon</em></td><td>Book</td></tr>
+                <tr><td>Noun</td><td>かばん</td><td><em>kaban</em></td><td>Bag</td></tr>
+            </tbody>
+        </table>
 
-    <h3>5.1 Number Building Rules (1–100)</h3>
-    <ul>
-        <li><strong>1–10:</strong> Memorize the base digits first.</li>
-        <li><strong>11–19:</strong> Say <strong>じゅう (jū = 10)</strong> followed by the ones digit (e.g., 14 = じゅうよん <em>jū-yon</em>).</li>
-        <li><strong>Tens (20, 30, ..., 90):</strong> Say the tens digit followed by <strong>じゅう (jū)</strong> (e.g., 20 = にじゅう <em>ni-jū</em>; 50 = ごじゅう <em>go-jū</em>).</li>
-        <li><strong>Two-Digit Numbers (21–99):</strong> Combine <strong>[Tens] + [Ones]</strong> (e.g., 37 = さんじゅうなな <em>san-jū-nana</em>).</li>
-        <li><strong>100:</strong> Written as <strong>ひゃく</strong> and read as <strong><em>hyaku</em></strong>.</li>
-        <li><strong>Special Readings to Watch For:</strong>
-            <ul>
-                <li><strong>4:</strong> <em>yon</em> (standard in counting) or <em>shi</em>.</li>
-                <li><strong>7:</strong> <em>nana</em> (standard in counting) or <em>shichi</em>.</li>
-                <li><strong>9:</strong> <em>kyū</em> (standard in counting) or <em>ku</em>.</li>
-            </ul>
-        </li>
-    </ul>
+        <h3>5.3 Common Verbs &amp; Adjectives</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Kana</th>
+                    <th>Romaji</th>
+                    <th>English Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Verb</td><td>いきます</td><td><em>ikimasu</em></td><td>To go</td></tr>
+                <tr><td>Verb</td><td>きます</td><td><em>kimasu</em></td><td>To come</td></tr>
+                <tr><td>Verb</td><td>かえります</td><td><em>kaerimasu</em></td><td>To return / Go home</td></tr>
+                <tr><td>Verb</td><td>たべます</td><td><em>tabemasu</em></td><td>To eat</td></tr>
+                <tr><td>Verb</td><td>のみます</td><td><em>nomimasu</em></td><td>To drink</td></tr>
+                <tr><td>Verb</td><td>みます</td><td><em>mimasu</em></td><td>To see / Watch / Look</td></tr>
+                <tr><td>Verb</td><td>ききます</td><td><em>kikimasu</em></td><td>To listen / Hear / Ask</td></tr>
+                <tr><td>Verb</td><td>よみます</td><td><em>yomimasu</em></td><td>To read</td></tr>
+                <tr><td>Verb</td><td>かきます</td><td><em>kakimasu</em></td><td>To write / Draw</td></tr>
+                <tr><td>Verb</td><td>べんきょうします</td><td><em>benkyō shimasu</em></td><td>To study</td></tr>
+                <tr><td>Adjective (い)</td><td>おおきい</td><td><em>ōkii</em></td><td>Big / Large</td></tr>
+                <tr><td>Adjective (い)</td><td>ちいさい</td><td><em>chīsai</em></td><td>Small</td></tr>
+                <tr><td>Adjective (い)</td><td>あたらしい</td><td><em>atarashii</em></td><td>New</td></tr>
+                <tr><td>Adjective (い)</td><td>ふるい</td><td><em>furui</em></td><td>Old</td></tr>
+                <tr><td>Adjective (い)</td><td>おいしい</td><td><em>oishii</em></td><td>Delicious / Tasty</td></tr>
+                <tr><td>Adjective (な)</td><td>すき（な）</td><td><em>suki (na)</em></td><td>Liked / Favorite</td></tr>
+            </tbody>
+        </table>
+    </section>
 
-    <h3>5.2 Complete Numbers Chart (1–100)</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Range</th>
-                <th>Numbers &amp; Romaji</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>1 – 10</strong></td>
-                <td>
-                    1: いち (<em>ichi</em>) &nbsp;|&nbsp;
-                    2: に (<em>ni</em>) &nbsp;|&nbsp;
-                    3: さん (<em>san</em>) &nbsp;|&nbsp;
-                    4: よん (<em>yon</em>) &nbsp;|&nbsp;
-                    5: ご (<em>go</em>) &nbsp;|&nbsp;
-                    6: ろく (<em>roku</em>) &nbsp;|&nbsp;
-                    7: なな (<em>nana</em>) &nbsp;|&nbsp;
-                    8: はち (<em>hachi</em>) &nbsp;|&nbsp;
-                    9: きゅう (<em>kyū</em>) &nbsp;|&nbsp;
-                    10: じゅう (<em>jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>11 – 20</strong></td>
-                <td>
-                    11: じゅういち (<em>jū-ichi</em>) &nbsp;|&nbsp;
-                    12: じゅうに (<em>jū-ni</em>) &nbsp;|&nbsp;
-                    13: じゅうさん (<em>jū-san</em>) &nbsp;|&nbsp;
-                    14: じゅうよん (<em>jū-yon</em>) &nbsp;|&nbsp;
-                    15: じゅうご (<em>jū-go</em>) &nbsp;|&nbsp;
-                    16: じゅうろく (<em>jū-roku</em>) &nbsp;|&nbsp;
-                    17: じゅうなな (<em>jū-nana</em>) &nbsp;|&nbsp;
-                    18: じゅうはち (<em>jū-hachi</em>) &nbsp;|&nbsp;
-                    19: じゅうきゅう (<em>jū-kyū</em>) &nbsp;|&nbsp;
-                    20: にじゅう (<em>ni-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>21 – 30</strong></td>
-                <td>
-                    21: にじゅういち (<em>ni-jū-ichi</em>) &nbsp;|&nbsp;
-                    22: にじゅうに (<em>ni-jū-ni</em>) &nbsp;|&nbsp;
-                    23: にじゅうさん (<em>ni-jū-san</em>) &nbsp;|&nbsp;
-                    24: にじゅうよん (<em>ni-jū-yon</em>) &nbsp;|&nbsp;
-                    25: にじゅうご (<em>ni-jū-go</em>) &nbsp;|&nbsp;
-                    26: にじゅうろく (<em>ni-jū-roku</em>) &nbsp;|&nbsp;
-                    27: にじゅうなな (<em>ni-jū-nana</em>) &nbsp;|&nbsp;
-                    28: にじゅうはち (<em>ni-jū-hachi</em>) &nbsp;|&nbsp;
-                    29: にじゅうきゅう (<em>ni-jū-kyū</em>) &nbsp;|&nbsp;
-                    30: さんじゅう (<em>san-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>31 – 40</strong></td>
-                <td>
-                    31: さんじゅういち (<em>san-jū-ichi</em>) &nbsp;|&nbsp;
-                    32: さんじゅうに (<em>san-jū-ni</em>) &nbsp;|&nbsp;
-                    33: さんじゅうさん (<em>san-jū-san</em>) &nbsp;|&nbsp;
-                    34: さんじゅうよん (<em>san-jū-yon</em>) &nbsp;|&nbsp;
-                    35: さんじゅうご (<em>san-jū-go</em>) &nbsp;|&nbsp;
-                    36: さんじゅうろく (<em>san-jū-roku</em>) &nbsp;|&nbsp;
-                    37: さんじゅうなな (<em>san-jū-nana</em>) &nbsp;|&nbsp;
-                    38: さんじゅうはち (<em>san-jū-hachi</em>) &nbsp;|&nbsp;
-                    39: さんじゅうきゅう (<em>san-jū-kyū</em>) &nbsp;|&nbsp;
-                    40: よんじゅう (<em>yon-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>41 – 50</strong></td>
-                <td>
-                    41: よんじゅういち (<em>yon-jū-ichi</em>) &nbsp;|&nbsp;
-                    42: よんじゅうに (<em>yon-jū-ni</em>) &nbsp;|&nbsp;
-                    43: よんじゅうさん (<em>yon-jū-san</em>) &nbsp;|&nbsp;
-                    44: よんじゅうよん (<em>yon-jū-yon</em>) &nbsp;|&nbsp;
-                    45: よんじゅうご (<em>yon-jū-go</em>) &nbsp;|&nbsp;
-                    46: よんじゅうろく (<em>yon-jū-roku</em>) &nbsp;|&nbsp;
-                    47: よんじゅうなな (<em>yon-jū-nana</em>) &nbsp;|&nbsp;
-                    48: よんじゅうはち (<em>yon-jū-hachi</em>) &nbsp;|&nbsp;
-                    49: よんじゅうきゅう (<em>yon-jū-kyū</em>) &nbsp;|&nbsp;
-                    50: ごじゅう (<em>go-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>51 – 60</strong></td>
-                <td>
-                    51: ごじゅういち (<em>go-jū-ichi</em>) &nbsp;|&nbsp;
-                    52: ごじゅうに (<em>go-jū-ni</em>) &nbsp;|&nbsp;
-                    53: ごじゅうさん (<em>go-jū-san</em>) &nbsp;|&nbsp;
-                    54: ごじゅうよん (<em>go-jū-yon</em>) &nbsp;|&nbsp;
-                    55: ごじゅうご (<em>go-jū-go</em>) &nbsp;|&nbsp;
-                    56: ごじゅうろく (<em>go-jū-roku</em>) &nbsp;|&nbsp;
-                    57: ごじゅうなな (<em>go-jū-nana</em>) &nbsp;|&nbsp;
-                    58: ごじゅうはち (<em>go-jū-hachi</em>) &nbsp;|&nbsp;
-                    59: ごじゅうきゅう (<em>go-jū-kyū</em>) &nbsp;|&nbsp;
-                    60: ろくじゅう (<em>roku-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>61 – 70</strong></td>
-                <td>
-                    61: ろくじゅういち (<em>roku-jū-ichi</em>) &nbsp;|&nbsp;
-                    62: ろくじゅうに (<em>roku-jū-ni</em>) &nbsp;|&nbsp;
-                    63: ろくじゅうさん (<em>roku-jū-san</em>) &nbsp;|&nbsp;
-                    64: ろくじゅうよん (<em>roku-jū-yon</em>) &nbsp;|&nbsp;
-                    65: ろくじゅうご (<em>roku-jū-go</em>) &nbsp;|&nbsp;
-                    66: ろくじゅうろく (<em>roku-jū-roku</em>) &nbsp;|&nbsp;
-                    67: ろくじゅうなな (<em>roku-jū-nana</em>) &nbsp;|&nbsp;
-                    68: ろくじゅうはち (<em>roku-jū-hachi</em>) &nbsp;|&nbsp;
-                    69: ろくじゅうきゅう (<em>roku-jū-kyū</em>) &nbsp;|&nbsp;
-                    70: ななじゅう (<em>nana-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>71 – 80</strong></td>
-                <td>
-                    71: ななじゅういち (<em>nana-jū-ichi</em>) &nbsp;|&nbsp;
-                    72: ななじゅうに (<em>nana-jū-ni</em>) &nbsp;|&nbsp;
-                    73: ななじゅうさん (<em>nana-jū-san</em>) &nbsp;|&nbsp;
-                    74: ななじゅうよん (<em>nana-jū-yon</em>) &nbsp;|&nbsp;
-                    75: ななじゅうご (<em>nana-jū-go</em>) &nbsp;|&nbsp;
-                    76: ななじゅうろく (<em>nana-jū-roku</em>) &nbsp;|&nbsp;
-                    77: ななじゅうなな (<em>nana-jū-nana</em>) &nbsp;|&nbsp;
-                    78: ななじゅうはち (<em>nana-jū-hachi</em>) &nbsp;|&nbsp;
-                    79: ななじゅうきゅう (<em>nana-jū-kyū</em>) &nbsp;|&nbsp;
-                    80: はちじゅう (<em>hachi-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>81 – 90</strong></td>
-                <td>
-                    81: はちじゅういち (<em>hachi-jū-ichi</em>) &nbsp;|&nbsp;
-                    82: はちじゅうに (<em>hachi-jū-ni</em>) &nbsp;|&nbsp;
-                    83: はちじゅうさん (<em>hachi-jū-san</em>) &nbsp;|&nbsp;
-                    84: はちじゅうよん (<em>hachi-jū-yon</em>) &nbsp;|&nbsp;
-                    85: はちじゅうご (<em>hachi-jū-go</em>) &nbsp;|&nbsp;
-                    86: はちじゅうろく (<em>hachi-jū-roku</em>) &nbsp;|&nbsp;
-                    87: はちじゅうなな (<em>hachi-jū-nana</em>) &nbsp;|&nbsp;
-                    88: はちじゅうはち (<em>hachi-jū-hachi</em>) &nbsp;|&nbsp;
-                    89: はちじゅうきゅう (<em>hachi-jū-kyū</em>) &nbsp;|&nbsp;
-                    90: きゅうじゅう (<em>kyū-jū</em>)
-                </td>
-            </tr>
-            <tr>
-                <td><strong>91 – 100</strong></td>
-                <td>
-                    91: きゅうじゅういち (<em>kyū-jū-ichi</em>) &nbsp;|&nbsp;
-                    92: きゅうじゅうに (<em>kyū-jū-ni</em>) &nbsp;|&nbsp;
-                    93: きゅうじゅうさん (<em>kyū-jū-san</em>) &nbsp;|&nbsp;
-                    94: きゅうじゅうよん (<em>kyū-jū-yon</em>) &nbsp;|&nbsp;
-                    95: きゅうじゅうご (<em>kyū-jū-go</em>) &nbsp;|&nbsp;
-                    96: きゅうじゅうろく (<em>kyū-jū-roku</em>) &nbsp;|&nbsp;
-                    97: きゅうじゅうなな (<em>kyū-jū-nana</em>) &nbsp;|&nbsp;
-                    98: きゅうじゅうはち (<em>kyū-jū-hachi</em>) &nbsp;|&nbsp;
-                    99: きゅうじゅうきゅう (<em>kyū-jū-kyū</em>) &nbsp;|&nbsp;
-                    100: ひゃく (<em>hyaku</em>)
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- LESSON 6: NUMBERS 1 TO 100 -->
+    <section id="lesson6" class="lesson-panel" aria-label="Lesson 6: Japanese Numbers 1 to 100">
+        <h2>Lesson 6: Japanese Numbers 1 to 100 (数字 – Sūji)</h2>
 
-    <blockquote>
-        <strong>Important Study Reminders:</strong><br>
-        1. Practice reading each word in <strong>Kana</strong> first, check the <strong>Romaji</strong> as a backup, and test yourself by covering the English meaning.<br>
-        2. When counting numbers 1–100, stick to <em>yon</em> (4), <em>nana</em> (7), and <em>kyū</em> (9) for clean, consistent rhythm.<br>
-        3. Whenever your sensei gives new Quarter 3 lessons or specific class vocabulary, paste them here and I will append Lesson 6 cleanly below Lesson 5!
-    </blockquote>
+        <h3>6.1 Complete Numbers Chart (1–100)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Range</th>
+                    <th>Numbers &amp; Romaji</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1 – 10</strong></td>
+                    <td>
+                        1: いち (<em>ichi</em>) &nbsp;|&nbsp;
+                        2: に (<em>ni</em>) &nbsp;|&nbsp;
+                        3: さん (<em>san</em>) &nbsp;|&nbsp;
+                        4: よん (<em>yon</em>) &nbsp;|&nbsp;
+                        5: ご (<em>go</em>) &nbsp;|&nbsp;
+                        6: ろく (<em>roku</em>) &nbsp;|&nbsp;
+                        7: なな (<em>nana</em>) &nbsp;|&nbsp;
+                        8: はち (<em>hachi</em>) &nbsp;|&nbsp;
+                        9: きゅう (<em>kyū</em>) &nbsp;|&nbsp;
+                        10: じゅう (<em>jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>11 – 20</strong></td>
+                    <td>
+                        11: じゅういち (<em>jū-ichi</em>) &nbsp;|&nbsp;
+                        12: じゅうに (<em>jū-ni</em>) &nbsp;|&nbsp;
+                        13: じゅうさん (<em>jū-san</em>) &nbsp;|&nbsp;
+                        14: じゅうよん (<em>jū-yon</em>) &nbsp;|&nbsp;
+                        15: じゅうご (<em>jū-go</em>) &nbsp;|&nbsp;
+                        16: じゅうろく (<em>jū-roku</em>) &nbsp;|&nbsp;
+                        17: じゅうなな (<em>jū-nana</em>) &nbsp;|&nbsp;
+                        18: じゅうはち (<em>jū-hachi</em>) &nbsp;|&nbsp;
+                        19: じゅうきゅう (<em>jū-kyū</em>) &nbsp;|&nbsp;
+                        20: にじゅう (<em>ni-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>21 – 30</strong></td>
+                    <td>
+                        21: にじゅういち (<em>ni-jū-ichi</em>) &nbsp;|&nbsp;
+                        22: にじゅうに (<em>ni-jū-ni</em>) &nbsp;|&nbsp;
+                        23: にじゅうさん (<em>ni-jū-san</em>) &nbsp;|&nbsp;
+                        24: にじゅうよん (<em>ni-jū-yon</em>) &nbsp;|&nbsp;
+                        25: にじゅうご (<em>ni-jū-go</em>) &nbsp;|&nbsp;
+                        26: にじゅうろく (<em>ni-jū-roku</em>) &nbsp;|&nbsp;
+                        27: にじゅうなな (<em>ni-jū-nana</em>) &nbsp;|&nbsp;
+                        28: にじゅうはち (<em>ni-jū-hachi</em>) &nbsp;|&nbsp;
+                        29: にじゅうきゅう (<em>ni-jū-kyū</em>) &nbsp;|&nbsp;
+                        30: さんじゅう (<em>san-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>31 – 40</strong></td>
+                    <td>
+                        31: さんじゅういち (<em>san-jū-ichi</em>) &nbsp;|&nbsp;
+                        32: さんじゅうに (<em>san-jū-ni</em>) &nbsp;|&nbsp;
+                        33: さんじゅうさん (<em>san-jū-san</em>) &nbsp;|&nbsp;
+                        34: さんじゅうよん (<em>san-jū-yon</em>) &nbsp;|&nbsp;
+                        35: さんじゅうご (<em>san-jū-go</em>) &nbsp;|&nbsp;
+                        36: さんじゅうろく (<em>san-jū-roku</em>) &nbsp;|&nbsp;
+                        37: さんじゅうなな (<em>san-jū-nana</em>) &nbsp;|&nbsp;
+                        38: さんじゅうはち (<em>san-jū-hachi</em>) &nbsp;|&nbsp;
+                        39: さんじゅうきゅう (<em>san-jū-kyū</em>) &nbsp;|&nbsp;
+                        40: よんじゅう (<em>yon-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>41 – 50</strong></td>
+                    <td>
+                        41: よんじゅういち (<em>yon-jū-ichi</em>) &nbsp;|&nbsp;
+                        42: よんじゅうに (<em>yon-jū-ni</em>) &nbsp;|&nbsp;
+                        43: よんじゅうさん (<em>yon-jū-san</em>) &nbsp;|&nbsp;
+                        44: よんじゅうよん (<em>yon-jū-yon</em>) &nbsp;|&nbsp;
+                        45: よんじゅうご (<em>yon-jū-go</em>) &nbsp;|&nbsp;
+                        46: よんじゅうろく (<em>yon-jū-roku</em>) &nbsp;|&nbsp;
+                        47: よんじゅうなな (<em>yon-jū-nana</em>) &nbsp;|&nbsp;
+                        48: よんじゅうはち (<em>yon-jū-hachi</em>) &nbsp;|&nbsp;
+                        49: よんじゅうきゅう (<em>yon-jū-kyū</em>) &nbsp;|&nbsp;
+                        50: ごじゅう (<em>go-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>51 – 60</strong></td>
+                    <td>
+                        51: ごじゅういち (<em>go-jū-ichi</em>) &nbsp;|&nbsp;
+                        52: ごじゅうに (<em>go-jū-ni</em>) &nbsp;|&nbsp;
+                        53: ごじゅうさん (<em>go-jū-san</em>) &nbsp;|&nbsp;
+                        54: ごじゅうよん (<em>go-jū-yon</em>) &nbsp;|&nbsp;
+                        55: ごじゅうご (<em>go-jū-go</em>) &nbsp;|&nbsp;
+                        56: ごじゅうろく (<em>go-jū-roku</em>) &nbsp;|&nbsp;
+                        57: ごじゅうなな (<em>go-jū-nana</em>) &nbsp;|&nbsp;
+                        58: ごじゅうはち (<em>go-jū-hachi</em>) &nbsp;|&nbsp;
+                        59: ごじゅうきゅう (<em>go-jū-kyū</em>) &nbsp;|&nbsp;
+                        60: ろくじゅう (<em>roku-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>61 – 70</strong></td>
+                    <td>
+                        61: ろくじゅういち (<em>roku-jū-ichi</em>) &nbsp;|&nbsp;
+                        62: ろくじゅうに (<em>roku-jū-ni</em>) &nbsp;|&nbsp;
+                        63: ろくじゅうさん (<em>roku-jū-san</em>) &nbsp;|&nbsp;
+                        64: ろくじゅうよん (<em>roku-jū-yon</em>) &nbsp;|&nbsp;
+                        65: ろくじゅうご (<em>roku-jū-go</em>) &nbsp;|&nbsp;
+                        66: ろくじゅうろく (<em>roku-jū-roku</em>) &nbsp;|&nbsp;
+                        67: ろくじゅうなな (<em>roku-jū-nana</em>) &nbsp;|&nbsp;
+                        68: ろくじゅうはち (<em>roku-jū-hachi</em>) &nbsp;|&nbsp;
+                        69: ろくじゅうきゅう (<em>roku-jū-kyū</em>) &nbsp;|&nbsp;
+                        70: ななじゅう (<em>nana-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>71 – 80</strong></td>
+                    <td>
+                        71: ななじゅういち (<em>nana-jū-ichi</em>) &nbsp;|&nbsp;
+                        72: ななじゅうに (<em>nana-jū-ni</em>) &nbsp;|&nbsp;
+                        73: ななじゅうさん (<em>nana-jū-san</em>) &nbsp;|&nbsp;
+                        74: ななじゅうよん (<em>nana-jū-yon</em>) &nbsp;|&nbsp;
+                        75: ななじゅうご (<em>nana-jū-go</em>) &nbsp;|&nbsp;
+                        76: ななじゅうろく (<em>nana-jū-roku</em>) &nbsp;|&nbsp;
+                        77: ななじゅうなな (<em>nana-jū-nana</em>) &nbsp;|&nbsp;
+                        78: ななじゅうはち (<em>nana-jū-hachi</em>) &nbsp;|&nbsp;
+                        79: ななじゅうきゅう (<em>nana-jū-kyū</em>) &nbsp;|&nbsp;
+                        80: はちじゅう (<em>hachi-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>81 – 90</strong></td>
+                    <td>
+                        81: はちじゅういち (<em>hachi-jū-ichi</em>) &nbsp;|&nbsp;
+                        82: はちじゅうに (<em>hachi-jū-ni</em>) &nbsp;|&nbsp;
+                        83: はちじゅうさん (<em>hachi-jū-san</em>) &nbsp;|&nbsp;
+                        84: はちじゅうよん (<em>hachi-jū-yon</em>) &nbsp;|&nbsp;
+                        85: はちじゅうご (<em>hachi-jū-go</em>) &nbsp;|&nbsp;
+                        86: はちじゅうろく (<em>hachi-jū-roku</em>) &nbsp;|&nbsp;
+                        87: はちじゅうなな (<em>hachi-jū-nana</em>) &nbsp;|&nbsp;
+                        88: はちじゅうはち (<em>hachi-jū-hachi</em>) &nbsp;|&nbsp;
+                        89: はちじゅうきゅう (<em>hachi-jū-kyū</em>) &nbsp;|&nbsp;
+                        90: きゅうじゅう (<em>kyū-jū</em>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>91 – 100</strong></td>
+                    <td>
+                        91: きゅうじゅういち (<em>kyū-jū-ichi</em>) &nbsp;|&nbsp;
+                        92: きゅうじゅうに (<em>kyū-jū-ni</em>) &nbsp;|&nbsp;
+                        93: きゅうじゅうさん (<em>kyū-jū-san</em>) &nbsp;|&nbsp;
+                        94: きゅうじゅうよん (<em>kyū-jū-yon</em>) &nbsp;|&nbsp;
+                        95: きゅうじゅうご (<em>kyū-jū-go</em>) &nbsp;|&nbsp;
+                        96: きゅうじゅうろく (<em>kyū-jū-roku</em>) &nbsp;|&nbsp;
+                        97: きゅうじゅうなな (<em>kyū-jū-nana</em>) &nbsp;|&nbsp;
+                        98: きゅうじゅうはち (<em>kyū-jū-hachi</em>) &nbsp;|&nbsp;
+                        99: きゅうじゅうきゅう (<em>kyū-jū-kyū</em>) &nbsp;|&nbsp;
+                        100: ひゃく (<em>hyaku</em>)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- INTERACTIVE CHARACTER PRACTICE SYSTEM -->
+    <section id="lesson7" class="lesson-panel" aria-label="Lesson 7: Interactive Character Romaji Trainer">
+        <h2>Lesson 7: Interactive Character Romaji Trainer (文字練習)</h2>
+        <p>Select which character sets you want to practice, type the <strong>romaji</strong> reading for the character shown, and press <strong>Enter</strong> or click <strong>Check</strong>.</p>
+
+        <div class="practice-box">
+            <div class="practice-controls">
+                <span><strong>Include Sets:</strong></span>
+                <label><input type="checkbox" id="chk-hiragana" checked> Hiragana (Basic)</label>
+                <label><input type="checkbox" id="chk-katakana" checked> Katakana (Basic)</label>
+                <label><input type="checkbox" id="chk-dakuten"> Dakuten / Handakuten (゛/゜)</label>
+                <label><input type="checkbox" id="chk-kanji" checked> Beginner Kanji (Lesson 3)</label>
+            </div>
+
+            <div class="char-display">
+                <span id="target-char">あ</span>
+                <span class="char-tag" id="target-type">Hiragana</span>
+            </div>
+
+            <div class="practice-input-row">
+                <input type="text" id="romaji-input" placeholder="Type romaji..." autocomplete="off" autocapitalize="none">
+                <button type="button" id="btn-check">Check</button>
+                <button type="button" id="btn-skip">Skip / Next</button>
+            </div>
+
+            <div class="practice-feedback" id="feedback-msg"></div>
+            <div class="practice-stats" id="stats-msg">Score: 0 / 0 &nbsp;|&nbsp; Streak: 0</div>
+        </div>
+
+        <blockquote>
+            <strong>Important Study Reminders:</strong><br>
+1. For the <strong>Kanji</strong> characters in the trainer, any valid reading from Lesson 3 (either <em>Kun'yomi</em> or <em>On'yomi</em>, like <code>yama</code> or <code>san</code> for 山) is accepted!<br>
+2. Alternate standard romaji spellings (such as <code>shi</code>/<code>si</code>, <code>chi</code>/<code>ti</code>, <code>tsu</code>/<code>tu</code>, <code>fu</code>/<code>hu</code>, <code>o</code>/<code>wo</code>) are all supported.<br>
+3. Whenever you find out the exact Kanji list your sensei covered, paste it here and I'll update Lesson 3 and the trainer pool right away!
+        </blockquote>
+    </section>
 
     <footer>
-        <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
+        <a href="menu.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
 <script src="theme.js"></script>
-<script src="chat-config.js"></script>
-<script src="chat.js"></script>
+<script>
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+
+            if (activeId === 'lesson7') {
+                const romajiInput = document.getElementById('romaji-input');
+                if (romajiInput) romajiInput.focus();
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
+<script>
+    const CHAR_BANK = {
+        hiragana: [
+            { char: "あ", romaji: ["a"] }, { char: "い", romaji: ["i"] }, { char: "う", romaji: ["u"] }, { char: "え", romaji: ["e"] }, { char: "お", romaji: ["o"] },
+            { char: "か", romaji: ["ka"] }, { char: "き", romaji: ["ki"] }, { char: "く", romaji: ["ku"] }, { char: "け", romaji: ["ke"] }, { char: "こ", romaji: ["ko"] },
+            { char: "さ", romaji: ["sa"] }, { char: "し", romaji: ["shi", "si"] }, { char: "す", romaji: ["su"] }, { char: "せ", romaji: ["se"] }, { char: "そ", romaji: ["so"] },
+            { char: "た", romaji: ["ta"] }, { char: "ち", romaji: ["chi", "ti"] }, { char: "つ", romaji: ["tsu", "tu"] }, { char: "て", romaji: ["te"] }, { char: "と", romaji: ["to"] },
+            { char: "な", romaji: ["na"] }, { char: "に", romaji: ["ni"] }, { char: "ぬ", romaji: ["nu"] }, { char: "ね", romaji: ["ne"] }, { char: "の", romaji: ["no"] },
+            { char: "は", romaji: ["ha", "wa"] }, { char: "ひ", romaji: ["hi"] }, { char: "ふ", romaji: ["fu", "hu"] }, { char: "へ", romaji: ["he", "e"] }, { char: "ほ", romaji: ["ho"] },
+            { char: "ま", romaji: ["ma"] }, { char: "み", romaji: ["mi"] }, { char: "む", romaji: ["mu"] }, { char: "め", romaji: ["me"] }, { char: "も", romaji: ["mo"] },
+            { char: "や", romaji: ["ya"] }, { char: "ゆ", romaji: ["yu"] }, { char: "よ", romaji: ["yo"] },
+            { char: "ら", romaji: ["ra"] }, { char: "り", romaji: ["ri"] }, { char: "る", romaji: ["ru"] }, { char: "れ", romaji: ["re"] }, { char: "ろ", romaji: ["ro"] },
+            { char: "わ", romaji: ["wa"] }, { char: "を", romaji: ["wo", "o"] }, { char: "ん", romaji: ["n", "nn"] }
+        ],
+        katakana: [
+            { char: "ア", romaji: ["a"] }, { char: "イ", romaji: ["i"] }, { char: "ウ", romaji: ["u"] }, { char: "エ", romaji: ["e"] }, { char: "オ", romaji: ["o"] },
+            { char: "カ", romaji: ["ka"] }, { char: "キ", romaji: ["ki"] }, { char: "ク", romaji: ["ku"] }, { char: "ケ", romaji: ["ke"] }, { char: "コ", romaji: ["ko"] },
+            { char: "サ", romaji: ["sa"] }, { char: "シ", romaji: ["shi", "si"] }, { char: "ス", romaji: ["su"] }, { char: "セ", romaji: ["se"] }, { char: "ソ", romaji: ["so"] },
+            { char: "タ", romaji: ["ta"] }, { char: "チ", romaji: ["chi", "ti"] }, { char: "ツ", romaji: ["tsu", "tu"] }, { char: "テ", romaji: ["te"] }, { char: "ト", romaji: ["to"] },
+            { char: "ナ", romaji: ["na"] }, { char: "ニ", romaji: ["ni"] }, { char: "ヌ", romaji: ["nu"] }, { char: "ネ", romaji: ["ne"] }, { char: "ノ", romaji: ["no"] },
+            { char: "ハ", romaji: ["ha"] }, { char: "ヒ", romaji: ["hi"] }, { char: "フ", romaji: ["fu", "hu"] }, { char: "ヘ", romaji: ["he"] }, { char: "ホ", romaji: ["ho"] },
+            { char: "マ", romaji: ["ma"] }, { char: "ミ", romaji: ["mi"] }, { char: "ム", romaji: ["mu"] }, { char: "メ", romaji: ["me"] }, { char: "モ", romaji: ["mo"] },
+            { char: "ヤ", romaji: ["ya"] }, { char: "ユ", romaji: ["yu"] }, { char: "ヨ", romaji: ["yo"] },
+            { char: "ラ", romaji: ["ra"] }, { char: "リ", romaji: ["ri"] }, { char: "ル", romaji: ["ru"] }, { char: "レ", romaji: ["re"] }, { char: "ロ", romaji: ["ro"] },
+            { char: "ワ", romaji: ["wa"] }, { char: "ヲ", romaji: ["wo", "o"] }, { char: "ン", romaji: ["n", "nn"] }
+        ],
+        dakuten: [
+            { char: "が", romaji: ["ga"] }, { char: "ぎ", romaji: ["gi"] }, { char: "ぐ", romaji: ["gu"] }, { char: "げ", romaji: ["ge"] }, { char: "ご", romaji: ["go"] },
+            { char: "ざ", romaji: ["za"] }, { char: "じ", romaji: ["ji", "zi"] }, { char: "ず", romaji: ["zu"] }, { char: "ぜ", romaji: ["ze"] }, { char: "ぞ", romaji: ["zo"] },
+            { char: "だ", romaji: ["da"] }, { char: "ぢ", romaji: ["ji", "di"] }, { char: "づ", romaji: ["zu", "du"] }, { char: "で", romaji: ["de"] }, { char: "ど", romaji: ["do"] },
+            { char: "ば", romaji: ["ba"] }, { char: "び", romaji: ["bi"] }, { char: "ぶ", romaji: ["bu"] }, { char: "べ", romaji: ["be"] }, { char: "ぼ", romaji: ["bo"] },
+            { char: "ぱ", romaji: ["pa"] }, { char: "ぴ", romaji: ["pi"] }, { char: "ぷ", romaji: ["pu"] }, { char: "ぺ", romaji: ["pe"] }, { char: "ぽ", romaji: ["po"] },
+            { char: "ガ", romaji: ["ga"] }, { char: "ギ", romaji: ["gi"] }, { char: "グ", romaji: ["gu"] }, { char: "ゲ", romaji: ["ge"] }, { char: "ゴ", romaji: ["go"] },
+            { char: "ザ", romaji: ["za"] }, { char: "ジ", romaji: ["ji", "zi"] }, { char: "ズ", romaji: ["zu"] }, { char: "ゼ", romaji: ["ze"] }, { char: "ゾ", romaji: ["zo"] },
+            { char: "ダ", romaji: ["da"] }, { char: "デ", romaji: ["de"] }, { char: "ド", romaji: ["do"] },
+            { char: "バ", romaji: ["ba"] }, { char: "ビ", romaji: ["bi"] }, { char: "ブ", romaji: ["bu"] }, { char: "ベ", romaji: ["be"] }, { char: "ボ", romaji: ["bo"] },
+            { char: "パ", romaji: ["pa"] }, { char: "ピ", romaji: ["pi"] }, { char: "プ", romaji: ["pu"] }, { char: "ペ", romaji: ["pe"] }, { char: "ポ", romaji: ["po"] }
+        ],
+        kanji: [
+            { char: "一", romaji: ["ichi", "hito"], hint: "One" },
+            { char: "二", romaji: ["ni", "futa"], hint: "Two" },
+            { char: "三", romaji: ["san", "mi"], hint: "Three" },
+            { char: "四", romaji: ["yon", "shi", "yo"], hint: "Four" },
+            { char: "五", romaji: ["go", "itsu"], hint: "Five" },
+            { char: "六", romaji: ["roku", "mu"], hint: "Six" },
+            { char: "七", romaji: ["nana", "shichi"], hint: "Seven" },
+            { char: "八", romaji: ["hachi", "ya"], hint: "Eight" },
+            { char: "九", romaji: ["kyuu", "kyu", "ku", "kokono"], hint: "Nine" },
+            { char: "十", romaji: ["juu", "ju", "too"], hint: "Ten" },
+            { char: "百", romaji: ["hyaku"], hint: "Hundred" },
+            { char: "日", romaji: ["hi", "bi", "nichi", "jitsu"], hint: "Day / Sun" },
+            { char: "月", romaji: ["tsuki", "getsu", "gatsu"], hint: "Month / Moon" },
+            { char: "年", romaji: ["toshi", "nen"], hint: "Year" },
+            { char: "時", romaji: ["toki", "ji"], hint: "Time / Hour" },
+            { char: "火", romaji: ["hi", "ka"], hint: "Fire" },
+            { char: "水", romaji: ["mizu", "sui"], hint: "Water" },
+            { char: "木", romaji: ["ki", "moku", "boku"], hint: "Tree / Wood" },
+            { char: "金", romaji: ["kane", "kin"], hint: "Gold / Money" },
+            { char: "土", romaji: ["tsuchi", "do", "to"], hint: "Soil / Earth" },
+            { char: "山", romaji: ["yama", "san"], hint: "Mountain" },
+            { char: "川", romaji: ["kawa", "sen"], hint: "River" },
+            { char: "人", romaji: ["hito", "jin", "nin"], hint: "Person" },
+            { char: "男", romaji: ["otoko", "dan"], hint: "Man / Male" },
+            { char: "女", romaji: ["onna", "jo"], hint: "Woman / Female" },
+            { char: "子", romaji: ["ko", "shi"], hint: "Child" },
+            { char: "学", romaji: ["gaku", "manabu"], hint: "Study / Learning" },
+            { char: "校", romaji: ["kou", "ko"], hint: "School" },
+            { char: "生", romaji: ["sei", "shou", "ikiru", "umareru"], hint: "Life / Student" },
+            { char: "先", romaji: ["saki", "sen"], hint: "Previous / Ahead" },
+            { char: "大", romaji: ["dai", "tai", "ookii"], hint: "Big / Large" },
+            { char: "小", romaji: ["shou", "chiisai"], hint: "Small / Little" },
+            { char: "中", romaji: ["naka", "chuu", "chu"], hint: "Inside / Middle" },
+            { char: "上", romaji: ["ue", "jou", "agaru"], hint: "Up / Above" },
+            { char: "下", romaji: ["shita", "ka", "ge", "sagaru"], hint: "Down / Below" },
+            { char: "本", romaji: ["hon", "moto"], hint: "Book / Origin" },
+            { char: "語", romaji: ["go", "kataru"], hint: "Language / Word" }
+        ]
+    };
+
+    const chkHiragana = document.getElementById("chk-hiragana");
+    const chkKatakana = document.getElementById("chk-katakana");
+    const chkDakuten  = document.getElementById("chk-dakuten");
+    const chkKanji    = document.getElementById("chk-kanji");
+
+    const targetCharEl = document.getElementById("target-char");
+    const targetTypeEl = document.getElementById("target-type");
+    const inputEl      = document.getElementById("romaji-input");
+    const feedbackEl   = document.getElementById("feedback-msg");
+    const statsEl      = document.getElementById("stats-msg");
+
+    let currentItem = null;
+    let correctCount = 0;
+    let totalCount = 0;
+    let streak = 0;
+    let awaitingNext = false;
+
+    function getActivePool() {
+        let pool = [];
+        if (chkHiragana.checked) pool.push(...CHAR_BANK.hiragana.map(x => ({ ...x, label: "Hiragana" })));
+        if (chkKatakana.checked) pool.push(...CHAR_BANK.katakana.map(x => ({ ...x, label: "Katakana" })));
+        if (chkDakuten.checked)  pool.push(...CHAR_BANK.dakuten.map(x => ({ ...x, label: "Dakuten / Handakuten" })));
+        if (chkKanji.checked)    pool.push(...CHAR_BANK.kanji.map(x => ({ ...x, label: `Kanji (${x.hint})` })));
+        return pool;
+    }
+
+    function nextCharacter() {
+        const pool = getActivePool();
+        if (pool.length === 0) {
+            targetCharEl.textContent = "—";
+            targetTypeEl.textContent = "Check at least one character set above!";
+            currentItem = null;
+            return;
+        }
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1 && currentItem && next.char === currentItem.char) {
+            next = pool[(pool.indexOf(next) + 1) % pool.length];
+        }
+        currentItem = next;
+        targetCharEl.textContent = currentItem.char;
+        targetTypeEl.textContent = currentItem.label;
+        inputEl.value = "";
+        feedbackEl.textContent = "";
+        awaitingNext = false;
+        if (document.getElementById("lesson7").classList.contains("is-active")) {
+            inputEl.focus();
+        }
+    }
+
+    function updateStats() {
+        statsEl.textContent = `Score: ${correctCount} / ${totalCount}  |  Streak: ${streak}`;
+    }
+
+    function checkAnswer() {
+        if (!currentItem) return;
+        if (awaitingNext) {
+            nextCharacter();
+            return;
+        }
+        const guess = inputEl.value.trim().toLowerCase();
+        if (!guess) return;
+
+        totalCount++;
+        if (currentItem.romaji.includes(guess)) {
+            correctCount++;
+            streak++;
+            feedbackEl.style.color = "limegreen";
+            feedbackEl.textContent = `Correct! (${currentItem.romaji.join(" / ")})`;
+            updateStats();
+            setTimeout(nextCharacter, 650);
+        } else {
+            streak = 0;
+            awaitingNext = true;
+            feedbackEl.style.color = "crimson";
+            feedbackEl.textContent = `Incorrect — "${currentItem.char}" is read as: ${currentItem.romaji.join(" / ")} (Press Enter or Skip for next)`;
+            updateStats();
+        }
+    }
+
+    document.getElementById("btn-check").addEventListener("click", checkAnswer);
+    document.getElementById("btn-skip").addEventListener("click", () => {
+        if (currentItem && !awaitingNext) {
+            streak = 0;
+            updateStats();
+        }
+        nextCharacter();
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkAnswer();
+    });
+
+    [chkHiragana, chkKatakana, chkDakuten, chkKanji].forEach(chk => {
+        chk.addEventListener("change", () => {
+            if (getActivePool().length === 0) chk.checked = true;
+            nextCharacter();
+        });
+    });
+
+    nextCharacter();
+</script>
 </body>
 </html>
