@@ -14,8 +14,16 @@
 
     <h1>Values Education 9 – 3rd Quarter Notes</h1>
 
+    <!-- LESSON JUMP BAR -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
+        <a href="#lesson-1">Lesson 1: Social Justice</a>
+        <a href="#lesson-2">Lesson 2: Work Efficiency</a>
+        <a href="#lesson-3">Lesson 3: Hardwork &amp; Frugality</a>
+        <a href="#lesson-4">Lesson 4: Time Management</a>
+    </nav>
+
     <!-- LESSON 1: SOCIAL JUSTICE AND INJUSTICE -->
-    <h2>1. Social Justice and Injustice</h2>
+    <h2 id="lesson-1" class="lesson-section">1. Social Justice and Injustice</h2>
 
     <h3>Core Concepts</h3>
     <ul>
@@ -92,7 +100,7 @@
     </ul>
 
     <!-- LESSON 2: WORK EFFICIENCY -->
-    <h2>2. Work Efficiency (Kagalingan sa Paggawa)</h2>
+    <h2 id="lesson-2" class="lesson-section">2. Work Efficiency (Kagalingan sa Paggawa)</h2>
 
     <h3>Meaning and Purpose of Work</h3>
     <ul>
@@ -122,7 +130,7 @@
     </blockquote>
 
     <!-- LESSON 3: HARDWORK, DETERMINATION, AND FRUGALITY -->
-    <h2>3. Hardwork, Determination, and Frugality</h2>
+    <h2 id="lesson-3" class="lesson-section">3. Hardwork, Determination, and Frugality</h2>
 
     <h3>1. Hardwork (Kasipagan)</h3>
     <ul>
@@ -198,7 +206,7 @@
     </table>
 
     <!-- LESSON 4: TIME MANAGEMENT -->
-    <h2>4. Time Management (Pamamahala sa Paggamit ng Oras)</h2>
+    <h2 id="lesson-4" class="lesson-section">4. Time Management (Pamamahala sa Paggamit ng Oras)</h2>
 
     <h3>Why Time Management Matters</h3>
     <ul>
@@ -263,6 +271,26 @@
     </footer>
 </div>
 
+<script>
+    const navLinks = document.querySelectorAll('.lesson-nav a');
+    const sections = document.querySelectorAll('.lesson-section');
+
+    function updateActiveLesson() {
+        let currentId = '';
+        sections.forEach(section => {
+            if (section.getBoundingClientRect().top <= 140) {
+                currentId = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveLesson, { passive: true });
+    updateActiveLesson();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
