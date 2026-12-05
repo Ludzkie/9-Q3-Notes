@@ -12,7 +12,10 @@
 <div class="container">
     <div class="top-bar">
         <div class="badge">Quarter 3 &bull; Study Hub</div>
-        <a href="theme.html" class="btn-theme">&#127912; Themes (20)</a>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="theme.html" class="btn-theme">🎨 Themes (20)</a>
+            <button id="signOutBtn" class="btn-theme" style="cursor: pointer;">Sign Out</button>
+        </div>
     </div>
 
     <h1>Quarter 3 Notes - By Ludzkie</h1>
@@ -76,11 +79,76 @@
         </a>
     </div>
 
+    <!-- Danger Zone -->
+    <div style="margin-top: 40px; padding: 16px; border: 1px solid #ef4444; border-radius: 12px; background: rgba(239, 68, 68, 0.08);">
+        <h3 style="margin: 0 0 6px 0; color: #ef4444; font-size: 1rem;">⚠️ Danger Zone</h3>
+        <p style="margin: 0 0 12px 0; font-size: 0.875rem; opacity: 0.85;">
+            Permanently delete your account and remove your login from the database. This cannot be undone.
+        </p>
+        <button id="deleteAccountBtn" style="background: #ef4444; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">
+            Delete Account
+        </button>
+    </div>
+
     <footer>
         Shared Class Reviewer &bull; Quarter 3
     </footer>
 </div>
 
 <script src="theme.js"></script>
+<script>
+    function clearSessionAndRedirect() {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = "login.html"; // Change if your login page has a different filename
+    }
+
+    // Sign Out
+    document.getElementById("signOutBtn").addEventListener("click", () => {
+        clearSessionAndRedirect();
+    });
+
+    // Delete Account
+    document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
+        const username =
+            localStorage.getItem("username") ||
+            localStorage.getItem("currentUser") ||
+            sessionStorage.getItem("username");
+
+        if (!username) {
+            alert("Could not find your logged-in username. Please sign in again.");
+            return;
+        }
+
+        const confirmed = confirm(
+            `Are you sure you want to permanently delete the account "${username}"? This cannot be undone.`
+        );
+        if (!confirmed) return;
+
+        const btn = document.getElementById("deleteAccountBtn");
+        btn.disabled = true;
+        btn.textContent = "Deleting...";
+
+        try {
+            const res = await fetch("/api/delete-account", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username }),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.error || "Failed to delete account.");
+            }
+
+            alert("Your account has been deleted.");
+            clearSessionAndRedirect();
+        } catch (err) {
+            alert(err.message);
+            btn.disabled = false;
+            btn.textContent = "Delete Account";
+        }
+    });
+</script>
 </body>
 </html>
