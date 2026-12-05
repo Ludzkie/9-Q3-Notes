@@ -21,6 +21,26 @@
             border: 1px solid var(--border-glow, #3a506b);
             background: var(--bg-surface, rgba(0, 0, 0, 0.2));
         }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.12));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
         .quiz-controls {
             display: flex;
             flex-wrap: wrap;
@@ -48,6 +68,15 @@
             color: var(--ink-on-accent, #0b132b);
             border: none;
             font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-meta {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
         }
         .quiz-question {
             margin-bottom: 18px;
@@ -153,21 +182,43 @@
         </blockquote>
     </section>
 
-    <!-- LESSON 2: RESEARCH PRACTICE QUIZ -->
+    <!-- LESSON 2: AI RESEARCH PRACTICE QUIZ -->
     <section id="lesson2" class="lesson-panel" aria-label="Research Practice Quiz">
         <div class="quiz-box" id="research-quiz-section">
-            <h2>Research 9 Practice Quiz – Intro to APA Style</h2>
-            <p>Choose a difficulty level and test your knowledge of APA 7th Edition basics.</p>
+            <h2>Research 9 AI Practice Quiz – Intro to APA Style</h2>
+            <p>Check one or more APA focus areas at the same time, pick a difficulty level, and generate fresh AI questions that won't repeat.</p>
+
+            <div class="quiz-lessons" id="research-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="research-topic" value="APA 7th Edition Overview & Purpose (American Psychological Association, 7th Edition October 2019, social sciences/education/psychology/business, avoiding plagiarism, credibility, tracing sources)" checked>
+                    APA 7th Edition &amp; Why We Cite
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="research-topic" value="Two-Part Citation System (In-Text Citation vs. Reference List Entry, author-date format)" checked>
+                    Two-Part Citation System
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="research-topic" value="Direct Quotation vs. Paraphrasing vs. Summarizing (exact words + quotes + p./para. locator, restating in own words/structure + preferred in APA, condensing main points)" checked>
+                    Quoting, Paraphrasing &amp; Summarizing
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="research-topic" value="Academic Integrity & Citation Rules (citing paraphrases, avoiding plagiarism, choosing direct quote vs. paraphrase vs. summary)" checked>
+                    Citation Rules &amp; Plagiarism Prevention
+                </label>
+            </div>
 
             <div class="quiz-controls">
                 <select id="research-quiz-difficulty" aria-label="Quiz Difficulty">
-                    <option value="all">All Questions (6 Items)</option>
-                    <option value="easy">Easy – Core APA Concepts</option>
-                    <option value="medium">Medium – Quoting, Paraphrasing &amp; Summarizing</option>
+                    <option value="easy">Easy – Definitions &amp; Core APA Concepts</option>
+                    <option value="medium">Medium – Citation Requirements &amp; Method Selection</option>
+                    <option value="hard">Hard – Scenario Analysis &amp; Plagiarism Pitfalls</option>
                 </select>
-                <button type="button" id="btn-load-research-quiz" onclick="renderResearchQuiz()">Load Quiz</button>
+                <button type="button" id="btn-generate-research-quiz" onclick="generateResearchQuiz()">Generate 5 New Questions</button>
+                <button type="button" id="btn-reset-research-history" onclick="resetResearchQuizHistory()">Reset Seen Questions</button>
             </div>
 
+            <div class="quiz-meta" id="research-quiz-meta">Unique questions generated this session: 0</div>
+            <div id="research-quiz-status"></div>
             <div id="research-quiz-container"></div>
             <button type="button" id="btn-check-research-quiz" style="display:none; margin-top:15px;" onclick="gradeResearchQuiz()">Check My Answers</button>
             <div id="research-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
@@ -225,98 +276,133 @@
 
         renderLesson(resolveLessonId(), true);
     })();
+</script>
+<script src="theme.js"></script>
+<script src="chat-config.js"></script>
+<script src="chat.js"></script>
+<script>
+    const RESEARCH_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl)
+        ? CHAT_CONFIG.apiUrl
+        : '/api/chat';
 
-    const RESEARCH_QUIZ_BANK = [
-        {
-            level: 'easy',
-            question: 'What does APA stand for in academic research?',
-            options: [
-                'A. American Psychological Association',
-                'B. Academic Publishing Alliance',
-                'C. Association of Psychology Authors',
-                'D. American Press Association'
-            ],
-            answerIndex: 0,
-            explanation: 'APA stands for the American Psychological Association, commonly used in social sciences, education, psychology, business, and research.'
-        },
-        {
-            level: 'easy',
-            question: 'Which edition of APA is the active standard covered in your notes?',
-            options: [
-                'A. APA 5th Edition',
-                'B. APA 6th Edition',
-                'C. APA 7th Edition',
-                'D. APA 8th Edition'
-            ],
-            answerIndex: 2,
-            explanation: 'The APA 7th Edition (published October 2019) is the active standard.'
-        },
-        {
-            level: 'easy',
-            question: 'What are the two places every cited source must appear in an APA paper?',
-            options: [
-                'A. Title page and abstract',
-                'B. In-text citation and reference list entry',
-                'C. Footnote and appendix',
-                'D. Introduction and conclusion'
-            ],
-            answerIndex: 1,
-            explanation: 'APA uses a two-part system: an in-text citation in the body paragraph and a full reference list entry at the end.'
-        },
-        {
-            level: 'medium',
-            question: 'Which citation details are required for a direct quotation in APA 7th Edition?',
-            options: [
-                'A. Author and Year only',
-                'B. Year and title only',
-                'C. Author, Year, and Page or Paragraph number',
-                'D. Only the reference list entry at the end'
-            ],
-            answerIndex: 2,
-            explanation: 'Direct quotations require Author, Year, and a specific locator such as a page number (p. 45) or paragraph number (para. 3).'
-        },
-        {
-            level: 'medium',
-            question: 'Which method is generally preferred in APA and requires citing the source even when written in your own words?',
-            options: [
-                'A. Paraphrasing',
-                'B. Copying without quotation marks',
-                'C. Guessing the year',
-                'D. Skipping the reference list'
-            ],
-            answerIndex: 0,
-            explanation: 'Paraphrasing restates a specific idea in your own words and sentence structure, is preferred in APA, and still requires an in-text citation (Author, Year).'
-        },
-        {
-            level: 'medium',
-            question: 'Condensing the main points of an entire article, chapter, or study into a brief overview is called:',
-            options: [
-                'A. Direct quotation',
-                'B. Summarizing',
-                'C. Plagiarizing',
-                'D. Formatting'
-            ],
-            answerIndex: 1,
-            explanation: 'Summarizing condenses the main points of an entire source into a brief overview and cites Author and Year.'
+    let currentResearchQuestions = [];
+    const seenResearchQuestions = new Set();
+
+    function normalizeQuestionKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function updateResearchHistoryMeta() {
+        const metaEl = document.getElementById('research-quiz-meta');
+        if (metaEl) {
+            metaEl.textContent = `Unique questions generated this session: ${seenResearchQuestions.size}`;
         }
-    ];
+    }
 
-    let activeResearchQuestions = [];
+    function resetResearchQuizHistory() {
+        seenResearchQuestions.clear();
+        updateResearchHistoryMeta();
+        document.getElementById('research-quiz-status').innerHTML =
+            '<p><em>Seen question history cleared. Next generation can draw from any checked APA area again.</em></p>';
+    }
 
-    function renderResearchQuiz() {
+    async function generateResearchQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="research-topic"]:checked'))
+            .map(cb => cb.value);
         const difficulty = document.getElementById('research-quiz-difficulty').value;
-        activeResearchQuestions = difficulty === 'all'
-            ? RESEARCH_QUIZ_BANK
-            : RESEARCH_QUIZ_BANK.filter(q => q.level === difficulty);
 
+        const btn = document.getElementById('btn-generate-research-quiz');
+        const status = document.getElementById('research-quiz-status');
         const container = document.getElementById('research-quiz-container');
         const checkBtn = document.getElementById('btn-check-research-quiz');
         const scoreDiv = document.getElementById('research-quiz-score');
 
-        scoreDiv.innerHTML = '';
-        checkBtn.style.display = 'inline-block';
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Please check at least one APA focus area before generating a quiz.</p>';
+            return;
+        }
 
-        container.innerHTML = activeResearchQuestions.map((q, qIdx) => `
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Generating fresh, non-repeating AI questions for your selected APA topics...</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: 'Focus on clear definitions, APA 7th Edition facts, reasons for citing sources, two-part citations, and basic differences between quoting, paraphrasing, and summarizing.',
+            medium: 'Focus on APA citation rules—such as when to include page or paragraph locators (p. / para.), why paraphrasing is preferred in APA, and matching student tasks to quoting, paraphrasing, or summarizing.',
+            hard: 'Create realistic research and academic-integrity scenarios—such as spotting patchwriting vs. true paraphrasing, missing locators on direct quotes, or deciding which citation method fits a research paragraph.'
+        };
+
+        const avoidList = Array.from(seenResearchQuestions).slice(-25);
+        const avoidInstruction = avoidList.length > 0
+            ? `\nDO NOT repeat or rephrase any of these previously asked questions:\n- ${avoidList.join('\n- ')}`
+            : '';
+
+        const systemInstruction = `Generate 5 original multiple-choice questions for Grade 9 Research on APA 7th Edition.
+SELECTED FOCUS AREAS (mix and distribute across ONLY these checked areas): ${selectedTopics.join(' | ')}.
+DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
+
+Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+[
+  {
+    "question": "Question text here",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Clear explanation of why the answer is right"
+  }
+]`;
+
+        try {
+            const response = await fetch(RESEARCH_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'research'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                throw new Error('Invalid quiz format');
+            }
+
+            const freshQuestions = parsed.filter(q => {
+                const key = normalizeQuestionKey(q.question);
+                if (!key || seenResearchQuestions.has(key)) return false;
+                seenResearchQuestions.add(key);
+                return true;
+            });
+
+            currentResearchQuestions = freshQuestions.length > 0 ? freshQuestions : parsed;
+            updateResearchHistoryMeta();
+            renderResearchQuiz(currentResearchQuestions);
+
+            status.innerHTML = freshQuestions.length < parsed.length
+                ? `<p><em>Filtered out ${parsed.length - freshQuestions.length} duplicate question(s) so your set stays fresh.</em></p>`
+                : '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Could not generate AI questions right now. Check your /api/chat endpoint or try again.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderResearchQuiz(questions) {
+        const container = document.getElementById('research-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
             <div class="quiz-question" id="res-q-block-${qIdx}">
                 <p><strong>${qIdx + 1}. ${q.question}</strong></p>
                 ${q.options.map((opt, oIdx) => `
@@ -331,7 +417,7 @@
 
     function gradeResearchQuiz() {
         let score = 0;
-        activeResearchQuestions.forEach((q, qIdx) => {
+        currentResearchQuestions.forEach((q, qIdx) => {
             const selected = document.querySelector(`input[name="res-q-${qIdx}"]:checked`);
             const expDiv = document.getElementById(`res-exp-${qIdx}`);
             expDiv.style.display = 'block';
@@ -346,13 +432,8 @@
             }
         });
 
-        document.getElementById('research-quiz-score').innerHTML = `Score: ${score} / ${activeResearchQuestions.length}`;
+        document.getElementById('research-quiz-score').innerHTML = `Score: ${score} / ${currentResearchQuestions.length}`;
     }
-
-    renderResearchQuiz();
 </script>
-<script src="theme.js"></script>
-<script src="chat-config.js"></script>
-<script src="chat.js"></script>
 </body>
 </html>
