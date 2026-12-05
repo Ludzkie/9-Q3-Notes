@@ -7,19 +7,18 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
     <style>
-        .chamfer-window {
-            clip-path: polygon(
-                18px 0, calc(100% - 18px) 0,
-                100% 18px, 100% calc(100% - 18px),
-                calc(100% - 18px) 100%, 18px 100%,
-                0 calc(100% - 18px), 0 18px
-            );
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
         }
         .quiz-top-alert {
             margin-bottom: 18px;
             padding: 14px 18px;
-            border-left: 4px solid currentColor;
-            background: rgba(128, 128, 128, 0.08);
+            border-left: 4px solid var(--accent-primary, currentColor);
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 8%, transparent);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -30,32 +29,116 @@
             margin: 0;
             flex: 1 1 260px;
         }
-        .reviewer-window {
-            margin-top: 28px;
-            padding: 24px;
-            border: 1px solid currentColor;
-            scroll-margin-top: 24px;
-        }
         .btn-quiz-alert {
             padding: 10px 18px;
-            font-weight: 600;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
             cursor: pointer;
-            clip-path: polygon(
-                8px 0, calc(100% - 8px) 0,
-                100% 8px, 100% calc(100% - 8px),
-                calc(100% - 8px) 100%, 8px 100%,
-                0 calc(100% - 8px), 0 8px
-            );
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 14px 0 20px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.1));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-ap-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-ap-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
         }
     </style>
 </head>
 <body data-subject="ap">
 
-<div class="container chamfer-window">
+<div class="container">
     <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <!-- TOP QUIZ ALERT BANNER WITH SMOOTH TWEEN SCROLL TO FULL REVIEWER (KABANATA 9 TO 12) -->
-    <div class="quiz-top-alert chamfer-window" role="alert">
+    <!-- TOP QUIZ ALERT BANNER -->
+    <div class="quiz-top-alert" role="alert">
         <p data-en="<strong>Quiz Alert:</strong> The quiz now covers the <strong>entire lessons from Kabanata 9 to Kabanata 12</strong> (including <em>Mga Dahilan ng Implasyon</em>, epekto, at solusyon).">
             <strong>Quiz Alert:</strong> Saklaw na ng pagsusulit ang <strong>buong aralin mula Kabanata 9 hanggang Kabanata 12</strong> (kasama na ang <em>Mga Dahilan ng Implasyon</em>, mga epekto, at mga solusyon).
         </p>
@@ -66,534 +149,648 @@
 
     <h1>Aralin Panlipunan 9 – Kabanata 9, Kabanata 10, Kabanata 11, at Kabanata 12</h1>
 
+    <!-- LESSON SWITCHER (#lesson1 to #lesson6) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Aralin Panlipunan Lessons">
+        <a href="#lesson1" data-lesson="lesson1">Kabanata 9: Paikot na Daloy</a>
+        <a href="#lesson2" data-lesson="lesson2">Kabanata 10: Pambansang Produkto</a>
+        <a href="#lesson3" data-lesson="lesson3">Kabanata 11: Unemployment</a>
+        <a href="#lesson4" data-lesson="lesson4">Kabanata 12: Implasyon</a>
+        <a href="#lesson5" data-lesson="lesson5">Buong Reviewer (9–12)</a>
+        <a href="#lesson6" data-lesson="lesson6" class="btn-quiz-jump">AP Practice Quiz</a>
+    </nav>
+
     <!-- KABANATA 9 -->
-    <h2>Kabanata 9: Paikot na Daloy ng Ekonomiya</h2>
+    <section id="lesson1" class="lesson-panel" aria-label="Kabanata 9: Paikot na Daloy ng Ekonomiya">
+        <h2>Kabanata 9: Paikot na Daloy ng Ekonomiya</h2>
 
-    <h3>1. Ang Siklo o Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Pangkalahatang Konsepto</h4>
-    <ul>
-        <li data-en="<strong>Analogous to Blood Circulation:</strong> Blood flows to bring nutrients to the body; in the economy, money, goods, and services continuously circulate to keep society alive.">
-            <strong>Halintulad sa Sirkulasyon ng Dugo:</strong> Dumadaloy ang dugo upang magbigay ng sustansiya sa katawan; sa ekonomiya, tuloy-tuloy na umiikot ang salapi o pera, produkto, at serbisyo upang buhayin ang lipunan[span_0](start_span)[span_0](end_span).
-        </li>
-        <li data-en="<strong>Cycle of Income and Spending:</strong> When a worker receives a wage, they buy goods and services. What they spend goes back to businesses as income, and businesses use it again to pay wages.">
-            <strong>Pag-ikot ng Kita at Gastos:</strong> Kapag tumatanggap ng sahod ang manggagawa, bumibili siya ng produkto at serbisyo. Ang ginastos niya ay bumabalik sa negosyo bilang kita, at muling ginagamit ng negosyo upang magbayad ng sahod[span_1](start_span)[span_1](end_span).
-        </li>
-        <li data-en="<strong>One's Spending, Another's Income:</strong> One sector's spending becomes another's income. Balanced interaction among households, businesses, and government is critical for growth and development.">
-            <strong>Paggasta ng Isa, Kita ng Iba:</strong> Ang paggasta ng isang sektor ay nagiging kita ng iba. Kritikal ang balanseng interaksiyon ng sambahayan, negosyo, at pamahalaan para sa paglago at kaunlaran[span_2](start_span)[span_2](end_span).
-        </li>
-    </ul>
+        <h3>1. Ang Siklo o Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Pangkalahatang Konsepto</h4>
+        <ul>
+            <li data-en="<strong>Analogous to Blood Circulation:</strong> Blood flows to bring nutrients to the body; in the economy, money, goods, and services continuously circulate to keep society alive.">
+                <strong>Halintulad sa Sirkulasyon ng Dugo:</strong> Dumadaloy ang dugo upang magbigay ng sustansiya sa katawan; sa ekonomiya, tuloy-tuloy na umiikot ang salapi o pera, produkto, at serbisyo upang buhayin ang lipunan.
+            </li>
+            <li data-en="<strong>Cycle of Income and Spending:</strong> When a worker receives a wage, they buy goods and services. What they spend goes back to businesses as income, and businesses use it again to pay wages.">
+                <strong>Pag-ikot ng Kita at Gastos:</strong> Kapag tumatanggap ng sahod ang manggagawa, bumibili siya ng produkto at serbisyo. Ang ginastos niya ay bumabalik sa negosyo bilang kita, at muling ginagamit ng negosyo upang magbayad ng sahod.
+            </li>
+            <li data-en="<strong>One's Spending, Another's Income:</strong> One sector's spending becomes another's income. Balanced interaction among households, businesses, and government is critical for growth and development.">
+                <strong>Paggasta ng Isa, Kita ng Iba:</strong> Ang paggasta ng isang sektor ay nagiging kita ng iba. Kritikal ang balanseng interaksiyon ng sambahayan, negosyo, at pamahalaan para sa paglago at kaunlaran.
+            </li>
+        </ul>
 
-    <h4>Pinagmulan ng Konsepto</h4>
-    <ul>
-        <li data-en="<strong>François Quesnay:</strong> First illustrated the concept of the circular flow of the economy in his <em>'Tableau Économique'</em> in <strong>1758</strong>.">
-            <strong>François Quesnay:</strong> Unang naglarawan ng konsepto ng paikot na daloy ng ekonomiya sa kaniyang <em>"Tableau Économique"</em> noong <strong>1758</strong>[span_3](start_span)[span_3](end_span).
-        </li>
-        <li data-en="<strong>Diagram Content:</strong> Showed how income, expenditure, and production are connected and continuously circulate across different sectors.">
-            <strong>Nilalaman ng Dayagram:</strong> Ipinakita kung paano magkakaugnay at patuloy na umiikot ang kita, gastusin, at produksiyon sa iba't ibang sektor[span_4](start_span)[span_4](end_span).
-        </li>
-    </ul>
+        <h4>Pinagmulan ng Konsepto</h4>
+        <ul>
+            <li data-en="<strong>François Quesnay:</strong> First illustrated the concept of the circular flow of the economy in his <em>'Tableau Économique'</em> in <strong>1758</strong>.">
+                <strong>François Quesnay:</strong> Unang naglarawan ng konsepto ng paikot na daloy ng ekonomiya sa kaniyang <em>"Tableau Économique"</em> noong <strong>1758</strong>.
+            </li>
+            <li data-en="<strong>Diagram Content:</strong> Showed how income, expenditure, and production are connected and continuously circulate across different sectors.">
+                <strong>Nilalaman ng Dayagram:</strong> Ipinakita kung paano magkakaugnay at patuloy na umiikot ang kita, gastusin, at produksiyon sa iba't ibang sektor.
+            </li>
+        </ul>
 
-    <h4>Limang Sektor ng Pambansang Ekonomiya (5 Sector Model)</h4>
-    <ol>
-        <li data-en="<strong>Households</strong>"><strong>Sambahayan (Households)</strong>[span_5](start_span)[span_5](end_span)</li>
-        <li data-en="<strong>Firms / Business</strong>"><strong>Bahay-kalakal (Firms/Business)</strong>[span_6](start_span)[span_6](end_span)</li>
-        <li data-en="<strong>Financial Market</strong>"><strong>Pamilihang Pinansiyal</strong>[span_7](start_span)[span_7](end_span)</li>
-        <li data-en="<strong>Government</strong>"><strong>Pamahalaan</strong>[span_8](start_span)[span_8](end_span)</li>
-        <li data-en="<strong>Foreign / External Sector</strong>"><strong>Panlabas na Sektor</strong>[span_9](start_span)[span_9](end_span)</li>
-    </ol>
+        <h4>Limang Sektor ng Pambansang Ekonomiya (5 Sector Model)</h4>
+        <ol>
+            <li data-en="<strong>Households</strong>"><strong>Sambahayan (Households)</strong></li>
+            <li data-en="<strong>Firms / Business</strong>"><strong>Bahay-kalakal (Firms/Business)</strong></li>
+            <li data-en="<strong>Financial Market</strong>"><strong>Pamilihang Pinansiyal</strong></li>
+            <li data-en="<strong>Government</strong>"><strong>Pamahalaan</strong></li>
+            <li data-en="<strong>Foreign / External Sector</strong>"><strong>Panlabas na Sektor</strong></li>
+        </ol>
 
-    <h3>2. Unang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Katangian ng Unang Modelo</h4>
-    <ul>
-        <li data-en="<strong>Simple and Self-Sufficient:</strong> Describes the simplest economy where the household and firm are one.">
-            <strong>Payak at Nagsasarili:</strong> Inilalarawan ang pinakapayak na ekonomiya kung saan iisa ang sambahayan at bahay-kalakal[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span).
-        </li>
-        <li data-en="<strong>Producer and Consumer Are One:</strong> Whoever creates a product (<em>supply</em> as producer) is also the one who uses or consumes it (<em>demand</em> as consumer).">
-            <strong>Iisa ang Prodyuser at Konsiyumer:</strong> Ang lumilikha ng produkto (<em>suplay</em> bilang prodyuser) ay siya ring gumagamit o kumokonsumo nito (<em>demand</em> bilang konsiyumer)[span_12](start_span)[span_12](end_span).
-        </li>
-        <li data-en="<strong>No Separate Market:</strong> All needs depend on the individual's or household's own labor and creation.">
-            <strong>Walang Hiwalay na Pamilihan:</strong> Ang lahat ng pangangailangan ay nakasalalay sa sariling paggawa at likha ng indibidwal o sambahayan[span_13](start_span)[span_13](end_span).
-        </li>
-        <li data-en="<strong>Example:</strong> Living alone in the mountains—gathering fruit or catching fish when hungry, cutting wood and building a hut for shelter, and making clothing from animal hide or plant fiber.">
-            <strong>Halimbawa:</strong> Pamumuhay nang mag-isa sa kabundukan—nangunguha ng prutas o nanghuhuli ng isda kapag nagugutom, nagpuputol ng kahoy at bumubuo ng kubo para sa tirahan, at gumagawa ng kasuotan mula sa balat ng hayop o hibla ng halaman[span_14](start_span)[span_14](end_span).
-        </li>
-        <li data-en="<strong>Basis of Progress:</strong> Based on a person's hard work, perseverance, and ability to create and use natural resources to sustain life.">
-            <strong>Batayan ng Pag-unlad:</strong> Nakabatay sa sipag, tiyaga, at kakayahan ng tao na lumikha at gamitin ang likas na yaman upang mapanatili ang buhay[span_15](start_span)[span_15](end_span).
-        </li>
-    </ul>
+        <h3>2. Unang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Katangian ng Unang Modelo</h4>
+        <ul>
+            <li data-en="<strong>Simple and Self-Sufficient:</strong> Describes the simplest economy where the household and firm are one.">
+                <strong>Payak at Nagsasarili:</strong> Inilalarawan ang pinakapayak na ekonomiya kung saan iisa ang sambahayan at bahay-kalakal.
+            </li>
+            <li data-en="<strong>Producer and Consumer Are One:</strong> Whoever creates a product (<em>supply</em> as producer) is also the one who uses or consumes it (<em>demand</em> as consumer).">
+                <strong>Iisa ang Prodyuser at Konsiyumer:</strong> Ang lumilikha ng produkto (<em>suplay</em> bilang prodyuser) ay siya ring gumagamit o kumokonsumo nito (<em>demand</em> bilang konsiyumer).
+            </li>
+            <li data-en="<strong>No Separate Market:</strong> All needs depend on the individual's or household's own labor and creation.">
+                <strong>Walang Hiwalay na Pamilihan:</strong> Ang lahat ng pangangailangan ay nakasalalay sa sariling paggawa at likha ng indibidwal o sambahayan.
+            </li>
+            <li data-en="<strong>Example:</strong> Living alone in the mountains—gathering fruit or catching fish when hungry, cutting wood and building a hut for shelter, and making clothing from animal hide or plant fiber.">
+                <strong>Halimbawa:</strong> Pamumuhay nang mag-isa sa kabundukan—nangunguha ng prutas o nanghuhuli ng isda kapag nagugutom, nagpuputol ng kahoy at bumubuo ng kubo para sa tirahan, at gumagawa ng kasuotan mula sa balat ng hayop o hibla ng halaman.
+            </li>
+            <li data-en="<strong>Basis of Progress:</strong> Based on a person's hard work, perseverance, and ability to create and use natural resources to sustain life.">
+                <strong>Batayan ng Pag-unlad:</strong> Nakabatay sa sipag, tiyaga, at kakayahan ng tao na lumikha at gamitin ang likas na yaman upang mapanatili ang buhay.
+            </li>
+        </ul>
 
-    <h3>3. Ikalawang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Ugnayan ng Sambahayan at Bahay-Kalakal</h4>
-    <ul>
-        <li data-en="<strong>Household:</strong> Source of the factors of production (land, labor, capital, and entrepreneurship). Earns income from payments made by firms.">
-            <strong>Sambahayan:</strong> Pinagmumulan ng mga salik ng produksiyon (lupa, paggawa, kapital, at entreprenyur). Kumikita mula sa kabayaran ng bahay-kalakal[span_16](start_span)[span_16](end_span).
-        </li>
-        <li data-en="<strong>Firm:</strong> Produces or creates goods and services for households. Obtains and pays for factors of production from households, treating them as production expenses.">
-            <strong>Bahay-kalakal:</strong> Gumagawa o lumilikha ng mga produkto at serbisyo para sa sambahayan. Kinukuha at binabayaran ang mga salik ng produksiyon mula sa sambahayan, at itinuturing itong gastos sa produksiyon[span_17](start_span)[span_17](end_span).
-        </li>
-        <li data-en="<strong>Interdependence:</strong> Firms cannot produce goods without factors of production from households, and households have no goods to buy without firms.">
-            <strong>Interdependence (Pag-asa sa Isa't Isa):</strong> Hindi makalilikha ng produkto ang bahay-kalakal kung walang salik ng produksiyon mula sa sambahayan, at walang produktong mabibili ang sambahayan kung walang bahay-kalakal[span_18](start_span)[span_18](end_span).
-        </li>
-    </ul>
+        <h3>3. Ikalawang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Ugnayan ng Sambahayan at Bahay-Kalakal</h4>
+        <ul>
+            <li data-en="<strong>Household:</strong> Source of the factors of production (land, labor, capital, and entrepreneurship). Earns income from payments made by firms.">
+                <strong>Sambahayan:</strong> Pinagmumulan ng mga salik ng produksiyon (lupa, paggawa, kapital, at entreprenyur). Kumikita mula sa kabayaran ng bahay-kalakal.
+            </li>
+            <li data-en="<strong>Firm:</strong> Produces or creates goods and services for households. Obtains and pays for factors of production from households, treating them as production expenses.">
+                <strong>Bahay-kalakal:</strong> Gumagawa o lumilikha ng mga produkto at serbisyo para sa sambahayan. Kinukuha at binabayaran ang mga salik ng produksiyon mula sa sambahayan, at itinuturing itong gastos sa produksiyon.
+            </li>
+            <li data-en="<strong>Interdependence:</strong> Firms cannot produce goods without factors of production from households, and households have no goods to buy without firms.">
+                <strong>Interdependence (Pag-asa sa Isa't Isa):</strong> Hindi makalilikha ng produkto ang bahay-kalakal kung walang salik ng produksiyon mula sa sambahayan, at walang produktong mabibili ang sambahayan kung walang bahay-kalakal.
+            </li>
+        </ul>
 
-    <h4>Dalawang Pamilihan sa Ikalawang Modelo</h4>
-    <ul>
-        <li data-en="<strong>Market for Factors of Production:</strong> Where land, labor, capital, and entrepreneurship from households are obtained/paid for.">
-            <strong>Pamilihan ng mga Salik ng Produksiyon:</strong> Dito kinukuha/binabayaran ang lupa, paggawa, kapital, at entreprenyur mula sa sambahayan[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).
-        </li>
-        <li data-en="<strong>Market for Finished Goods:</strong> Where households buy goods and services produced by firms using the income they received.">
-            <strong>Pamilihan ng mga Tapos na Produkto:</strong> Dito binibili ng sambahayan ang mga produkto at serbisyong nilikha ng bahay-kalakal gamit ang kitang natanggap[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span).
-        </li>
-    </ul>
+        <h4>Dalawang Pamilihan sa Ikalawang Modelo</h4>
+        <ul>
+            <li data-en="<strong>Market for Factors of Production:</strong> Where land, labor, capital, and entrepreneurship from households are obtained/paid for.">
+                <strong>Pamilihan ng mga Salik ng Produksiyon:</strong> Dito kinukuha/binabayaran ang lupa, paggawa, kapital, at entreprenyur mula sa sambahayan.
+            </li>
+            <li data-en="<strong>Market for Finished Goods:</strong> Where households buy goods and services produced by firms using the income they received.">
+                <strong>Pamilihan ng mga Tapos na Produkto:</strong> Dito binibili ng sambahayan ang mga produkto at serbisyong nilikha ng bahay-kalakal gamit ang kitang natanggap.
+            </li>
+        </ul>
 
-    <h4>Mga Bayad / Kita at Gastusin sa Produksiyon (Halimbawa sa Dayagram 2)</h4>
-    <table>
-        <thead>
-            <tr>
-                <th>Salik / Uri</th>
-                <th>Kita ng Sambahayan</th>
-                <th>Gastusin ng Bahay-Kalakal</th>
-                <th>Halimbawa sa Dayagram 2</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td><strong>Paggawa</strong></td><td>Pasahod sa paggawa</td><td>Sahod sa manggagawa</td><td>PHP40,000.00[span_23](start_span)[span_23](end_span)</td></tr>
-            <tr><td><strong>Lupa</strong></td><td>Renta/Upa sa lupa</td><td>Renta/Upa sa lupa</td><td>PHP10,000.00[span_24](start_span)[span_24](end_span)</td></tr>
-            <tr><td><strong>Kapital</strong></td><td>Interes sa kapital</td><td>Interes sa kapital</td><td>PHP5,000.00[span_25](start_span)[span_25](end_span)</td></tr>
-            <tr><td><strong>Entreprenyur</strong></td><td>Kita ng entreprenyur</td><td>Kita ng entreprenyur</td><td>PHP15,000.00[span_26](start_span)[span_26](end_span)</td></tr>
-            <tr><td><strong>Kabuoan</strong></td><td><strong>Kabuoang kita</strong></td><td><strong>Kabuoang gastusin ng produksiyon</strong></td><td><strong>PHP70,000.00</strong>[span_27](start_span)[span_27](end_span)</td></tr>
-        </tbody>
-    </table>
+        <h4>Mga Bayad / Kita at Gastusin sa Produksiyon (Halimbawa sa Dayagram 2)</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Salik / Uri</th>
+                    <th>Kita ng Sambahayan</th>
+                    <th>Gastusin ng Bahay-Kalakal</th>
+                    <th>Halimbawa sa Dayagram 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Paggawa</strong></td><td>Pasahod sa paggawa</td><td>Sahod sa manggagawa</td><td>PHP40,000.00</td></tr>
+                <tr><td><strong>Lupa</strong></td><td>Renta/Upa sa lupa</td><td>Renta/Upa sa lupa</td><td>PHP10,000.00</td></tr>
+                <tr><td><strong>Kapital</strong></td><td>Interes sa kapital</td><td>Interes sa kapital</td><td>PHP5,000.00</td></tr>
+                <tr><td><strong>Entreprenyur</strong></td><td>Kita ng entreprenyur</td><td>Kita ng entreprenyur</td><td>PHP15,000.00</td></tr>
+                <tr><td><strong>Kabuoan</strong></td><td><strong>Kabuoang kita</strong></td><td><strong>Kabuoang gastusin ng produksiyon</strong></td><td><strong>PHP70,000.00</strong></td></tr>
+            </tbody>
+        </table>
 
-    <h3>4. Ikatlong Modelo ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Pagpasok ng Pamilihang Pinansiyal</h4>
-    <ul>
-        <li data-en="<strong>Savings and Investment:</strong> Aside from current production and consumption, there are now household <strong>savings</strong> and firm <strong>investment</strong>.">
-            <strong>Pag-iimpok at Pamumuhunan:</strong> Bukod sa kasalukuyang produksiyon at pagkonsumo, mayroon nang <strong>pag-iimpok (savings)</strong> ng sambahayan at <strong>pamumuhunan (investment)</strong> ng bahay-kalakal[span_28](start_span)[span_28](end_span).
-        </li>
-        <li data-en="<strong>Financial Institutions:</strong> These include banks, cooperatives, insurance companies, pawnshops, or the stock market.">
-            <strong>Mga Institusyong Pinansiyal:</strong> Kabilang dito ang bangko, kooperatiba, insurance company, sanglaan, o stock market[span_29](start_span)[span_29](end_span).
-        </li>
-        <li data-en="<strong>Intermediary:</strong> The financial market is not just a storage of savings, but an intermediary that grows the economy.">
-            <strong>Tagapamagitan:</strong> Ang pamilihang pinansiyal ay hindi lamang imbakan ng ipon kundi tagapamagitan na nagpapalago sa ekonomiya[span_30](start_span)[span_30](end_span)[span_31](start_span)[span_31](end_span).
-        </li>
-    </ul>
+        <h3>4. Ikatlong Modelo ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Pagpasok ng Pamilihang Pinansiyal</h4>
+        <ul>
+            <li data-en="<strong>Savings and Investment:</strong> Aside from current production and consumption, there are now household <strong>savings</strong> and firm <strong>investment</strong>.">
+                <strong>Pag-iimpok at Pamumuhunan:</strong> Bukod sa kasalukuyang produksiyon at pagkonsumo, mayroon nang <strong>pag-iimpok (savings)</strong> ng sambahayan at <strong>pamumuhunan (investment)</strong> ng bahay-kalakal.
+            </li>
+            <li data-en="<strong>Financial Institutions:</strong> These include banks, cooperatives, insurance companies, pawnshops, or the stock market.">
+                <strong>Mga Institusyong Pinansiyal:</strong> Kabilang dito ang bangko, kooperatiba, insurance company, sanglaan, o stock market.
+            </li>
+            <li data-en="<strong>Intermediary:</strong> The financial market is not just a storage of savings, but an intermediary that grows the economy.">
+                <strong>Tagapamagitan:</strong> Ang pamilihang pinansiyal ay hindi lamang imbakan ng ipon kundi tagapamagitan na nagpapalago sa ekonomiya.
+            </li>
+        </ul>
 
-    <h4>Daloy sa Halimbawa ng Dayagram 3</h4>
-    <ul>
-        <li data-en="<strong>Division of Income:</strong> Out of the household's total income of <strong>PHP70,000.00</strong>, <strong>PHP50,000.00</strong> may go to <em>consumption</em> and <strong>PHP20,000.00</strong> may be saved in a financial institution.">
-            <strong>Paghahati ng Kita:</strong> Mula sa kabuoang kita ng sambahayan na <strong>PHP70,000.00</strong>, maaaring <strong>PHP50,000.00</strong> ang gamitin sa <em>konsumo</em> at <strong>PHP20,000.00</strong> ang iimpukin sa institusyong pinansiyal[span_32](start_span)[span_32](end_span).
-        </li>
-        <li data-en="<strong>Firm Capital:</strong> Saved funds can be borrowed by firms as additional capital to buy machinery, build facilities, or add factors of production.">
-            <strong>Puhunan ng Bahay-kalakal:</strong> Ang naimpok na pondo ay maaaring hiramin ng bahay-kalakal bilang karagdagang kapital para sa pagbili ng makinarya, pagpapagawa ng pasilidad, o pagdaragdag ng salik ng produksiyon[span_33](start_span)[span_33](end_span).
-        </li>
-        <li data-en="<strong>Interest:</strong> Firms pay interest (for example, <strong>PHP2,000.00</strong>), which becomes additional income or reward for household savings.">
-            <strong>Interes:</strong> Nagbabayad ng interes ang bahay-kalakal (halimbawa, <strong>PHP2,000.00</strong>), na nagiging dagdag na kita o gantimpala sa pag-iimpok ng sambahayan[span_34](start_span)[span_34](end_span)[span_35](start_span)[span_35](end_span).
-        </li>
-        <li data-en="<strong>Effect of Balanced Savings and Investment:</strong> Production speeds up, jobs increase, and the national economy becomes more stable.">
-            <strong>Epekto ng Balanseng Ipon at Pamumuhunan:</strong> Napabibilis ang produksiyon, nadaragdagan ang trabaho, at nagiging mas matatag ang pambansang ekonomiya[span_36](start_span)[span_36](end_span).
-        </li>
-    </ul>
+        <h4>Daloy sa Halimbawa ng Dayagram 3</h4>
+        <ul>
+            <li data-en="<strong>Division of Income:</strong> Out of the household's total income of <strong>PHP70,000.00</strong>, <strong>PHP50,000.00</strong> may go to <em>consumption</em> and <strong>PHP20,000.00</strong> may be saved in a financial institution.">
+                <strong>Paghahati ng Kita:</strong> Mula sa kabuoang kita ng sambahayan na <strong>PHP70,000.00</strong>, maaaring <strong>PHP50,000.00</strong> ang gamitin sa <em>konsumo</em> at <strong>PHP20,000.00</strong> ang iimpukin sa institusyong pinansiyal.
+            </li>
+            <li data-en="<strong>Firm Capital:</strong> Saved funds can be borrowed by firms as additional capital to buy machinery, build facilities, or add factors of production.">
+                <strong>Puhunan ng Bahay-kalakal:</strong> Ang naimpok na pondo ay maaaring hiramin ng bahay-kalakal bilang karagdagang kapital para sa pagbili ng makinarya, pagpapagawa ng pasilidad, o pagdaragdag ng salik ng produksiyon.
+            </li>
+            <li data-en="<strong>Interest:</strong> Firms pay interest (for example, <strong>PHP2,000.00</strong>), which becomes additional income or reward for household savings.">
+                <strong>Interes:</strong> Nagbabayad ng interes ang bahay-kalakal (halimbawa, <strong>PHP2,000.00</strong>), na nagiging dagdag na kita o gantimpala sa pag-iimpok ng sambahayan.
+            </li>
+            <li data-en="<strong>Effect of Balanced Savings and Investment:</strong> Production speeds up, jobs increase, and the national economy becomes more stable.">
+                <strong>Epekto ng Balanseng Ipon at Pamumuhunan:</strong> Napabibilis ang produksiyon, nadaragdagan ang trabaho, at nagiging mas matatag ang pambansang ekonomiya.
+            </li>
+        </ul>
 
-    <h3>5. Ikaapat na Modelo ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Pagpasok ng Pamahalaan</h4>
-    <ul>
-        <li data-en="<strong>Tax Collection:</strong> The government compulsorily collects taxes from households and firms.">
-            <strong>Paniningil ng Buwis:</strong> Sapilitang nangongolekta ng buwis ang pamahalaan mula sa sambahayan at bahay-kalakal[span_37](start_span)[span_37](end_span).
-        </li>
-        <li data-en="<strong>Example in Diagram 4:</strong> Both households and firms pay <strong>PHP7,000.00</strong> each in taxes, so the government collects <strong>PHP14,000.00</strong> in total.">
-            <strong>Halimbawa sa Dayagram 4:</strong> Parehong nagbabayad ng buwis ang sambahayan at bahay-kalakal na tig-<strong>PHP7,000.00</strong>, kaya <strong>PHP14,000.00</strong> ang kabuoang nalilikom ng pamahalaan[span_38](start_span)[span_38](end_span).
-        </li>
-    </ul>
+        <h3>5. Ikaapat na Modelo ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Pagpasok ng Pamahalaan</h4>
+        <ul>
+            <li data-en="<strong>Tax Collection:</strong> The government compulsorily collects taxes from households and firms.">
+                <strong>Paniningil ng Buwis:</strong> Sapilitang nangongolekta ng buwis ang pamahalaan mula sa sambahayan at bahay-kalakal.
+            </li>
+            <li data-en="<strong>Example in Diagram 4:</strong> Both households and firms pay <strong>PHP7,000.00</strong> each in taxes, so the government collects <strong>PHP14,000.00</strong> in total.">
+                <strong>Halimbawa sa Dayagram 4:</strong> Parehong nagbabayad ng buwis ang sambahayan at bahay-kalakal na tig-<strong>PHP7,000.00</strong>, kaya <strong>PHP14,000.00</strong> ang kabuoang nalilikom ng pamahalaan.
+            </li>
+        </ul>
 
-    <h4>Paggamit ng Pondo ng Pamahalaan</h4>
-    <ul>
-        <li data-en="<strong>Social Services and Public Projects:</strong> The government re-spends collected taxes on projects and services whose benefits return to households and firms.">
-            <strong>Serbisyong Panlipunan at Pampublikong Proyekto:</strong> Muling ginagastos ng pamahalaan ang nakolektang buwis para sa mga proyekto at serbisyong nakababalik ang benepisyo sa sambahayan at bahay-kalakal[span_39](start_span)[span_39](end_span).
-        </li>
-        <li data-en="<strong>Examples of Programs and Aid:</strong> Providing <em>scholarships</em>, pensions, benefits like <em>PhilHealth</em>, and subsidies so sectors can carry out activities for everyone's welfare.">
-            <strong>Halimbawa ng mga Programa at Tulong:</strong> Pagbibigay ng <em>scholarship</em>, pensiyon, mga benepisyo gaya ng <em>PhilHealth</em>, at mga subsidyo upang maisakatuparan ang mga gawain ng mga sektor para sa kagalingan ng lahat[span_40](start_span)[span_40](end_span).
-        </li>
-        <li data-en="<strong>Balance and Vigor:</strong> Goods, services, income, savings, investment, interest, and taxes circulate, keeping the economy vibrant and balanced.">
-            <strong>Balanse at Kasiglahan:</strong> Umiikot ang daloy ng produkto, serbisyo, kita, ipon, pamumuhunan, interes, at buwis na nagpapanatiling masigla at balanse ang ekonomiya[span_41](start_span)[span_41](end_span)[span_42](start_span)[span_42](end_span).
-        </li>
-    </ul>
+        <h4>Paggamit ng Pondo ng Pamahalaan</h4>
+        <ul>
+            <li data-en="<strong>Social Services and Public Projects:</strong> The government re-spends collected taxes on projects and services whose benefits return to households and firms.">
+                <strong>Serbisyong Panlipunan at Pampublikong Proyekto:</strong> Muling ginagastos ng pamahalaan ang nakolektang buwis para sa mga proyekto at serbisyong nakababalik ang benepisyo sa sambahayan at bahay-kalakal.
+            </li>
+            <li data-en="<strong>Examples of Programs and Aid:</strong> Providing <em>scholarships</em>, pensions, benefits like <em>PhilHealth</em>, and subsidies so sectors can carry out activities for everyone's welfare.">
+                <strong>Halimbawa ng mga Programa at Tulong:</strong> Pagbibigay ng <em>scholarship</em>, pensiyon, mga benepisyo gaya ng <em>PhilHealth</em>, at mga subsidyo upang maisakatuparan ang mga gawain ng mga sektor para sa kagalingan ng lahat.
+            </li>
+            <li data-en="<strong>Balance and Vigor:</strong> Goods, services, income, savings, investment, interest, and taxes circulate, keeping the economy vibrant and balanced.">
+                <strong>Balanse at Kasiglahan:</strong> Umiikot ang daloy ng produkto, serbisyo, kita, ipon, pamumuhunan, interes, at buwis na nagpapanatiling masigla at balanse ang ekonomiya.
+            </li>
+        </ul>
 
-    <h3>6. Ikalimang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Pagpasok ng Panlabas na Sektor</h4>
-    <ul>
-        <li data-en="<strong>Free / Global Trade:</strong> The <strong>Foreign Sector</strong> is added, showing how the country's economy interacts with other countries and the global market.">
-            <strong>Malayang / Pandaigdigang Kalakalan:</strong> Idinagdag ang <strong>Panlabas na Sektor</strong> na nagpapakita ng pakikipag-ugnayan ng ekonomiya ng bansa sa ibang bansa at pandaigdigang pamilihan[span_43](start_span)[span_43](end_span)[span_44](start_span)[span_44](end_span).
-        </li>
-        <li data-en="<strong>Movement Is Not Only Local:</strong> Goods, services, income, savings, investment, interest, and taxes circulate domestically, supplemented by exchange with other countries.">
-            <strong>Hindi Lamang Lokal ang Galaw:</strong> Umiikot ang produkto, serbisyo, kita, ipon, pamumuhunan, interes, at buwis sa loob ng bansa, at nadaragdagan ito ng palitan sa ibang bansa[span_45](start_span)[span_45](end_span).
-        </li>
-    </ul>
+        <h3>6. Ikalimang Modelo ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Pagpasok ng Panlabas na Sektor</h4>
+        <ul>
+            <li data-en="<strong>Free / Global Trade:</strong> The <strong>Foreign Sector</strong> is added, showing how the country's economy interacts with other countries and the global market.">
+                <strong>Malayang / Pandaigdigang Kalakalan:</strong> Idinagdag ang <strong>Panlabas na Sektor</strong> na nagpapakita ng pakikipag-ugnayan ng ekonomiya ng bansa sa ibang bansa at pandaigdigang pamilihan.
+            </li>
+            <li data-en="<strong>Movement Is Not Only Local:</strong> Goods, services, income, savings, investment, interest, and taxes circulate domestically, supplemented by exchange with other countries.">
+                <strong>Hindi Lamang Lokal ang Galaw:</strong> Umiikot ang produkto, serbisyo, kita, ipon, pamumuhunan, interes, at buwis sa loob ng bansa, at nadaragdagan ito ng palitan sa ibang bansa.
+            </li>
+        </ul>
 
-    <h4>Mahahalagang Gampanin ng Panlabas na Sektor</h4>
-    <ul>
-        <li data-en="Stimulates the country's relations with other nations.">Nagpapasigla ng pakikipag-ugnayan ng bansa sa ibang bansa[span_46](start_span)[span_46](end_span).</li>
-        <li data-en="Provides products not available within the country.">Naglalaan ng mga produktong wala sa loob ng bansa[span_47](start_span)[span_47](end_span).</li>
-        <li data-en="Gives households opportunities to work abroad.">Nagbibigay sa sambahayan ng pagkakataong makapagtrabaho sa ibang bansa[span_48](start_span)[span_48](end_span).</li>
-        <li data-en="Can produce imported products and buy products exported by other countries.">Nakagagawa ng mga produktong inaangkat at nakabibili ng mga produktong iniluluwas naman ng ibang bansa[span_49](start_span)[span_49](end_span).</li>
-        <li data-en="Can also provide <em>foreign investment</em> or <em>loans</em> that add to firms' capital.">Maaari ding magbigay ng <em>dayuhang pamumuhunan</em> o <em>pautang</em> na nakadaragdag sa kapital ng bahay-kalakal[span_50](start_span)[span_50](end_span).</li>
-    </ul>
+        <h4>Mahahalagang Gampanin ng Panlabas na Sektor</h4>
+        <ul>
+            <li data-en="Stimulates the country's relations with other nations.">Nagpapasigla ng pakikipag-ugnayan ng bansa sa ibang bansa.</li>
+            <li data-en="Provides products not available within the country.">Naglalaan ng mga produktong wala sa loob ng bansa.</li>
+            <li data-en="Gives households opportunities to work abroad.">Nagbibigay sa sambahayan ng pagkakataong makapagtrabaho sa ibang bansa.</li>
+            <li data-en="Can produce imported products and buy products exported by other countries.">Nakagagawa ng mga produktong inaangkat at nakabibili ng mga produktong iniluluwas naman ng ibang bansa.</li>
+            <li data-en="Can also provide <em>foreign investment</em> or <em>loans</em> that add to firms' capital.">Maaari ding magbigay ng <em>dayuhang pamumuhunan</em> o <em>pautang</em> na nakadaragdag sa kapital ng bahay-kalakal.</li>
+        </ul>
 
-    <h4>Import at Eksport</h4>
-    <ul>
-        <li data-en="<strong>Import:</strong> Buying or bringing in goods from another country; when households or firms buy from abroad, money leaves the local economy.">
-            <strong>Import:</strong> Pagbili o pag-angkat ng produkto mula sa ibang bansa; kapag bumibili ang sambahayan o bahay-kalakal mula sa ibang bansa, lumalabas ang pera mula sa lokal na ekonomiya[span_51](start_span)[span_51](end_span).
-        </li>
-        <li data-en="<strong>Export:</strong> Sending local products out to other countries, bringing income into the country.">
-            <strong>Eksport:</strong> Paglabas ng produktong lokal patungo sa ibang bansa na kung saan pumapasok ang kita sa bansa[span_52](start_span)[span_52](end_span).
-        </li>
-        <li data-en="<strong>Monitoring the Economy:</strong> Allows understanding of how global trade affects national <em>growth</em> and <em>stability</em>.">
-            <strong>Pagsubaybay sa Ekonomiya:</strong> Nagbibigay ng daan upang maunawaan kung paano naaapektuhan ng pandaigdigang kalakalan ang pambansang paglago (<em>growth</em>) at katatagan (<em>stability</em>)[span_53](start_span)[span_53](end_span).
-        </li>
-    </ul>
+        <h4>Import at Eksport</h4>
+        <ul>
+            <li data-en="<strong>Import:</strong> Buying or bringing in goods from another country; when households or firms buy from abroad, money leaves the local economy.">
+                <strong>Import:</strong> Pagbili o pag-angkat ng produkto mula sa ibang bansa; kapag bumibili ang sambahayan o bahay-kalakal mula sa ibang bansa, lumalabas ang pera mula sa lokal na ekonomiya.
+            </li>
+            <li data-en="<strong>Export:</strong> Sending local products out to other countries, bringing income into the country.">
+                <strong>Eksport:</strong> Paglabas ng produktong lokal patungo sa ibang bansa na kung saan pumapasok ang kita sa bansa.
+            </li>
+            <li data-en="<strong>Monitoring the Economy:</strong> Allows understanding of how global trade affects national <em>growth</em> and <em>stability</em>.">
+                <strong>Pagsubaybay sa Ekonomiya:</strong> Nagbibigay ng daan upang maunawaan kung paano naaapektuhan ng pandaigdigang kalakalan ang pambansang paglago (<em>growth</em>) at katatagan (<em>stability</em>).
+            </li>
+        </ul>
 
-    <h3>7. Mga Kahalagahan ng Paikot na Daloy ng Ekonomiya</h3>
-    <h4>Sampung Kahalagahan</h4>
-    <ol>
-        <li data-en="<strong>Household and Firm Relationship:</strong> Households provide labor; firms produce goods and services and pay wages, which are used again to buy goods and services. <em>Example:</em> Due to lower inflation in 2025, Filipino families had greater capacity to buy food and basic goods, boosting market and business income.">
-            <strong>Ugnayan ng sambahayan at bahay-kalakal:</strong> Nagbibigay ng paggawa ang sambahayan; lumilikha ng produkto at serbisyo at nagbibigay ng sahod ang bahay-kalakal, na ginagamit muli pambili ng produkto at serbisyo. <em>Halimbawa:</em> Dahil sa pagbaba ng antas ng implasyon noong 2025, tumaas ang kakayahan ng mga pamilyang Pilipino na bumili ng pagkain at pangunahing bilihin, kaya lumakas ang kita ng mga pamilihan at negosyo[span_54](start_span)[span_54](end_span)[span_55](start_span)[span_55](end_span).
-        </li>
-        <li data-en="<strong>Flow of Income and Spending:</strong> Household income becomes business spending, and business income becomes capital for new production. <em>Example:</em> <em>Online spending</em> grew as more people used e-commerce like Shopee and Lazada, creating more jobs in logistics and <em>delivery services</em>.">
-            <strong>Daloy ng kita at gastos:</strong> Nagiging gastusin sa negosyo ang kita ng sambahayan, at nagiging puhunan para sa bagong produksiyon ang kita ng negosyo. <em>Halimbawa:</em> Lumakas ang <em>online spending</em> sa pagdami ng gumagamit ng e-commerce tulad ng Shopee at Lazada, na nagbunga ng mas maraming trabaho sa logistik at <em>delivery service</em>[span_56](start_span)[span_56](end_span).
-        </li>
-        <li data-en="<strong>Role of Government and Finance:</strong> The government participates through taxes and public services, while banks issue loans for businesses and consumers. <em>Example:</em> The <em>Build Better More (BBM)</em> program such as <em>railways</em> and <em>airport expansion</em>, funded by taxes and debt, creates thousands of jobs for households.">
-            <strong>Papel ng pamahalaan at pananalapi:</strong> Nakikilahok ang pamahalaan sa pamamagitan ng buwis at serbisyong pampubliko, habang naglalabas ng pautang ang mga bangko para sa negosyo at konsiyumer. <em>Halimbawa:</em> Ang programang <em>Build Better More (BBM)</em> gaya ng riles ng tren (<em>railways</em>) at <em>airport expansion</em> na pinopondohan mula sa buwis at utang ngunit lumilikha ng libo-libong trabaho para sa sambahayan[span_57](start_span)[span_57](end_span).
-        </li>
-        <li data-en="<strong>Link to the Global Economy:</strong> The external sector adds income through exports, imports, and OFW <em>remittances</em>. <em>Example:</em> Growth in Philippine <em>semiconductor</em> exports driven by <em>global demand</em> for AI and electronics, plus high <em>remittances</em> from OFWs in the Middle East and Europe directly boosting family spending in the Philippines.">
-            <strong>Ugnayan sa pandaigdigang ekonomiya:</strong> Nakadaragdag ng kita ang panlabas na sektor sa pamamagitan ng eksport, import, at <em>remittance</em> mula sa mga OFW. <em>Halimbawa:</em> Paglakas ng eksport ng <em>semiconductor</em> ng Pilipinas dahil sa <em>global demand</em> para sa AI at produktong elektroniko, at mataas na <em>remittance</em> mula sa mga OFW sa Middle East at Europa na direktang nakadaragdag sa panggastos ng kanilang pamilya sa Pilipinas[span_58](start_span)[span_58](end_span).
-        </li>
-        <li data-en="<strong>Basis for Government Decision-Making:</strong> The government can use these models to see which part of the economy is weakening or needs support (e.g., household aid, business subsidies, or agricultural loans).">
-            <strong>Nagiging batayan sa pagpapasiya ng pamahalaan:</strong> Nagagamit ng pamahalaan ang mga modelo upang makita kung aling bahagi ng ekonomiya ang humihina o nangangailangan ng suporta (halimbawa: ayuda sa sambahayan, subsidyo sa negosyo, o pautang sa agrikultura)[span_59](start_span)[span_59](end_span).
-        </li>
-        <li data-en="<strong>Shows the Effect of Every Action:</strong> When households spend more, businesses grow; if businesses cut production, jobs are affected—every economic decision has a <em>'chain reaction.'</em>">
-            <strong>Nagpapakita ng epekto ng bawat aksiyon:</strong> Kapag mas marami ang ginastos ng sambahayan, lumalakas ang negosyo; kung nagbawas ng produksiyon ang negosyo, apektado ang trabaho—may <em>'chain reaction'</em> ang lahat ng desisyon sa ekonomiya[span_60](start_span)[span_60](end_span).
-        </li>
-        <li data-en="<strong>Serves as a Guide in Studying Crises:</strong> Shows how a crisis (such as a pandemic, high oil prices, or war abroad) slows down all sectors so solutions can be studied more easily.">
-            <strong>Nagsisilbing gabay sa pag-aaral ng krisis:</strong> Ipinapakita kung paano nagdudulot ng pagbagal ang krisis (gaya ng pandemya, mataas na presyo ng langis, o giyera sa ibang bansa) sa lahat ng sektor upang mas madaling mapag-aralan ang mga solusyon[span_61](start_span)[span_61](end_span).
-        </li>
-        <li data-en="<strong>Shows the Importance of Cooperation:</strong> One strong sector is not enough; households, businesses, government, and the external sector must rise together for balanced growth.">
-            <strong>Nagpapakita ng kahalagahan ng kooperasyon:</strong> Hindi sapat na isang sektor lang ang malakas; kailangang sabay-sabay na umaangat ang sambahayan, negosyo, pamahalaan, at panlabas na sektor para sa balanseng paglago[span_62](start_span)[span_62](end_span).
-        </li>
-        <li data-en="<strong>Teaches Responsibility to Citizens:</strong> Every consumer and worker is part of the cycle, so discipline in paying taxes, supporting local products, and being productive at work directly affects the economy.">
-            <strong>Nakapagtuturo ng responsibilidad sa mga mamamayan:</strong> Ang bawat mamimili at manggagawa ay bahagi ng siklo, kaya may direktang epekto sa ekonomiya ang disiplina sa pagbabayad ng buwis, pagtangkilik sa lokal na produkto, at pagiging produktibo sa trabaho[span_63](start_span)[span_63](end_span).
-        </li>
-        <li data-en="<strong>Shows the Economy's Capacity to Grow:</strong> Through continuous exchange of goods, services, and money, total national income can grow as long as connections are smooth and no part of the cycle is broken.">
-            <strong>Nagpapakita ng kakayahang lumago ang ekonomiya:</strong> Sa tuloy-tuloy na palitan ng produkto, serbisyo, at salapi o pera, maaaring lumaki ang kabuoang kita ng bansa basta't may maayos na ugnayan at walang napuputol na bahagi ng siklo[span_64](start_span)[span_64](end_span).
-        </li>
-    </ol>
+        <h3>7. Mga Kahalagahan ng Paikot na Daloy ng Ekonomiya</h3>
+        <h4>Sampung Kahalagahan</h4>
+        <ol>
+            <li data-en="<strong>Household and Firm Relationship:</strong> Households provide labor; firms produce goods and services and pay wages, which are used again to buy goods and services. <em>Example:</em> Due to lower inflation in 2025, Filipino families had greater capacity to buy food and basic goods, boosting market and business income.">
+                <strong>Ugnayan ng sambahayan at bahay-kalakal:</strong> Nagbibigay ng paggawa ang sambahayan; lumilikha ng produkto at serbisyo at nagbibigay ng sahod ang bahay-kalakal, na ginagamit muli pambili ng produkto at serbisyo. <em>Halimbawa:</em> Dahil sa pagbaba ng antas ng implasyon noong 2025, tumaas ang kakayahan ng mga pamilyang Pilipino na bumili ng pagkain at pangunahing bilihin, kaya lumakas ang kita ng mga pamilihan at negosyo.
+            </li>
+            <li data-en="<strong>Flow of Income and Spending:</strong> Household income becomes business spending, and business income becomes capital for new production. <em>Example:</em> <em>Online spending</em> grew as more people used e-commerce like Shopee and Lazada, creating more jobs in logistics and <em>delivery services</em>.">
+                <strong>Daloy ng kita at gastos:</strong> Nagiging gastusin sa negosyo ang kita ng sambahayan, at nagiging puhunan para sa bagong produksiyon ang kita ng negosyo. <em>Halimbawa:</em> Lumakas ang <em>online spending</em> sa pagdami ng gumagamit ng e-commerce tulad ng Shopee at Lazada, na nagbunga ng mas maraming trabaho sa logistik at <em>delivery service</em>.
+            </li>
+            <li data-en="<strong>Role of Government and Finance:</strong> The government participates through taxes and public services, while banks issue loans for businesses and consumers. <em>Example:</em> The <em>Build Better More (BBM)</em> program such as <em>railways</em> and <em>airport expansion</em>, funded by taxes and debt, creates thousands of jobs for households.">
+                <strong>Papel ng pamahalaan at pananalapi:</strong> Nakikilahok ang pamahalaan sa pamamagitan ng buwis at serbisyong pampubliko, habang naglalabas ng pautang ang mga bangko para sa negosyo at konsiyumer. <em>Halimbawa:</em> Ang programang <em>Build Better More (BBM)</em> gaya ng riles ng tren (<em>railways</em>) at <em>airport expansion</em> na pinopondohan mula sa buwis at utang ngunit lumilikha ng libo-libong trabaho para sa sambahayan.
+            </li>
+            <li data-en="<strong>Link to the Global Economy:</strong> The external sector adds income through exports, imports, and OFW <em>remittances</em>. <em>Example:</em> Growth in Philippine <em>semiconductor</em> exports driven by <em>global demand</em> for AI and electronics, plus high <em>remittances</em> from OFWs in the Middle East and Europe directly boosting family spending in the Philippines.">
+                <strong>Ugnayan sa pandaigdigang ekonomiya:</strong> Nakadaragdag ng kita ang panlabas na sektor sa pamamagitan ng eksport, import, at <em>remittance</em> mula sa mga OFW. <em>Halimbawa:</em> Paglakas ng eksport ng <em>semiconductor</em> ng Pilipinas dahil sa <em>global demand</em> para sa AI at produktong elektroniko, at mataas na <em>remittance</em> mula sa mga OFW sa Middle East at Europa na direktang nakadaragdag sa panggastos ng kanilang pamilya sa Pilipinas.
+            </li>
+            <li data-en="<strong>Basis for Government Decision-Making:</strong> The government can use these models to see which part of the economy is weakening or needs support (e.g., household aid, business subsidies, or agricultural loans).">
+                <strong>Nagiging batayan sa pagpapasiya ng pamahalaan:</strong> Nagagamit ng pamahalaan ang mga modelo upang makita kung aling bahagi ng ekonomiya ang humihina o nangangailangan ng suporta (halimbawa: ayuda sa sambahayan, subsidyo sa negosyo, o pautang sa agrikultura).
+            </li>
+            <li data-en="<strong>Shows the Effect of Every Action:</strong> When households spend more, businesses grow; if businesses cut production, jobs are affected—every economic decision has a <em>'chain reaction.'</em>">
+                <strong>Nagpapakita ng epekto ng bawat aksiyon:</strong> Kapag mas marami ang ginastos ng sambahayan, lumalakas ang negosyo; kung nagbawas ng produksiyon ang negosyo, apektado ang trabaho—may <em>'chain reaction'</em> ang lahat ng desisyon sa ekonomiya.
+            </li>
+            <li data-en="<strong>Serves as a Guide in Studying Crises:</strong> Shows how a crisis (such as a pandemic, high oil prices, or war abroad) slows down all sectors so solutions can be studied more easily.">
+                <strong>Nagsisilbing gabay sa pag-aaral ng krisis:</strong> Ipinapakita kung paano nagdudulot ng pagbagal ang krisis (gaya ng pandemya, mataas na presyo ng langis, o giyera sa ibang bansa) sa lahat ng sektor upang mas madaling mapag-aralan ang mga solusyon.
+            </li>
+            <li data-en="<strong>Shows the Importance of Cooperation:</strong> One strong sector is not enough; households, businesses, government, and the external sector must rise together for balanced growth.">
+                <strong>Nagpapakita ng kahalagahan ng kooperasyon:</strong> Hindi sapat na isang sektor lang ang malakas; kailangang sabay-sabay na umaangat ang sambahayan, negosyo, pamahalaan, at panlabas na sektor para sa balanseng paglago.
+            </li>
+            <li data-en="<strong>Teaches Responsibility to Citizens:</strong> Every consumer and worker is part of the cycle, so discipline in paying taxes, supporting local products, and being productive at work directly affects the economy.">
+                <strong>Nakapagtuturo ng responsibilidad sa mga mamamayan:</strong> Ang bawat mamimili at manggagawa ay bahagi ng siklo, kaya may direktang epekto sa ekonomiya ang disiplina sa pagbabayad ng buwis, pagtangkilik sa lokal na produkto, at pagiging produktibo sa trabaho.
+            </li>
+            <li data-en="<strong>Shows the Economy's Capacity to Grow:</strong> Through continuous exchange of goods, services, and money, total national income can grow as long as connections are smooth and no part of the cycle is broken.">
+                <strong>Nagpapakita ng kakayahang lumago ang ekonomiya:</strong> Sa tuloy-tuloy na palitan ng produkto, serbisyo, at salapi o pera, maaaring lumaki ang kabuoang kita ng bansa basta't may maayos na ugnayan at walang napuputol na bahagi ng siklo.
+            </li>
+        </ol>
 
-    <blockquote data-en="<strong>Remember:</strong> The circular flow of the economy is a living cycle comparable to blood circulation. When all sectors actively participate and balance, connection, and cooperation are maintained, the economy becomes vibrant, stable, and continuously developing.">
-        <strong>Pakatandaan Mo:</strong> Ang paikot na daloy ng ekonomiya ay isang buhay na siklo na maihahalintulad sa sirkulasyon ng dugo. Kapag aktibong nakikilahok ang lahat ng sektor at napapanatili ang balanse, pagkakaugnay, at kooperasyon, nagiging masigla, matatag, at patuloy na umuunlad ang ekonomiya[span_65](start_span)[span_65](end_span)[span_66](start_span)[span_66](end_span).
-    </blockquote>
+        <blockquote data-en="<strong>Remember:</strong> The circular flow of the economy is a living cycle comparable to blood circulation. When all sectors actively participate and balance, connection, and cooperation are maintained, the economy becomes vibrant, stable, and continuously developing.">
+            <strong>Pakatandaan Mo:</strong> Ang paikot na daloy ng ekonomiya ay isang buhay na siklo na maihahalintulad sa sirkulasyon ng dugo. Kapag aktibong nakikilahok ang lahat ng sektor at napapanatili ang balanse, pagkakaugnay, at kooperasyon, nagiging masigla, matatag, at patuloy na umuunlad ang ekonomiya.
+        </blockquote>
+    </section>
 
     <!-- KABANATA 10 -->
-    <h2>Kabanata 10: Pagsukat ng Pambansang Produkto at Kita</h2>
+    <section id="lesson2" class="lesson-panel" aria-label="Kabanata 10: Pagsukat ng Pambansang Produkto at Kita">
+        <h2>Kabanata 10: Pagsukat ng Pambansang Produkto at Kita</h2>
 
-    <h3>1. Introduksiyon at Presyo ng Pamilihan Bilang Sukat ng Produksiyon</h3>
-    <ul>
-        <li data-en="<strong>National Income and Product Accounting:</strong> The government creates plans and programs for economic growth and development, and measures whether these steps lift the economy through <em>national income</em> and <em>product accounting</em>.">
-            <strong>National Income at Product Accounting:</strong> Gumagawa ang pamahalaan ng mga plano at programa para lumago at umunlad ang ekonomiya, at sinusuri kung nakapagpaangat ito sa bansa sa pamamagitan ng <em>national income</em> at <em>product accounting</em>[span_67](start_span)[span_67](end_span).
-        </li>
-        <li data-en="<strong>Price as Measure of Production:</strong> Goods are measured in different units (kilograms, meters, liters), so economists use <strong>market price</strong> (the value paid by consumers) to sum up total production over a set period.">
-            <strong>Presyo Bilang Sukat ng Produksiyon:</strong> Iba-iba ang panukat ng mga produkto (kilo, metro, litro), kaya ginagamit ang <strong>presyo</strong> (katumbas na halagang binabayaran ng mamimili sa pamilihan) upang pagsamahin at sukatin ang kabuoang halaga sa loob ng takdang panahon[span_68](start_span)[span_68](end_span).
-        </li>
-        <li data-en="<strong>National Product (Wonnacott):</strong> According to Wonnacott, <em>national product</em> is the value of goods and services produced by the economy within a specific period.">
-            <strong>Pambansang Produkto (Ayon kay Wonnacott):</strong> Ang halaga ng kalakal at serbisyo na prinodyus ng ekonomiya sa loob ng takdang panahon[span_69](start_span)[span_69](end_span).
-        </li>
-    </ul>
+        <h3>1. Introduksiyon at Presyo ng Pamilihan Bilang Sukat ng Produksiyon</h3>
+        <ul>
+            <li data-en="<strong>National Income and Product Accounting:</strong> The government creates plans and programs for economic growth and development, and measures whether these steps lift the economy through <em>national income</em> and <em>product accounting</em>.">
+                <strong>National Income at Product Accounting:</strong> Gumagawa ang pamahalaan ng mga plano at programa para lumago at umunlad ang ekonomiya, at sinusuri kung nakapagpaangat ito sa bansa sa pamamagitan ng <em>national income</em> at <em>product accounting</em>.
+            </li>
+            <li data-en="<strong>Price as Measure of Production:</strong> Goods are measured in different units (kilograms, meters, liters), so economists use <strong>market price</strong> (the value paid by consumers) to sum up total production over a set period.">
+                <strong>Presyo Bilang Sukat ng Produksiyon:</strong> Iba-iba ang panukat ng mga produkto (kilo, metro, litro), kaya ginagamit ang <strong>presyo</strong> (katumbas na halagang binabayaran ng mamimili sa pamilihan) upang pagsamahin at sukatin ang kabuoang halaga sa loob ng takdang panahon.
+            </li>
+            <li data-en="<strong>National Product (Wonnacott):</strong> According to Wonnacott, <em>national product</em> is the value of goods and services produced by the economy within a specific period.">
+                <strong>Pambansang Produkto (Ayon kay Wonnacott):</strong> Ang halaga ng kalakal at serbisyo na prinodyus ng ekonomiya sa loob ng takdang panahon.
+            </li>
+        </ul>
 
-    <h4>Talahanayan 10.1: Pagsukat sa Pambansang Produkto Gamit ang Presyo</h4>
-    <table>
-        <thead>
-            <tr>
-                <th>Produkto</th>
-                <th>Dami / Yunit</th>
-                <th>Presyo</th>
-                <th>Halaga sa Pamilihan</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td><strong>Tuyo (dried fish)</strong></td><td>200 kilo</td><td>PHP 80</td><td>PHP 16,000[span_70](start_span)[span_70](end_span)</td></tr>
-            <tr><td><strong>Tela (cloth)</strong></td><td>50 metro</td><td>PHP 40</td><td>PHP 2,000[span_71](start_span)[span_71](end_span)</td></tr>
-            <tr><td colspan="3"><strong>Kabuoang Halaga</strong></td><td><strong>PHP 18,000</strong>[span_72](start_span)[span_72](end_span)</td></tr>
-        </tbody>
-    </table>
+        <h4>Talahanayan 10.1: Pagsukat sa Pambansang Produkto Gamit ang Presyo</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Produkto</th>
+                    <th>Dami / Yunit</th>
+                    <th>Presyo</th>
+                    <th>Halaga sa Pamilihan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Tuyo (dried fish)</strong></td><td>200 kilo</td><td>PHP 80</td><td>PHP 16,000</td></tr>
+                <tr><td><strong>Tela (cloth)</strong></td><td>50 metro</td><td>PHP 40</td><td>PHP 2,000</td></tr>
+                <tr><td colspan="3"><strong>Kabuoang Halaga</strong></td><td><strong>PHP 18,000</strong></td></tr>
+            </tbody>
+        </table>
 
-    <h3>2. Pangunahing Paraan ng Pagsukat at Pigura 10.1</h3>
-    <ul>
-        <li data-en="<strong>Two Main Approaches:</strong> Measuring economic growth uses the <strong>National Product Approach (Expenditure Approach)</strong> and the <strong>National Income Approach</strong>.">
-            <strong>Dalawang Pangunahing Paraan:</strong> Pagsukat sa pambansang produkto (<em>national product</em> o <em>expenditure approach</em>) at pagsukat sa pambansang kita (<em>national income approach</em>)[span_73](start_span)[span_73](end_span)[span_74](start_span)[span_74](end_span).
-        </li>
-        <li data-en="<strong>Upper Loops (A and B) – National Product / Expenditure Approach:</strong> Loop A shows household spending to consume goods from businesses, and Loop B shows the payment received by businesses as income.">
-            <strong>Mga Loop sa Itaas (A at B) – National Product / Expenditure Approach:</strong> Ipinakikita ng Loop A ang paggugol ng mga tahanan sa pagkonsumo ng produkto mula sa negosyo, at ng Loop B ang bayad na tinatanggap ng negosyo bilang kita[span_75](start_span)[span_75](end_span).
-        </li>
-        <li data-en="<strong>Lower Loops (C and D) – National Income Approach:</strong> Loop D shows businesses buying factors of production (land, labor, capital, entrepreneurship) from households, and Loop C shows payments (wages, rent, interest, business income) received by households.">
-            <strong>Mga Loop sa Ibaba (C at D) – National Income Approach:</strong> Ipinakikita ng Loop D ang pagbili ng negosyo ng mga salik ng produksiyon (lupa, paggawa, kapital, pagnenegosyo) mula sa tahanan, at ng Loop C ang iba't ibang kita (suweldo, upa, interes, kita ng pagnenegosyo) na tinatanggap ng tahanan[span_76](start_span)[span_76](end_span).
-        </li>
-        <li data-en="<strong>Simple &amp; Completely Free Economy (Diagram 10.1):</strong> With no leakages, all income is spent on consumption or investment, so national income and national product are equal.">
-            <strong>Simple at Ganap na Malayang Ekonomiya (Pigura 10.1):</strong> Walang butas o lumalabas sa sirkulasyon; ginagastos ang lahat ng kita sa pagkonsumo at pamumuhunan, kaya magkatumbas ang pambansang kita at pambansang produkto[span_77](start_span)[span_77](end_span).
-        </li>
-    </ul>
+        <h3>2. Pangunahing Paraan ng Pagsukat at Pigura 10.1</h3>
+        <ul>
+            <li data-en="<strong>Two Main Approaches:</strong> Measuring economic growth uses the <strong>National Product Approach (Expenditure Approach)</strong> and the <strong>National Income Approach</strong>.">
+                <strong>Dalawang Pangunahing Paraan:</strong> Pagsukat sa pambansang produkto (<em>national product</em> o <em>expenditure approach</em>) at pagsukat sa pambansang kita (<em>national income approach</em>).
+            </li>
+            <li data-en="<strong>Upper Loops (A and B) – National Product / Expenditure Approach:</strong> Loop A shows household spending to consume goods from businesses, and Loop B shows the payment received by businesses as income.">
+                <strong>Mga Loop sa Itaas (A at B) – National Product / Expenditure Approach:</strong> Ipinakikita ng Loop A ang paggugol ng mga tahanan sa pagkonsumo ng produkto mula sa negosyo, at ng Loop B ang bayad na tinatanggap ng negosyo bilang kita.
+            </li>
+            <li data-en="<strong>Lower Loops (C and D) – National Income Approach:</strong> Loop D shows businesses buying factors of production (land, labor, capital, entrepreneurship) from households, and Loop C shows payments (wages, rent, interest, business income) received by households.">
+                <strong>Mga Loop sa Ibaba (C at D) – National Income Approach:</strong> Ipinakikita ng Loop D ang pagbili ng negosyo ng mga salik ng produksiyon (lupa, paggawa, kapital, pagnenegosyo) mula sa tahanan, at ng Loop C ang iba't ibang kita (suweldo, upa, interes, kita ng pagnenegosyo) na tinatanggap ng tahanan.
+            </li>
+            <li data-en="<strong>Simple &amp; Completely Free Economy (Diagram 10.1):</strong> With no leakages, all income is spent on consumption or investment, so national income and national product are equal.">
+                <strong>Simple at Ganap na Malayang Ekonomiya (Pigura 10.1):</strong> Walang butas o lumalabas sa sirkulasyon; ginagastos ang lahat ng kita sa pagkonsumo at pamumuhunan, kaya magkatumbas ang pambansang kita at pambansang produkto.
+            </li>
+        </ul>
 
-    <h3>3. Konsepto ng Value-Added, Intermediate, at Final Products</h3>
-    <ul>
-        <li data-en="<strong>Value-Added and Double Counting Error:</strong> Market value is counted once using <strong>value-added</strong> (value added in production when an existing product is processed into a new one) to avoid <strong>double counting error</strong> (counting a product's value two or more times across production stages).">
-            <strong>Value-Added at Double Counting Error:</strong> Minsan lang binibilang ang halaga sa pamilihan gamit ang <strong>value-added</strong> (halagang naidagdag sa produksiyon kapag pinoproseso ang dating produkto upang maging bagong produkto) upang maiwasan ang <strong>double counting error</strong> (pagkuwenta sa halaga ng produkto nang dalawang beses o higit pa)[span_78](start_span)[span_78](end_span).
-        </li>
-        <li data-en="<strong>Intermediate Product:</strong> Needs further processing or cannot be used as final capital/consumption by the end user yet (e.g., a car bought by a taxi company as investment capital).">
-            <strong>Intermediate Product:</strong> Kinakailangan pang linangin o iproseso muli at hindi pa binibili ng huling konsumer (halimbawa: kotseng binili ng kompanya ng taxi bilang kapital sa pamumuhunan)[span_79](start_span)[span_79](end_span).
-        </li>
-        <li data-en="<strong>Final Product:</strong> No longer needs further processing or conversion into investment capital (e.g., a car bought by a consumer for personal use).">
-            <strong>Final Product:</strong> Hindi na kailangan pang iproseso muli at gawing kapital sa pamumuhunan (halimbawa: kotseng binili ng konsumer para sa pansariling gamit)[span_80](start_span)[span_80](end_span).
-        </li>
-        <li data-en="<strong>Cassava Cake Example (Table 10.2):</strong> Cassava (PHP 20) &rarr; Flour (+PHP 30 = PHP 50) &rarr; Wholesale Cassava Cake (+PHP 35 = PHP 85) &rarr; Retail Cassava Cake (+PHP 10 = PHP 95 final price). Summing all sales values gives PHP 250 (inflated / double counting error), whereas summing value-added gives <strong>PHP 95</strong> (Gross Value-Added / true final product value).">
-            <strong>Halimbawa ng Cassava Cake (Talahanayan 10.2):</strong> Cassava (PHP 20) &rarr; Arina (+PHP 30 = PHP 50) &rarr; Cassava Cake wholesale (+PHP 35 = PHP 85) &rarr; Cassava Cake retail (+PHP 10 = PHP 95 pinal na halaga). Kung pagsasamahin lahat ng halaga ng benta ay PHP 250 (<em>double counting error</em>), samantalang ang kabuoang value-added ay <strong>PHP 95</strong> (<em>Gross Value-Added</em> / tunay na halaga ng pinal na produkto)[span_81](start_span)[span_81](end_span)[span_82](start_span)[span_82](end_span).
-        </li>
-    </ul>
+        <h3>3. Konsepto ng Value-Added, Intermediate, at Final Products</h3>
+        <ul>
+            <li data-en="<strong>Value-Added and Double Counting Error:</strong> Market value is counted once using <strong>value-added</strong> (value added in production when an existing product is processed into a new one) to avoid <strong>double counting error</strong> (counting a product's value two or more times across production stages).">
+                <strong>Value-Added at Double Counting Error:</strong> Minsan lang binibilang ang halaga sa pamilihan gamit ang <strong>value-added</strong> (halagang naidagdag sa produksiyon kapag pinoproseso ang dating produkto upang maging bagong produkto) upang maiwasan ang <strong>double counting error</strong> (pagkuwenta sa halaga ng produkto nang dalawang beses o higit pa).
+            </li>
+            <li data-en="<strong>Intermediate Product:</strong> Needs further processing or cannot be used as final capital/consumption by the end user yet (e.g., a car bought by a taxi company as investment capital).">
+                <strong>Intermediate Product:</strong> Kinakailangan pang linangin o iproseso muli at hindi pa binibili ng huling konsumer (halimbawa: kotseng binili ng kompanya ng taxi bilang kapital sa pamumuhunan).
+            </li>
+            <li data-en="<strong>Final Product:</strong> No longer needs further processing or conversion into investment capital (e.g., a car bought by a consumer for personal use).">
+                <strong>Final Product:</strong> Hindi na kailangan pang iproseso muli at gawing kapital sa pamumuhunan (halimbawa: kotseng binili ng konsumer para sa pansariling gamit).
+            </li>
+            <li data-en="<strong>Cassava Cake Example (Table 10.2):</strong> Cassava (PHP 20) &rarr; Flour (+PHP 30 = PHP 50) &rarr; Wholesale Cassava Cake (+PHP 35 = PHP 85) &rarr; Retail Cassava Cake (+PHP 10 = PHP 95 final price). Summing all sales values gives PHP 250 (inflated / double counting error), whereas summing value-added gives <strong>PHP 95</strong> (Gross Value-Added / true final product value).">
+                <strong>Halimbawa ng Cassava Cake (Talahanayan 10.2):</strong> Cassava (PHP 20) &rarr; Arina (+PHP 30 = PHP 50) &rarr; Cassava Cake wholesale (+PHP 35 = PHP 85) &rarr; Cassava Cake retail (+PHP 10 = PHP 95 pinal na halaga). Kung pagsasamahin lahat ng halaga ng benta ay PHP 250 (<em>double counting error</em>), samantalang ang kabuoang value-added ay <strong>PHP 95</strong> (<em>Gross Value-Added</em> / tunay na halaga ng pinal na produkto).
+            </li>
+        </ul>
 
-    <h3>4. Mga Bahagi ng Pambansang Produkto (Expenditure Approach)</h3>
-    <ul>
-        <li data-en="<strong>Four Macroeconomic Sectors:</strong> The expenditure/product approach computes spending across four sectors: households, firms/business, government, and the foreign sector.">
-            <strong>Apat na Makroekonomikong Sektor:</strong> Kinokompyut sa <em>expenditure/product approach</em> ang paggastos ng kasambahayan, bahay-kalakal, pamahalaan, at dayuhang sektor[span_83](start_span)[span_83](end_span).
-        </li>
-        <li data-en="<strong>Household Final Consumption Expenditure:</strong> Household spending on final goods; the largest share of GDP and GNI (around 78% of GDP and 70% of GNI from 2022 to Q1 2025 per Diagram 10.4).">
-            <strong>Pinal na Pagkonsumo ng Sambahayan (Household Final Consumption Expenditure):</strong> Pagkonsumo ng mga tahanan sa mga pinal na produkto; pinakamalaking bahagi ng GDP at GNI (halos 78% ng GDP at 70% ng GNI mula 2022 hanggang unang kuwarter ng 2025 ayon sa Pigura 10.4)[span_84](start_span)[span_84](end_span)[span_85](start_span)[span_85](end_span).
-        </li>
-        <li data-en="<strong>Gross Domestic Investment / Gross Capital Formation:</strong> Total annual investment in the country, made up of <em>fixed capital</em> (construction outlays, durable equipment, breeding stocks, orchard development, afforestation) and <em>changes in stocks/inventories</em> (ending minus beginning inventories of finished goods, work-in-progress, and raw materials). Contributes about 14–15% of GDP and GNI from 2022 to Q1 2025.">
-            <strong>Kabuoang Domestikong Pamumuhunan (Gross Domestic Investment / Gross Capital Formation):</strong> Kabuoang pamumuhunan sa bansa sa loob ng isang taon na binubuo ng <em>fixed capital</em> (konstruksiyon, matibay na kagamitan, <em>breeding stocks</em>, <em>orchard development</em>, at <em>afforestation</em>) at <em>changes in stocks</em> (pagkakaiba ng <em>ending</em> at <em>beginning inventories</em> ng <em>finished goods</em>, <em>work-in-progress</em>, at <em>raw materials</em>). May halos 14–15% ambag sa GDP at GNI mula 2022 hanggang unang kuwarter ng 2025[span_86](start_span)[span_86](end_span)[span_87](start_span)[span_87](end_span)[span_88](start_span)[span_88](end_span).
-        </li>
-        <li data-en="<strong>Gross Final Government Consumption Expenditure:</strong> Total spending by all government components on final products within a year; contributes about 12–15% of GDP and GNI from 2022 to Q1 2025.">
-            <strong>Kabuoang Pinal na Pagkonsumo ng Pamahalaan (Gross Final Government Consumption Expenditure):</strong> Kabuoang halagang ginamit ng lahat ng bahagi ng pamahalaan sa pagbili ng mga pinal na produkto sa loob ng isang taon; may halos 12–15% ambag sa GDP at GNI mula 2022 hanggang unang kuwarter ng 2025[span_89](start_span)[span_89](end_span)[span_90](start_span)[span_90](end_span).
-        </li>
-        <li data-en="<strong>Net Export (Balance of Trade):</strong> Total export value minus total import value. Negative when imports exceed exports (often negative for the Philippines), and positive when exports exceed imports.">
-            <strong>Neto ng Export (Net Export = Kabuoang Halaga ng Export &minus; Kabuoang Halaga ng Import):</strong> Balanse ng halaga ng iniluluwas (<em>export</em>) at inaangkat (<em>import</em>), tinatawag ding <em>balance of trade</em>. Negatibo kapag mas maliit ang export kaysa import (madalas negatibo sa Pilipinas), at positibo kapag mas malaki ang export kaysa import[span_91](start_span)[span_91](end_span)[span_92](start_span)[span_92](end_span).
-        </li>
-    </ul>
+        <h3>4. Mga Bahagi ng Pambansang Produkto (Expenditure Approach)</h3>
+        <ul>
+            <li data-en="<strong>Four Macroeconomic Sectors:</strong> The expenditure/product approach computes spending across four sectors: households, firms/business, government, and the foreign sector.">
+                <strong>Apat na Makroekonomikong Sektor:</strong> Kinokompyut sa <em>expenditure/product approach</em> ang paggastos ng kasambahayan, bahay-kalakal, pamahalaan, at dayuhang sektor.
+            </li>
+            <li data-en="<strong>Household Final Consumption Expenditure:</strong> Household spending on final goods; the largest share of GDP and GNI (around 78% of GDP and 70% of GNI from 2022 to Q1 2025 per Diagram 10.4).">
+                <strong>Pinal na Pagkonsumo ng Sambahayan (Household Final Consumption Expenditure):</strong> Pagkonsumo ng mga tahanan sa mga pinal na produkto; pinakamalaking bahagi ng GDP at GNI (halos 78% ng GDP at 70% ng GNI mula 2022 hanggang unang kuwarter ng 2025 ayon sa Pigura 10.4).
+            </li>
+            <li data-en="<strong>Gross Domestic Investment / Gross Capital Formation:</strong> Total annual investment in the country, made up of <em>fixed capital</em> (construction outlays, durable equipment, breeding stocks, orchard development, afforestation) and <em>changes in stocks/inventories</em> (ending minus beginning inventories of finished goods, work-in-progress, and raw materials). Contributes about 14–15% of GDP and GNI from 2022 to Q1 2025.">
+                <strong>Kabuoang Domestikong Pamumuhunan (Gross Domestic Investment / Gross Capital Formation):</strong> Kabuoang pamumuhunan sa bansa sa loob ng isang taon na binubuo ng <em>fixed capital</em> (konstruksiyon, matibay na kagamitan, <em>breeding stocks</em>, <em>orchard development</em>, at <em>afforestation</em>) at <em>changes in stocks</em> (pagkakaiba ng <em>ending</em> at <em>beginning inventories</em> ng <em>finished goods</em>, <em>work-in-progress</em>, at <em>raw materials</em>). May halos 14–15% ambag sa GDP at GNI mula 2022 hanggang unang kuwarter ng 2025.
+            </li>
+            <li data-en="<strong>Gross Final Government Consumption Expenditure:</strong> Total spending by all government components on final products within a year; contributes about 12–15% of GDP and GNI from 2022 to Q1 2025.">
+                <strong>Kabuoang Pinal na Pagkonsumo ng Pamahalaan (Gross Final Government Consumption Expenditure):</strong> Kabuoang halagang ginamit ng lahat ng bahagi ng pamahalaan sa pagbili ng mga pinal na produkto sa loob ng isang taon; may halos 12–15% ambag sa GDP at GNI mula 2022 hanggang unang kuwarter ng 2025.
+            </li>
+            <li data-en="<strong>Net Export (Balance of Trade):</strong> Total export value minus total import value. Negative when imports exceed exports (often negative for the Philippines), and positive when exports exceed imports.">
+                <strong>Neto ng Export (Net Export = Kabuoang Halaga ng Export &minus; Kabuoang Halaga ng Import):</strong> Balanse ng halaga ng iniluluwas (<em>export</em>) at inaangkat (<em>import</em>), tinatawag ding <em>balance of trade</em>. Negatibo kapag mas maliit ang export kaysa import (madalas negatibo sa Pilipinas), at positibo kapag mas malaki ang export kaysa import.
+            </li>
+        </ul>
 
-    <h3>5. Pagkompyut ng GDP at GNI at Tatlong Paraan sa Pagkuwenta ng GNI</h3>
-    <ul>
-        <li data-en="<strong>GDP Formula:</strong> $\\text{GDP} = C + G + I + (X - M)$, where $C$ = household final consumption, $G$ = government final consumption, $I$ = gross domestic investment, and $X - M$ = net export.">
-            <strong>Pormula ng GDP:</strong> $\\text{GDP} = C + G + I + (X - M)$, kung saan ang $C$ ay pinal na pagkonsumo ng sambahayan, $G$ ay pinal na pagkonsumo ng pamahalaan, $I$ ay kabuoang domestikong pamumuhunan, at $X - M$ ay <em>net export</em>[span_93](start_span)[span_93](end_span).
-        </li>
-        <li data-en="<strong>GNI Formula:</strong> $\\text{GNI} = C + G + I + (X - M) + \\text{Net Factor Income from Abroad}$ (also $\\text{GDP} + \\text{Net Primary/Factor Income from Abroad}$). In the textbook's sample (in million PHP): $C = 20,945,342$, $G = 3,780,554$, $I = 5,998,225$, $(X - M) = -4,200,452$ (exports $6,450,358$ minus imports $10,650,810$), giving $\\text{GDP} = 26,523,669$ million PHP (textbook print shows $30,724,121$ where $(X-M)$ is listed as $4,200,452$), plus Net Primary Income from Abroad ($3,425,885$ million PHP) = $34,150,006$ million PHP in the sample.">
-            <strong>Pormula ng GNI:</strong> $\\text{GNI} = C + G + I + (X - M) + \\text{Net Factor Income from Abroad}$ (o $\\text{GDP} + \\text{Net Primary/Factor Income from Abroad}$). Sa halimbawa sa aklat (sa milyong PHP), kasama ang $C = 20,945,342$, $G = 3,780,554$, $I = 5,998,225$, exports na $6,450,358$, imports na $10,650,810$, at Net Primary Income from Abroad na $3,425,885$ (may nakalimbag na $\\text{GDP} = 30,724,121$ at $\\text{GNI} = 34,150,006$ sa halimbawa ng aklat)[span_94](start_span)[span_94](end_span)[span_95](start_span)[span_95](end_span).
-        </li>
-        <li data-en="<strong>1. Production Approach (Pamamaraang Batay sa Produksiyon):</strong> Measures GNI from total goods and services produced in a year by adding Net Factor Income from Abroad (NFIA—difference between income of Filipinos/firms abroad and foreigners in the Philippines) to GDP: $\\text{GNI} = \\text{GDP} + \\text{NFIA}$ (e.g., $\\text{PHP 25 trilyon} + \\text{PHP 2 trilyon} = \\text{PHP 27 trilyon}$).">
-            <strong>1. Pamamaraang Batay sa Produksiyon (Production Approach):</strong> Sinusukat ang GNI mula sa kabuoang halaga ng nalikhang produkto at serbisyo sa pamamagitan ng $\\text{GNI} = \\text{GDP} + \\text{Net Factor Income from Abroad (NFIA)}$ (pagkakaiba ng kita ng mga Pilipino/negosyo sa ibang bansa at kita ng dayuhan sa bansa; halimbawa: $\\text{PHP 25 trilyon} + \\text{PHP 2 trilyon} = \\text{PHP 27 trilyon}$)[span_96](start_span)[span_96](end_span).
-        </li>
-        <li data-en="<strong>2. Income Approach (Pamamaraang Batay sa Kita):</strong> Measures GNI from income of citizens and businesses locally and abroad: $\\text{GNI} = \\text{Sahod} + \\text{Renta} + \\text{Interes} + \\text{Tubo} + \\text{Indirect Taxes} + \\text{Depreciation} + \\text{NFIA}$. Includes indirect taxes (such as VAT or taxes on alcohol and tobacco) and depreciation (loss of value of machinery, buildings, or equipment over time; e.g., $15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = \\text{PHP 26 trilyon}$).">
-            <strong>2. Pamamaraang Batay sa Kita (Income Approach):</strong> Sinusukat ang GNI batay sa kita ng mga mamamayan at negosyo sa loob at labas ng bansa: $\\text{GNI} = \\text{Sahod} + \\text{Renta} + \\text{Interes} + \\text{Tubo} + \\text{Indirect Taxes} + \\text{Depreciation} + \\text{NFIA}$. Kasama ang <em>indirect taxes</em> (gaya ng VAT o buwis sa alak at sigarilyo) at <em>depreciation</em> (pagbaba ng halaga ng makinarya, gusali, o kagamitan sa paglipas ng panahon; halimbawa: $15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = \\text{PHP 26 trilyon}$)[span_97](start_span)[span_97](end_span)[span_98](start_span)[span_98](end_span).
-        </li>
-        <li data-en="<strong>3. Expenditure Approach (Pamamaraang Batay sa Gastusin):</strong> Measures GNI from total spending of households, government, business, and the foreign sector: $\\text{GNI} = C + I + G + (X - M) + \\text{NFIA}$ (e.g., $15 + 5 + 4 + (3 - 2) + 2 = \\text{PHP 27 trilyon}$).">
-            <strong>3. Pamamaraang Batay sa Gastusin (Expenditure Approach):</strong> Sinusukat ang GNI batay sa kabuoang gastusin ng sambahayan, pamahalaan, negosyo, at dayuhang sektor: $\\text{GNI} = C + I + G + (X - M) + \\text{NFIA}$ (halimbawa: $15 + 5 + 4 + (3 - 2) + 2 = \\text{PHP 27 trilyon}$)[span_99](start_span)[span_99](end_span).
-        </li>
-    </ul>
+        <h3>5. Pagkompyut ng GDP at GNI at Tatlong Paraan sa Pagkuwenta ng GNI</h3>
+        <ul>
+            <li data-en="<strong>GDP Formula:</strong> GDP = C + G + I + (X - M), where C = household final consumption, G = government final consumption, I = gross domestic investment, and X - M = net export.">
+                <strong>Pormula ng GDP:</strong> GDP = C + G + I + (X - M), kung saan ang C ay pinal na pagkonsumo ng sambahayan, G ay pinal na pagkonsumo ng pamahalaan, I ay kabuoang domestikong pamumuhunan, at X - M ay <em>net export</em>.
+            </li>
+            <li data-en="<strong>GNI Formula:</strong> GNI = C + G + I + (X - M) + Net Factor Income from Abroad (also GDP + Net Primary/Factor Income from Abroad). In the textbook's sample (in million PHP): C = 20,945,342, G = 3,780,554, I = 5,998,225, (X - M) = -4,200,452 (exports 6,450,358 minus imports 10,650,810), giving GDP = 26,523,669 million PHP (textbook print shows 30,724,121 where (X-M) is listed as 4,200,452), plus Net Primary Income from Abroad (3,425,885 million PHP) = 34,150,006 million PHP in the sample.">
+                <strong>Pormula ng GNI:</strong> GNI = C + G + I + (X - M) + Net Factor Income from Abroad (o GDP + Net Primary/Factor Income from Abroad). Sa halimbawa sa aklat (sa milyong PHP), kasama ang C = 20,945,342, G = 3,780,554, I = 5,998,225, exports na 6,450,358, imports na 10,650,810, at Net Primary Income from Abroad na 3,425,885 (may nakalimbag na GDP = 30,724,121 at GNI = 34,150,006 sa halimbawa ng aklat).
+            </li>
+            <li data-en="<strong>1. Production Approach (Pamamaraang Batay sa Produksiyon):</strong> Measures GNI from total goods and services produced in a year by adding Net Factor Income from Abroad (NFIA—difference between income of Filipinos/firms abroad and foreigners in the Philippines) to GDP: GNI = GDP + NFIA (e.g., PHP 25 trilyon + PHP 2 trilyon = PHP 27 trilyon).">
+                <strong>1. Pamamaraang Batay sa Produksiyon (Production Approach):</strong> Sinusukat ang GNI mula sa kabuoang halaga ng nalikhang produkto at serbisyo sa pamamagitan ng GNI = GDP + Net Factor Income from Abroad (NFIA) (pagkakaiba ng kita ng mga Pilipino/negosyo sa ibang bansa at kita ng dayuhan sa bansa; halimbawa: PHP 25 trilyon + PHP 2 trilyon = PHP 27 trilyon).
+            </li>
+            <li data-en="<strong>2. Income Approach (Pamamaraang Batay sa Kita):</strong> Measures GNI from income of citizens and businesses locally and abroad: GNI = Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA. Includes indirect taxes (such as VAT or taxes on alcohol and tobacco) and depreciation (loss of value of machinery, buildings, or equipment over time; e.g., 15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = PHP 26 trilyon).">
+                <strong>2. Pamamaraang Batay sa Kita (Income Approach):</strong> Sinusukat ang GNI batay sa kita ng mga mamamayan at negosyo sa loob at labas ng bansa: GNI = Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA. Kasama ang <em>indirect taxes</em> (gaya ng VAT o buwis sa alak at sigarilyo) at <em>depreciation</em> (pagbaba ng halaga ng makinarya, gusali, o kagamitan sa paglipas ng panahon; halimbawa: 15 + 3 + 2 + 4 + 1 + 0.5 + 0.5 = PHP 26 trilyon).
+            </li>
+            <li data-en="<strong>3. Expenditure Approach (Pamamaraang Batay sa Gastusin):</strong> Measures GNI from total spending of households, government, business, and the foreign sector: GNI = C + I + G + (X - M) + NFIA (e.g., 15 + 5 + 4 + (3 - 2) + 2 = PHP 27 trilyon).">
+                <strong>3. Pamamaraang Batay sa Gastusin (Expenditure Approach):</strong> Sinusukat ang GNI batay sa kabuoang gastusin ng sambahayan, pamahalaan, negosyo, at dayuhang sektor: GNI = C + I + G + (X - M) + NFIA (halimbawa: 15 + 5 + 4 + (3 - 2) + 2 = PHP 27 trilyon).
+            </li>
+        </ul>
 
-    <h3>6. Kahulugan, Pagkakaiba, Kahalagahan, Limitasyon, at HDI</h3>
-    <ul>
-        <li data-en="<strong>GDP vs. GNI:</strong> <strong>GDP</strong> is the total value of all final goods produced within a country's territory in one year (largest <em>product account</em>; includes exports, excludes imports). <strong>GNI</strong> (formerly Gross National Product) is the total income of a country's citizens inside and outside its territory in one year (largest <em>income account</em>).">
-            <strong>GDP vs. GNI:</strong> Ang <strong>GDP</strong> ay ang kabuoang halaga ng lahat ng pinal na produkto na ginawa sa loob ng teritoryo ng bansa sa loob ng isang taon (pinakamalaking <em>product account</em>; kasama ang <em>export</em>, hindi kasama ang <em>import</em>). Ang <strong>GNI</strong> (dating <em>Gross National Product</em>) ay ang kabuoang kita ng mga mamamayan sa loob at labas ng bansa sa loob ng isang taon (pinakamalaking <em>income account</em>)[span_100](start_span)[span_100](end_span).
-        </li>
-        <li data-en="<strong>Importance of GDP and GNI:</strong> Used by government to plan economic programs/projects, by investors for business decisions, and by citizens to see if the economy is growing or slowing down.">
-            <strong>Kahalagahan ng GDP at GNI:</strong> Ginagamit ng pamahalaan sa pagbalangkas ng programa at proyekto, ng namumuhunan sa desisyon sa negosyo, at ng mamamayan upang malaman kung umaangat o bumabagal ang ekonomiya[span_101](start_span)[span_101](end_span).
-        </li>
-        <li data-en="<strong>Limitations of National Accounts (6 Items):</strong> Excludes (1) unpaid volunteer work (e.g., Gawad Kalinga, Habitat for Humanity Philippines, Caritas Philippines), (2) time spent managing/repairing one's own home, (3) informal/black market transactions (e.g., sidewalk vending, <em>paglalako ng taho</em>), (4) second-hand transactions, (5) externalities (effects on uninvolved parties, such as traffic from construction), and (6) effects of consumption on health, behavior, or other life dimensions.">
-            <strong>Mga Limitasyon ng National Accounts (6 na Bagay):</strong> Hindi isinasama sa pagkompyut ng GDP at GNI ang: (1) positibong kontribusyon ng boluntaryong manggagawa (tulad ng Gawad Kalinga, Habitat for Humanity Philippines, at Caritas Philippines), (2) oras sa pamamahala at pagpapaayos ng sariling tahanan, (3) transaksiyon sa impormal o <em>black market</em> (gaya ng pagtitinda sa bangketa at paglalako ng taho), (4) pagbebenta ng pinaglumaang gamit (<em>second-hand transactions</em>), (5) <em>externalities</em> o epekto sa mga walang kinalaman (gaya ng trapik mula sa konstruksiyon), at (6) epekto ng pagkonsumo sa kalusugan, asal, at iba pang dimensiyon ng buhay[span_102](start_span)[span_102](end_span).
-        </li>
-        <li data-en="<strong>Continued Relevance:</strong> Despite limitations, economists, governments, and large businesses still rely on national accounts because no more effective replacement exists yet.">
-            <strong>Patuloy na Kabuluhan:</strong> Kahit may mga limitasyon, ginagamit pa rin ng mga ekonomista, pamahalaan, at malalaking negosyo ang <em>national accounts</em> dahil wala pang mas epektibong kapalit nito[span_103](start_span)[span_103](end_span).
-        </li>
-        <li data-en="<strong>Human Development Index (HDI):</strong> An alternative measure promoted by the United Nations covering broader dimensions of human life beyond GDP/GNI, including healthy living and knowledge. Per the UNDP 2025 Human Development Report, the Philippines scored <strong>0.720</strong> (ranked <strong>117th</strong> out of 193 countries, in the <em>&ldquo;high human development&rdquo;</em> category, though below the East Asia and the Pacific average of <strong>0.775</strong>).">
-            <strong>Ang Human Development Index (HDI):</strong> Alternatibong panukat na itinataguyod ng United Nations na sumasaklaw sa mas malawak na dimensiyon ng buhay ng tao kaysa GDP o GNI, kabilang ang malusog na pamumuhay at kaalaman. Ayon sa UNDP 2025 Human Development Report, may iskor na <strong>0.720</strong> ang Pilipinas at nasa ika-<strong>117</strong> puwesto sa 193 bansa (kabilang sa kategoryang <em>&ldquo;high human development&rdquo;</em>, ngunit mas mababa kaysa sa average ng East Asia and the Pacific na <strong>0.775</strong>)[span_104](start_span)[span_104](end_span).
-        </li>
-    </ul>
+        <h3>6. Kahulugan, Pagkakaiba, Kahalagahan, Limitasyon, at HDI</h3>
+        <ul>
+            <li data-en="<strong>GDP vs. GNI:</strong> <strong>GDP</strong> is the total value of all final goods produced within a country's territory in one year (largest <em>product account</em>; includes exports, excludes imports). <strong>GNI</strong> (formerly Gross National Product) is the total income of a country's citizens inside and outside its territory in one year (largest <em>income account</em>).">
+                <strong>GDP vs. GNI:</strong> Ang <strong>GDP</strong> ay ang kabuoang halaga ng lahat ng pinal na produkto na ginawa sa loob ng teritoryo ng bansa sa loob ng isang taon (pinakamalaking <em>product account</em>; kasama ang <em>export</em>, hindi kasama ang <em>import</em>). Ang <strong>GNI</strong> (dating <em>Gross National Product</em>) ay ang kabuoang kita ng mga mamamayan sa loob at labas ng bansa sa loob ng isang taon (pinakamalaking <em>income account</em>).
+            </li>
+            <li data-en="<strong>Importance of GDP and GNI:</strong> Used by government to plan economic programs/projects, by investors for business decisions, and by citizens to see if the economy is growing or slowing down.">
+                <strong>Kahalagahan ng GDP at GNI:</strong> Ginagamit ng pamahalaan sa pagbalangkas ng programa at proyekto, ng namumuhunan sa desisyon sa negosyo, at ng mamamayan upang malaman kung umaangat o bumabagal ang ekonomiya.
+            </li>
+            <li data-en="<strong>Limitations of National Accounts (6 Items):</strong> Excludes (1) unpaid volunteer work (e.g., Gawad Kalinga, Habitat for Humanity Philippines, Caritas Philippines), (2) time spent managing/repairing one's own home, (3) informal/black market transactions (e.g., sidewalk vending, <em>paglalako ng taho</em>), (4) second-hand transactions, (5) externalities (effects on uninvolved parties, such as traffic from construction), and (6) effects of consumption on health, behavior, or other life dimensions.">
+                <strong>Mga Limitasyon ng National Accounts (6 na Bagay):</strong> Hindi isinasama sa pagkompyut ng GDP at GNI ang: (1) positibong kontribusyon ng boluntaryong manggagawa (tulad ng Gawad Kalinga, Habitat for Humanity Philippines, at Caritas Philippines), (2) oras sa pamamahala at pagpapaayos ng sariling tahanan, (3) transaksiyon sa impormal o <em>black market</em> (gaya ng pagtitinda sa bangketa at paglalako ng taho), (4) pagbebenta ng pinaglumaang gamit (<em>second-hand transactions</em>), (5) <em>externalities</em> o epekto sa mga walang kinalaman (gaya ng trapik mula sa konstruksiyon), at (6) epekto ng pagkonsumo sa kalusugan, asal, at iba pang dimensiyon ng buhay.
+            </li>
+            <li data-en="<strong>Continued Relevance:</strong> Despite limitations, economists, governments, and large businesses still rely on national accounts because no more effective replacement exists yet.">
+                <strong>Patuloy na Kabuluhan:</strong> Kahit may mga limitasyon, ginagamit pa rin ng mga ekonomista, pamahalaan, at malalaking negosyo ang <em>national accounts</em> dahil wala pang mas epektibong kapalit nito.
+            </li>
+            <li data-en="<strong>Human Development Index (HDI):</strong> An alternative measure promoted by the United Nations covering broader dimensions of human life beyond GDP/GNI, including healthy living and knowledge. Per the UNDP 2025 Human Development Report, the Philippines scored <strong>0.720</strong> (ranked <strong>117th</strong> out of 193 countries, in the <em>&ldquo;high human development&rdquo;</em> category, though below the East Asia and the Pacific average of <strong>0.775</strong>).">
+                <strong>Ang Human Development Index (HDI):</strong> Alternatibong panukat na itinataguyod ng United Nations na sumasaklaw sa mas malawak na dimensiyon ng buhay ng tao kaysa GDP o GNI, kabilang ang malusog na pamumuhay at kaalaman. Ayon sa UNDP 2025 Human Development Report, may iskor na <strong>0.720</strong> ang Pilipinas at nasa ika-<strong>117</strong> puwesto sa 193 bansa (kabilang sa kategoryang <em>&ldquo;high human development&rdquo;</em>, ngunit mas mababa kaysa sa average ng East Asia and the Pacific na <strong>0.775</strong>).
+            </li>
+        </ul>
 
-    <blockquote data-en="<strong>Summary:</strong> Economic growth is measured through national income and product accounting—primarily GDP (output within the country's territory) and GNI (income of citizens at home and abroad). Despite limitations such as volunteer work and informal markets, they remain key guides for policy and economic decisions.">
-        <strong>Pagbubuod:</strong> Sinusukat ang paglago ng ekonomiya sa pamamagitan ng <em>national income</em> at <em>product accounting</em>—pangunahin ang GDP (produksiyon sa loob ng bansa) at GNI (kita ng mamamayan sa loob at labas ng bansa). Sa kabila ng mga limitasyon gaya ng boluntaryong paggawa at impormal na pamilihan, nananatili itong mahalagang gabay sa polisiya at desisyong pangkabuhayan[span_105](start_span)[span_105](end_span).
-    </blockquote>
+        <blockquote data-en="<strong>Summary:</strong> Economic growth is measured through national income and product accounting—primarily GDP (output within the country's territory) and GNI (income of citizens at home and abroad). Despite limitations such as volunteer work and informal markets, they remain key guides for policy and economic decisions.">
+            <strong>Pagbubuod:</strong> Sinusukat ang paglago ng ekonomiya sa pamamagitan ng <em>national income</em> at <em>product accounting</em>—pangunahin ang GDP (produksiyon sa loob ng bansa) at GNI (kita ng mamamayan sa loob at labas ng bansa). Sa kabila ng mga limitasyon gaya ng boluntaryong paggawa at impormal na pamilihan, nananatili itong mahalagang gabay sa polisiya at desisyong pangkabuhayan.
+        </blockquote>
+    </section>
 
     <!-- KABANATA 11 -->
-    <h2>Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya</h2>
+    <section id="lesson3" class="lesson-panel" aria-label="Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya">
+        <h2>Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya</h2>
 
-    <h3>1. Pangunahing Suliraning Pang-Ekonomiya ng Pilipinas at Kahulugan ng Unemployment</h3>
-    <ul>
-        <li data-en="<strong>Economic Concerns &amp; Problems (Pulse Asia Sept 2021 &amp; PSA):</strong> Per a Pulse Asia survey in September 2021, Filipinos' top three economic concerns were inflation, lack of wages and jobs, and poverty. Per the Philippine Statistics Authority (PSA), economic problems include: (1) curbing inflation (41% top priority), (2) raising workers' wages (40%), (3) reducing poverty (29%), (4) creating more jobs (25%), (5) rising policy rates (higher borrowing costs, possible weaker investment, and challenges for small businesses), (6) unemployment and lack of good infrastructure, and (7) risk of economic slowdown (<em>economic downturn</em> and poverty as key threats per the World Economic Forum).">
-            <strong>Mga Suliraning Pang-Ekonomiya (Pulse Asia Setyembre 2021 at PSA):</strong> Ayon sa sarbey ng Pulse Asia noong Setyembre 2021, ang tatlong pangunahing alalahaning pang-ekonomiya ng mga Pilipino ay ang implasyon, kakulangan sa sahod at trabaho, at kahirapan. Ayon sa Philippine Statistics Authority (PSA), kabilang dito ang: (1) pagpigil sa implasyon (41% pangunahing priyoridad), (2) pagtaas ng sahod ng manggagawa (40%), (3) pagbawas sa kahirapan (29%), (4) paglikha ng mas maraming trabaho (25%), (5) pagtaas ng <em>policy rates</em> (mas mataas na gastos sa paghiram, posibleng paghina ng pamumuhunan, at dagdag na hamon sa maliliit na negosyo), (6) kawalan ng trabaho at kakulangan sa maayos na impraestruktura, at (7) panganib ng pagbagal ng ekonomiya (<em>economic downturn</em> at kahirapan ayon sa <em>World Economic Forum</em>)[span_106](start_span)[span_106](end_span).
-        </li>
-        <li data-en="<strong>Meaning of Unemployment:</strong> A situation where people who are capable and willing to work lack opportunities to find suitable employment—meaning more jobseekers than available jobs—resulting in lower living standards, higher poverty, and social problems.">
-            <strong>Kahulugan ng Kawalan ng Trabaho (Unemployment):</strong> Sitwasyon kung saan ang mga taong may kakayahan at kagustuhang magtrabaho ay walang oportunidad na makahanap ng angkop na trabaho—mas marami ang naghahanap ng trabaho kaysa sa mapapasukang trabaho—na nagreresulta sa pagbaba ng antas ng pamumuhay, mas mataas na antas ng kahirapan, at paglala ng mga suliraning panlipunan[span_107](start_span)[span_107](end_span).
-        </li>
-        <li data-en="<strong>Economic Cycle (Diagram 11.1) &amp; Pandemic Unemployment Rate:</strong> <em>Recession</em> is when the economy slides from prosperity (<em>economic boom/prosperity</em>) toward the <em>trough</em> (lowest point, also called <em>depression</em>). Per PSA, unemployment in the Philippines rose to <strong>10.3%</strong> in the first year of the pandemic (2020) from <strong>5.1%</strong> in 2019.">
-            <strong>Paikot na Daloy ng Ekonomiya (Pigura 11.1) at Antas noong Pandemya:</strong> Ang <em>recession</em> ay bahagi ng paikot na daloy kung saan dumausdos ang ekonomiya mula sa kasaganaan (<em>economic boom/prosperity</em>) bago humantong sa <em>trough</em> (pinakamababang estado ng ekonomiya, tinatawag ding <em>depression</em>). Ayon sa PSA, umakyat sa <strong>10.3%</strong> ang kawalan ng trabaho sa Pilipinas noong 2020 mula sa <strong>5.1%</strong> noong 2019.
-        </li>
-    </ul>
+        <h3>1. Pangunahing Suliraning Pang-Ekonomiya ng Pilipinas at Kahulugan ng Unemployment</h3>
+        <ul>
+            <li data-en="<strong>Economic Concerns &amp; Problems (Pulse Asia Sept 2021 &amp; PSA):</strong> Per a Pulse Asia survey in September 2021, Filipinos' top three economic concerns were inflation, lack of wages and jobs, and poverty. Per the Philippine Statistics Authority (PSA), economic problems include: (1) curbing inflation (41% top priority), (2) raising workers' wages (40%), (3) reducing poverty (29%), (4) creating more jobs (25%), (5) rising policy rates (higher borrowing costs, possible weaker investment, and challenges for small businesses), (6) unemployment and lack of good infrastructure, and (7) risk of economic slowdown (<em>economic downturn</em> and poverty as key threats per the World Economic Forum).">
+                <strong>Mga Suliraning Pang-Ekonomiya (Pulse Asia Setyembre 2021 at PSA):</strong> Ayon sa sarbey ng Pulse Asia noong Setyembre 2021, ang tatlong pangunahing alalahaning pang-ekonomiya ng mga Pilipino ay ang implasyon, kakulangan sa sahod at trabaho, at kahirapan. Ayon sa Philippine Statistics Authority (PSA), kabilang dito ang: (1) pagpigil sa implasyon (41% pangunahing priyoridad), (2) pagtaas ng sahod ng manggagawa (40%), (3) pagbawas sa kahirapan (29%), (4) paglikha ng mas maraming trabaho (25%), (5) pagtaas ng <em>policy rates</em> (mas mataas na gastos sa paghiram, posibleng paghina ng pamumuhunan, at dagdag na hamon sa maliliit na negosyo), (6) kawalan ng trabaho at kakulangan sa maayos na impraestruktura, at (7) panganib ng pagbagal ng ekonomiya (<em>economic downturn</em> at kahirapan ayon sa <em>World Economic Forum</em>).
+            </li>
+            <li data-en="<strong>Meaning of Unemployment:</strong> A situation where people who are capable and willing to work lack opportunities to find suitable employment—meaning more jobseekers than available jobs—resulting in lower living standards, higher poverty, and social problems.">
+                <strong>Kahulugan ng Kawalan ng Trabaho (Unemployment):</strong> Sitwasyon kung saan ang mga taong may kakayahan at kagustuhang magtrabaho ay walang oportunidad na makahanap ng angkop na trabaho—mas marami ang naghahanap ng trabaho kaysa sa mapapasukang trabaho—na nagreresulta sa pagbaba ng antas ng pamumuhay, mas mataas na antas ng kahirapan, at paglala ng mga suliraning panlipunan.
+            </li>
+            <li data-en="<strong>Economic Cycle (Diagram 11.1) &amp; Pandemic Unemployment Rate:</strong> <em>Recession</em> is when the economy slides from prosperity (<em>economic boom/prosperity</em>) toward the <em>trough</em> (lowest point, also called <em>depression</em>). Per PSA, unemployment in the Philippines rose to <strong>10.3%</strong> in the first year of the pandemic (2020) from <strong>5.1%</strong> in 2019.">
+                <strong>Paikot na Daloy ng Ekonomiya (Pigura 11.1) at Antas noong Pandemya:</strong> Ang <em>recession</em> ay bahagi ng paikot na daloy kung saan dumausdos ang ekonomiya mula sa kasaganaan (<em>economic boom/prosperity</em>) bago humantong sa <em>trough</em> (pinakamababang estado ng ekonomiya, tinatawag ding <em>depression</em>). Ayon sa PSA, umakyat sa <strong>10.3%</strong> ang kawalan ng trabaho sa Pilipinas noong 2020 mula sa <strong>5.1%</strong> noong 2019.
+            </li>
+        </ul>
 
-    <h3>2. Mga Uri ng Kawalan ng Trabaho</h3>
-    <ul>
-        <li data-en="<strong>Cyclical Unemployment:</strong> Caused by <em>recession</em> or economic downturn—defined as two consecutive quarters (six consecutive months) of negative economic growth based on GDP and GNI, leading to business losses and layoffs (such as during the COVID-19 pandemic).">
-            <strong>Cyclical Unemployment:</strong> Dulot ng <em>recession</em> o pagbaba ng ekonomiya—dalawang magkasunod na <em>quarter</em> o anim na magkakasunod na buwan ng negatibong paglago ng ekonomiya batay sa GDP at GNI, na nagdudulot ng pagkalugi ng negosyo at pagtanggal sa trabaho (gaya noong kasagsagan ng COVID-19 pandemic)[span_108](start_span)[span_108](end_span).
-        </li>
-        <li data-en="<strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Caused by seasonal or occasion-based shifts in activity—such as mango pickers during the rainy season (since mangoes fruit from dry season through summer) or <em>parol</em> makers after Christmas. Temporary until the season returns. Per PSA, jobless Filipinos rose from <strong>1.6 million</strong> (<strong>3.6%</strong>) in December 2023 to <strong>2.15 million</strong> (<strong>4.5%</strong>) in January 2024.">
-            <strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Bunga ng pagbabago ng panahon at okasyon—halimbawa ang mga tagapitas ng mangga tuwing tag-ulan (dahil namumunga ang mangga tuwing tagtuyot hanggang tag-init) at gumagawa ng parol pagkatapos ng Kapaskuhan. Pansamantala lamang at bumabalik pagbalik ng panahon ng paggawa. Ayon sa PSA, mula <strong>1.6 milyon</strong> (<strong>3.6%</strong>) noong Disyembre 2023, umabot sa <strong>2.15 milyon</strong> (<strong>4.5%</strong>) ang walang trabaho noong Enero 2024[span_109](start_span)[span_109](end_span).
-        </li>
-        <li data-en="<strong>Structural Unemployment:</strong> Occurs when there is a change in the production and distribution system in industries and markets—such as widespread RFID use at SLEX and NLEX toll gates during the COVID-19 pandemic, displacing toll cashiers. Addressed through skills-matched job placement and retraining.">
-            <strong>Structural Unemployment:</strong> Nangyayari kapag may pagbabago sa sistema ng produksiyon at distribusyon ng produkto sa industriya at pamilihan—halimbawa ang malawakang paggamit ng RFID sa <em>toll gates</em> ng SLEX at NLEX noong COVID-19 pandemic na nagpatanggal sa maraming <em>cashiers</em>. Tinutugunan sa pamamagitan ng pagbibigay ng trabaho ayon sa kakayahan at muling pagsasanay[span_110](start_span)[span_110](end_span).
-        </li>
-        <li data-en="<strong>Institutional Unemployment:</strong> Caused by institutional policy changes in employment—often by government to speed up public service delivery at lower cost—such as requiring Civil Service Examination (CSE) eligibility for government roles or abolishing duplicate agencies (e.g., U.S. government layoffs following the creation of the Department of Government Efficiency / DOGE under President Donald Trump).">
-            <strong>Institutional Unemployment:</strong> Sanhi ng patakarang nagbabago sa sistema ng pag-eempleo—kadalasang ginagawa ng pamahalaan upang mapabilis ang pamamahagi ng pampublikong produkto at paglilingkod sa pinakamatipid na paraan—gaya ng pag-aatas na pumasa sa <em>Civil Service Examination (CSE)</em> para makapagtrabaho sa pamahalaan o pagbuwag sa ahensiyang may duplikasyon ng tungkulin (halimbawa: pagtanggal sa maraming kawani sa pamahalaan ng Estados Unidos matapos buuin ni Pangulong Donald Trump ang <em>Department of Government Efficiency / DOGE</em>)[span_111](start_span)[span_111](end_span)[span_112](start_span)[span_112](end_span).
-        </li>
-        <li data-en="<strong>Frictional Unemployment:</strong> Temporary and not harmful to the economy; refers to workers frequently switching jobs to seek better opportunities, higher pay, or career advancement, and signals a high employment rate.">
-            <strong>Frictional Unemployment:</strong> Pansamantala lamang at hindi nakasasama sa ekonomiya; tumutukoy sa madalas na paglipat ng trabaho ng mga manggagawa upang maghanap ng mas magandang mapapasukan, mas malaking suweldo, o pag-angat sa propesyon, at palatandaan ng mataas na antas ng empleo (<em>employment rate</em>)[span_113](start_span)[span_113](end_span).
-        </li>
-    </ul>
+        <h3>2. Mga Uri ng Kawalan ng Trabaho</h3>
+        <ul>
+            <li data-en="<strong>Cyclical Unemployment:</strong> Caused by <em>recession</em> or economic downturn—defined as two consecutive quarters (six consecutive months) of negative economic growth based on GDP and GNI, leading to business losses and layoffs (such as during the COVID-19 pandemic).">
+                <strong>Cyclical Unemployment:</strong> Dulot ng <em>recession</em> o pagbaba ng ekonomiya—dalawang magkasunod na <em>quarter</em> o anim na magkakasunod na buwan ng negatibong paglago ng ekonomiya batay sa GDP at GNI, na nagdudulot ng pagkalugi ng negosyo at pagtanggal sa trabaho (gaya noong kasagsagan ng COVID-19 pandemic).
+            </li>
+            <li data-en="<strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Caused by seasonal or occasion-based shifts in activity—such as mango pickers during the rainy season (since mangoes fruit from dry season through summer) or <em>parol</em> makers after Christmas. Temporary until the season returns. Per PSA, jobless Filipinos rose from <strong>1.6 million</strong> (<strong>3.6%</strong>) in December 2023 to <strong>2.15 million</strong> (<strong>4.5%</strong>) in January 2024.">
+                <strong>Seasonal Unemployment (Pana-panahong Kawalan ng Trabaho):</strong> Bunga ng pagbabago ng panahon at okasyon—halimbawa ang mga tagapitas ng mangga tuwing tag-ulan (dahil namumunga ang mangga tuwing tagtuyot hanggang tag-init) at gumagawa ng parol pagkatapos ng Kapaskuhan. Pansamantala lamang at bumabalik pagbalik ng panahon ng paggawa. Ayon sa PSA, mula <strong>1.6 milyon</strong> (<strong>3.6%</strong>) noong Disyembre 2023, umabot sa <strong>2.15 milyon</strong> (<strong>4.5%</strong>) ang walang trabaho noong Enero 2024.
+            </li>
+            <li data-en="<strong>Structural Unemployment:</strong> Occurs when there is a change in the production and distribution system in industries and markets—such as widespread RFID use at SLEX and NLEX toll gates during the COVID-19 pandemic, displacing toll cashiers. Addressed through skills-matched job placement and retraining.">
+                <strong>Structural Unemployment:</strong> Nangyayari kapag may pagbabago sa sistema ng produksiyon at distribusyon ng produkto sa industriya at pamilihan—halimbawa ang malawakang paggamit ng RFID sa <em>toll gates</em> ng SLEX at NLEX noong COVID-19 pandemic na nagpatanggal sa maraming <em>cashiers</em>. Tinutugunan sa pamamagitan ng pagbibigay ng trabaho ayon sa kakayahan at muling pagsasanay.
+            </li>
+            <li data-en="<strong>Institutional Unemployment:</strong> Caused by institutional policy changes in employment—often by government to speed up public service delivery at lower cost—such as requiring Civil Service Examination (CSE) eligibility for government roles or abolishing duplicate agencies (e.g., U.S. government layoffs following the creation of the Department of Government Efficiency / DOGE under President Donald Trump).">
+                <strong>Institutional Unemployment:</strong> Sanhi ng patakarang nagbabago sa sistema ng pag-eempleo—kadalasang ginagawa ng pamahalaan upang mapabilis ang pamamahagi ng pampublikong produkto at paglilingkod sa pinakamatipid na paraan—gaya ng pag-aatas na pumasa sa <em>Civil Service Examination (CSE)</em> para makapagtrabaho sa pamahalaan o pagbuwag sa ahensiyang may duplikasyon ng tungkulin (halimbawa: pagtanggal sa maraming kawani sa pamahalaan ng Estados Unidos matapos buuin ni Pangulong Donald Trump ang <em>Department of Government Efficiency / DOGE</em>).
+            </li>
+            <li data-en="<strong>Frictional Unemployment:</strong> Temporary and not harmful to the economy; refers to workers frequently switching jobs to seek better opportunities, higher pay, or career advancement, and signals a high employment rate.">
+                <strong>Frictional Unemployment:</strong> Pansamantala lamang at hindi nakasasama sa ekonomiya; tumutukoy sa madalas na paglipat ng trabaho ng mga manggagawa upang maghanap ng mas magandang mapapasukan, mas malaking suweldo, o pag-angat sa propesyon, at palatandaan ng mataas na antas ng empleo (<em>employment rate</em>).
+            </li>
+        </ul>
 
-    <h3>3. Epekto ng Kawalan ng Trabaho at Mga Programa Kontra Kawalan ng Trabaho</h3>
-    <ul>
-        <li data-en="<strong>1. Rising Poverty &amp; Hunger:</strong> Pandemic joblessness pushed poverty incidence in the Philippines to <strong>18.1%</strong> in 2021 from <strong>16.7%</strong> in 2018, while the hunger rate rose to <strong>20.2%</strong> in 2024 from <strong>10.7%</strong> in 2023 per PSA.">
-            <strong>1. Pag-angat ng Kahirapan at Kagutuman:</strong> Dahil sa pagsipa ng kawalan ng trabaho noong pandemya, umakyat ang <em>poverty incidence</em> sa Pilipinas sa <strong>18.1%</strong> noong 2021 mula sa <strong>16.7%</strong> noong 2018, at umangat din ang <em>hunger rate</em> sa <strong>20.2%</strong> noong 2024 mula sa <strong>10.7%</strong> noong 2023 ayon sa PSA[span_114](start_span)[span_114](end_span).
-        </li>
-        <li data-en="<strong>2. Lack of Income for Basic Needs:</strong> Loss of jobs means loss of income and a family's ability to buy food and medicine, directly affecting people's health.">
-            <strong>2. Kakulangan sa Kita para sa Pangunahing Pangangailangan:</strong> Ang kawalan ng trabaho ay kawalan ng kita at kapasidad ng pamilya na makabili ng pagkain at magpagamot, na may tuwirang epekto sa kalusugan[span_115](start_span)[span_115](end_span).
-        </li>
-        <li data-en="<strong>3. Spread of Informal Work:</strong> Without legal employment opportunities, people are forced to find alternative income sources to meet needs and wants.">
-            <strong>3. Paglaganap ng Impormal na Trabaho:</strong> Dahil sa kawalan ng legal na mapapasukan, napipilitan ang mga tao na maghanap ng ibang paraan para may mapagkakitaan at matugunan ang pangangailangan at kagustuhan[span_116](start_span)[span_116](end_span).
-        </li>
-        <li data-en="<strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962):</strong> Signed by President Ferdinand R. Marcos Jr. in September 2023; led by the Department of Economy, Planning and Development (formerly NEDA), DOLE, and DTI under the Philippine Development Plan 2023–2028 and Ambisyon Natin 2040. Targets include: (1) raising Labor Force Participation Rate (LFPR) to <strong>68.2%</strong> in 2034 from <strong>64.4%</strong> in 2024, (2) raising women's LFPR to <strong>54%</strong> in 2028 from <strong>53.8%</strong> in 2024, (3) lowering <em>underemployment</em> to <strong>9%</strong> in 2034 from <strong>13.3%</strong>, and (4) raising total labor productivity to <strong>6.8%</strong> in 2034 from <strong>4.5%</strong> in 2024, including plans to use technologies such as artificial intelligence (AI).">
-            <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (Batas Republika Blg. 11962):</strong> Nilagdaan ni Pangulong Ferdinand R. Marcos Jr. noong Setyembre 2023; pinangungunahan ng <em>Department of Economy, Planning and Development</em> (dating NEDA), DOLE, at DTI alinsunod sa <em>Philippine Development Plan 2023–2028</em> at <em>Ambisyon Natin 2040</em>. Layuning makamit ang: (1) pagtaas ng <em>Labor Force Participation Rate (LFPR)</em> sa <strong>68.2%</strong> sa 2034 mula sa <strong>64.4%</strong> noong 2024, (2) pagtaas ng LFPR ng kababaihan sa <strong>54%</strong> sa 2028 mula sa <strong>53.8%</strong> noong 2024, (3) pagbawas sa <em>underemployment</em> sa <strong>9%</strong> sa 2034 mula sa <strong>13.3%</strong>, at (4) pagtaas ng kabuoang produktibidad ng paggawa sa <strong>6.8%</strong> sa 2034 mula sa <strong>4.5%</strong> noong 2024, kabilang ang paggamit ng mga bagong teknolohiya gaya ng <em>artificial intelligence (AI)</em>[span_117](start_span)[span_117](end_span).
-        </li>
-        <li data-en="<strong>TUPAD (DOLE):</strong> <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> provides temporary employment to displaced/disadvantaged workers in the Philippines under the Department of Labor and Employment (DOLE).">
-            <strong>TUPAD (DOLE):</strong> Ang <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> ay nagbibigay ng pansamantalang trabaho sa mga nawalan ng trabaho sa Pilipinas at pinangungunahan ng <em>Department of Labor and Employment (DOLE)</em>[span_118](start_span)[span_118](end_span).
-        </li>
-    </ul>
+        <h3>3. Epekto ng Kawalan ng Trabaho at Mga Programa Kontra Kawalan ng Trabaho</h3>
+        <ul>
+            <li data-en="<strong>1. Rising Poverty &amp; Hunger:</strong> Pandemic joblessness pushed poverty incidence in the Philippines to <strong>18.1%</strong> in 2021 from <strong>16.7%</strong> in 2018, while the hunger rate rose to <strong>20.2%</strong> in 2024 from <strong>10.7%</strong> in 2023 per PSA.">
+                <strong>1. Pag-angat ng Kahirapan at Kagutuman:</strong> Dahil sa pagsipa ng kawalan ng trabaho noong pandemya, umakyat ang <em>poverty incidence</em> sa Pilipinas sa <strong>18.1%</strong> noong 2021 mula sa <strong>16.7%</strong> noong 2018, at umangat din ang <em>hunger rate</em> sa <strong>20.2%</strong> noong 2024 mula sa <strong>10.7%</strong> noong 2023 ayon sa PSA.
+            </li>
+            <li data-en="<strong>2. Lack of Income for Basic Needs:</strong> Loss of jobs means loss of income and a family's ability to buy food and medicine, directly affecting people's health.">
+                <strong>2. Kakulangan sa Kita para sa Pangunahing Pangangailangan:</strong> Ang kawalan ng trabaho ay kawalan ng kita at kapasidad ng pamilya na makabili ng pagkain at magpagamot, na may tuwirang epekto sa kalusugan.
+            </li>
+            <li data-en="<strong>3. Spread of Informal Work:</strong> Without legal employment opportunities, people are forced to find alternative income sources to meet needs and wants.">
+                <strong>3. Paglaganap ng Impormal na Trabaho:</strong> Dahil sa kawalan ng legal na mapapasukan, napipilitan ang mga tao na maghanap ng ibang paraan para may mapagkakitaan at matugunan ang pangangailangan at kagustuhan.
+            </li>
+            <li data-en="<strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962):</strong> Signed by President Ferdinand R. Marcos Jr. in September 2023; led by the Department of Economy, Planning and Development (formerly NEDA), DOLE, and DTI under the Philippine Development Plan 2023–2028 and Ambisyon Natin 2040. Targets include: (1) raising Labor Force Participation Rate (LFPR) to <strong>68.2%</strong> in 2034 from <strong>64.4%</strong> in 2024, (2) raising women's LFPR to <strong>54%</strong> in 2028 from <strong>53.8%</strong> in 2024, (3) lowering <em>underemployment</em> to <strong>9%</strong> in 2034 from <strong>13.3%</strong>, and (4) raising total labor productivity to <strong>6.8%</strong> in 2034 from <strong>4.5%</strong> in 2024, including plans to use technologies such as artificial intelligence (AI).">
+                <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (Batas Republika Blg. 11962):</strong> Nilagdaan ni Pangulong Ferdinand R. Marcos Jr. noong Setyembre 2023; pinangungunahan ng <em>Department of Economy, Planning and Development</em> (dating NEDA), DOLE, at DTI alinsunod sa <em>Philippine Development Plan 2023–2028</em> at <em>Ambisyon Natin 2040</em>. Layuning makamit ang: (1) pagtaas ng <em>Labor Force Participation Rate (LFPR)</em> sa <strong>68.2%</strong> sa 2034 mula sa <strong>64.4%</strong> noong 2024, (2) pagtaas ng LFPR ng kababaihan sa <strong>54%</strong> sa 2028 mula sa <strong>53.8%</strong> noong 2024, (3) pagbawas sa <em>underemployment</em> sa <strong>9%</strong> sa 2034 mula sa <strong>13.3%</strong>, at (4) pagtaas ng kabuoang produktibidad ng paggawa sa <strong>6.8%</strong> sa 2034 mula sa <strong>4.5%</strong> noong 2024, kabilang ang paggamit ng mga bagong teknolohiya gaya ng <em>artificial intelligence (AI)</em>.
+            </li>
+            <li data-en="<strong>TUPAD (DOLE):</strong> <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> provides temporary employment to displaced/disadvantaged workers in the Philippines under the Department of Labor and Employment (DOLE).">
+                <strong>TUPAD (DOLE):</strong> Ang <em>Tulong Panghanapbuhay sa Ating Displaced/Disadvantaged Workers</em> ay nagbibigay ng pansamantalang trabaho sa mga nawalan ng trabaho sa Pilipinas at pinangungunahan ng <em>Department of Labor and Employment (DOLE)</em>.
+            </li>
+        </ul>
 
-    <blockquote data-en="<strong>Summary:</strong> Unemployment occurs when capable and willing workers cannot find jobs, taking cyclical, seasonal, structural, institutional, and frictional forms. Its impacts—higher poverty, hunger, and informal work—are addressed through government initiatives like the TBP Plan 2025–2034 and DOLE's TUPAD.">
-        <strong>Pagbubuod:</strong> Nagaganap ang <em>unemployment</em> kapag ang mga may kakayahan at nagnanais magtrabaho ay walang mapasukang trabaho, sa anyong <em>cyclical</em>, <em>seasonal</em>, <em>structural</em>, <em>institutional</em>, at <em>frictional</em>. Tinutugunan ang mga epekto nito—gaya ng pagtaas ng kahirapan, pagkagutom, at impormal na ekonomiya—sa pamamagitan ng mga programa tulad ng <em>Trabaho Para sa Bayan (TBP) Plan 2025–2034</em> at <em>TUPAD</em> ng DOLE[span_119](start_span)[span_119](end_span)[span_120](start_span)[span_120](end_span).
-    </blockquote>
+        <blockquote data-en="<strong>Summary:</strong> Unemployment occurs when capable and willing workers cannot find jobs, taking cyclical, seasonal, structural, institutional, and frictional forms. Its impacts—higher poverty, hunger, and informal work—are addressed through government initiatives like the TBP Plan 2025–2034 and DOLE's TUPAD.">
+            <strong>Pagbubuod:</strong> Nagaganap ang <em>unemployment</em> kapag ang mga may kakayahan at nagnanais magtrabaho ay walang mapasukang trabaho, sa anyong <em>cyclical</em>, <em>seasonal</em>, <em>structural</em>, <em>institutional</em>, at <em>frictional</em>. Tinutugunan ang mga epekto nito—gaya ng pagtaas ng kahirapan, pagkagutom, at impormal na ekonomiya—sa pamamagitan ng mga programa tulad ng <em>Trabaho Para sa Bayan (TBP) Plan 2025–2034</em> at <em>TUPAD</em> ng DOLE.
+        </blockquote>
+    </section>
 
     <!-- KABANATA 12 -->
-    <h2>Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya</h2>
+    <section id="lesson4" class="lesson-panel" aria-label="Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya">
+        <h2>Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya</h2>
 
-    <h3>1. Introduksiyon at Kahulugan ng Implasyon</h3>
-    <ul>
-        <li data-en="<strong>High-Inflation Economy &amp; Uncertainty:</strong> An economy with high inflation is like a floating balloon that can pop anytime if unchecked. Severe inflation causes price uncertainty, falling money value, and investment insecurity, making planning hard for businesses, consumers, and government.">
-            <strong>Ekonomiyang May Mataas na Implasyon at Kawalang-Katiyakan:</strong> Ang ekonomiyang may mataas na antas ng implasyon ay maihahambing sa lobong palutang-lutang na puputok anumang oras kapag hindi iningatan. Nagdudulot ito ng hindi tiyak na presyo ng bilihin, pagbaba ng halaga ng pera, at kawalang-kasiguruhan sa pamumuhunan, kaya nagiging mahirap para sa negosyo, mamimili, at pamahalaan na planuhin ang kanilang gastusin at operasyon[span_121](start_span)[span_121](end_span).
-        </li>
-        <li data-en="<strong>Meaning of Inflation:</strong> The rise in the price level of goods over a given period; a macroeconomic problem commonly occurring in any country.">
-            <strong>Kahulugan ng Implasyon (Inflation):</strong> Ang pagtaas sa antas ng presyo ng mga bilihin sa loob ng isang takdang panahon; isang makroekonomikong suliranin na karaniwang nangyayari sa anumang bansa[span_122](start_span)[span_122](end_span).
-        </li>
-    </ul>
+        <h3>1. Introduksiyon at Kahulugan ng Implasyon</h3>
+        <ul>
+            <li data-en="<strong>High-Inflation Economy &amp; Uncertainty:</strong> An economy with high inflation is like a floating balloon that can pop anytime if unchecked. Severe inflation causes price uncertainty, falling money value, and investment insecurity, making planning hard for businesses, consumers, and government.">
+                <strong>Ekonomiyang May Mataas na Implasyon at Kawalang-Katiyakan:</strong> Ang ekonomiyang may mataas na antas ng implasyon ay maihahambing sa lobong palutang-lutang na puputok anumang oras kapag hindi iningatan. Nagdudulot ito ng hindi tiyak na presyo ng bilihin, pagbaba ng halaga ng pera, at kawalang-kasiguruhan sa pamumuhunan, kaya nagiging mahirap para sa negosyo, mamimili, at pamahalaan na planuhin ang kanilang gastusin at operasyon.
+            </li>
+            <li data-en="<strong>Meaning of Inflation:</strong> The rise in the price level of goods over a given period; a macroeconomic problem commonly occurring in any country.">
+                <strong>Kahulugan ng Implasyon (Inflation):</strong> Ang pagtaas sa antas ng presyo ng mga bilihin sa loob ng isang takdang panahon; isang makroekonomikong suliranin na karaniwang nangyayari sa anumang bansa.
+            </li>
+        </ul>
 
-    <h3>2. Mga Uri ng Implasyon</h3>
-    <ul>
-        <li data-en="<strong>Creeping Inflation:</strong> Low, slow, yet continuous price increase—typically from <strong>1% to 3%</strong> (not exceeding 3%). Many economists view this range as not harmful and even helpful to the economy because gradual price rises incentivize businesses to produce and supply more goods to meet demand, while consumers still buy needs. However, overall economic impact still depends on the broader economy—such as in <strong>2020</strong> when despite <strong>2.4%</strong> inflation (compared to <strong>2.4%</strong> inflation and <strong>5.9%</strong> GDP growth in 2019), pandemic restrictions limited consumption and production, pushing GDP to <strong>-2.21%</strong> and causing recession.">
-            <strong>Creeping Inflation:</strong> Mababa, mabagal, ngunit tuloy-tuloy na pagtaas ng presyo ng mga bilihin—karaniwang mula <strong>1% hanggang 3%</strong> (hindi hihigit sa 3%). Pinaniniwalaan ng mga ekonomista na hindi mapaminsala at nakatutulong pa sa ekonomiya dahil nagsisilbing insentibo sa negosyo na magprodyus at magsuplay ng mas maraming produkto ayon sa batas ng <em>demand</em> at <em>suplay</em>, at hindi pa gaanong nararamdaman ng konsumer. Gayunman, nakadepende pa rin sa kabuuang takbo ng ekonomiya kung nakabubuti o nakasasama—tulad noong <strong>2020</strong> na may <strong>2.4%</strong> implasyon ngunit bumagsak ang GDP sa <strong>-2.21%</strong> at sumadsad sa <em>recession</em> dahil sa pandemya (kumpara noong <strong>2019</strong> na may <strong>2.4%</strong> implasyon at <strong>5.9%</strong> paglago ng ekonomiya)[span_123](start_span)[span_123](end_span)[span_124](start_span)[span_124](end_span)[span_125](start_span)[span_125](end_span).
-        </li>
-        <li data-en="<strong>Walking Inflation:</strong> Moves faster than creeping inflation, with price increases between <strong>3% and 10%</strong> (above 3% up to 10%). More concerning as it approaches 10%, signaling the economy is heating up faster than expected and causing gradual erosion of the <em>purchasing power of the country's currency</em>. In the Philippines, walking inflation occurred from <strong>2021 to 2023</strong> per Table 12.1, felt by ordinary citizens and jobseekers even while businesses were still recovering from the pandemic.">
-            <strong>Walking Inflation:</strong> Kumikilos nang mas mabilis kaysa <em>creeping inflation</em>, na nasa pagitan ng <strong>3% at 10%</strong> (higit sa 3% hanggang 10%). Mas nakababahala habang papalapit sa 10% dahil nangangahulugang umiinit ang ekonomiya nang mas mabilis sa inaasahan at nagreresulta sa unti-unting pagdausdos ng halaga ng salapi ng bansa (<em>purchasing power of the country's currency</em>). Naranasan ng Pilipinas ang <em>walking inflation</em> mula <strong>2021 hanggang 2023</strong> batay sa Talahanayan 12.1, at ininda ng karaniwang mamamayan habang bumabawi pa ang mga negosyo mula sa pandemya[span_126](start_span)[span_126](end_span)[span_127](start_span)[span_127](end_span)[span_128](start_span)[span_128](end_span).
-        </li>
-        <li data-en="<strong>Galloping Inflation:</strong> Rapid price increases compared to a horse running, ranging between <strong>10% and 50%</strong>. Rapid price hikes raise factor/production costs; investors avoid economies experiencing galloping inflation because producing goods is costly and profits end up small (experienced by Angola and Argentina in 2024).">
-            <strong>Galloping Inflation:</strong> Mabilis na pag-akyat ng presyo ng mga bilihin na inihahambing sa pagtakbo ng kabayo, nasa pagitan ng <strong>10% at 50%</strong>. Nakapagpapamahal sa presyo ng mga salik ng produksiyon at iniiwasan ng mga namumuhunan dahil magastos magprodyus at maliit ang kita (naranasan ng Angola at Argentina noong 2024)[span_129](start_span)[span_129](end_span)[span_130](start_span)[span_130](end_span).
-        </li>
-        <li data-en="<strong>Hyperinflation:</strong> Extremely rapid price increases reaching <strong>50% or more per month</strong>. Horrifying because the country's currency loses almost all value—often triggered by excessive money printing and issuance by government to fight severe crises, such as ballooning national debt or financing war. Occurred in Germany in the <strong>1920s</strong>, Zimbabwe in the <strong>2000s</strong>, and Venezuela in the <strong>2010s</strong>; the worst level of inflation a country can experience.">
-            <strong>Hyperinflation:</strong> Napakabilis na pagtaas ng presyo ng mga produkto na umaabot ng <strong>50% kada buwan o mahigit pa</strong> (50% o higit pa). Nakakikilabot dahil halos wala nang halaga ang salapi ng bansa—kadalasang bunga ng labis na pag-imprenta at paglabas ng pera ng pamahalaan para labanan ang matinding krisis, tulad ng lumolobong utang ng bansa o pagpondo sa giyera. Nangyari sa Germany noong <strong>1920s</strong>, Zimbabwe noong <strong>2000s</strong>, at Venezuela noong <strong>2010s</strong>; ang pinakamalalang antas ng implasyon na maaaring mangyari sa isang bansa[span_131](start_span)[span_131](end_span)[span_132](start_span)[span_132](end_span).
-        </li>
-    </ul>
+        <h3>2. Mga Uri ng Implasyon</h3>
+        <ul>
+            <li data-en="<strong>Creeping Inflation:</strong> Low, slow, yet continuous price increase—typically from <strong>1% to 3%</strong> (not exceeding 3%). Many economists view this range as not harmful and even helpful to the economy because gradual price rises incentivize businesses to produce and supply more goods to meet demand, while consumers still buy needs. However, overall economic impact still depends on the broader economy—such as in <strong>2020</strong> when despite <strong>2.4%</strong> inflation (compared to <strong>2.4%</strong> inflation and <strong>5.9%</strong> GDP growth in 2019), pandemic restrictions limited consumption and production, pushing GDP to <strong>-2.21%</strong> and causing recession.">
+                <strong>Creeping Inflation:</strong> Mababa, mabagal, ngunit tuloy-tuloy na pagtaas ng presyo ng mga bilihin—karaniwang mula <strong>1% hanggang 3%</strong> (hindi hihigit sa 3%). Pinaniniwalaan ng mga ekonomista na hindi mapaminsala at nakatutulong pa sa ekonomiya dahil nagsisilbing insentibo sa negosyo na magprodyus at magsuplay ng mas maraming produkto ayon sa batas ng <em>demand</em> at <em>suplay</em>, at hindi pa gaanong nararamdaman ng konsumer. Gayunman, nakadepende pa rin sa kabuuang takbo ng ekonomiya kung nakabubuti o nakasasama—tulad noong <strong>2020</strong> na may <strong>2.4%</strong> implasyon ngunit bumagsak ang GDP sa <strong>-2.21%</strong> at sumadsad sa <em>recession</em> dahil sa pandemya (kumpara noong <strong>2019</strong> na may <strong>2.4%</strong> implasyon at <strong>5.9%</strong> paglago ng ekonomiya).
+            </li>
+            <li data-en="<strong>Walking Inflation:</strong> Moves faster than creeping inflation, with price increases between <strong>3% and 10%</strong> (above 3% up to 10%). More concerning as it approaches 10%, signaling the economy is heating up faster than expected and causing gradual erosion of the <em>purchasing power of the country's currency</em>. In the Philippines, walking inflation occurred from <strong>2021 to 2023</strong> per Table 12.1, felt by ordinary citizens and jobseekers even while businesses were still recovering from the pandemic.">
+                <strong>Walking Inflation:</strong> Kumikilos nang mas mabilis kaysa <em>creeping inflation</em>, na nasa pagitan ng <strong>3% at 10%</strong> (higit sa 3% hanggang 10%). Mas nakababahala habang papalapit sa 10% dahil nangangahulugang umiinit ang ekonomiya nang mas mabilis sa inaasahan at nagreresulta sa unti-unting pagdausdos ng halaga ng salapi ng bansa (<em>purchasing power of the country's currency</em>). Naranasan ng Pilipinas ang <em>walking inflation</em> mula <strong>2021 hanggang 2023</strong> batay sa Talahanayan 12.1, at ininda ng karaniwang mamamayan habang bumabawi pa ang mga negosyo mula sa pandemya.
+            </li>
+            <li data-en="<strong>Galloping Inflation:</strong> Rapid price increases compared to a horse running, ranging between <strong>10% and 50%</strong>. Rapid price hikes raise factor/production costs; investors avoid economies experiencing galloping inflation because producing goods is costly and profits end up small (experienced by Angola and Argentina in 2024).">
+                <strong>Galloping Inflation:</strong> Mabilis na pag-akyat ng presyo ng mga bilihin na inihahambing sa pagtakbo ng kabayo, nasa pagitan ng <strong>10% at 50%</strong>. Nakapagpapamahal sa presyo ng mga salik ng produksiyon at iniiwasan ng mga namumuhunan dahil magastos magprodyus at maliit ang kita (naranasan ng Angola at Argentina noong 2024).
+            </li>
+            <li data-en="<strong>Hyperinflation:</strong> Extremely rapid price increases reaching <strong>50% or more per month</strong>. Horrifying because the country's currency loses almost all value—often triggered by excessive money printing and issuance by government to fight severe crises, such as ballooning national debt or financing war. Occurred in Germany in the <strong>1920s</strong>, Zimbabwe in the <strong>2000s</strong>, and Venezuela in the <strong>2010s</strong>; the worst level of inflation a country can experience.">
+                <strong>Hyperinflation:</strong> Napakabilis na pagtaas ng presyo ng mga produkto na umaabot ng <strong>50% kada buwan o mahigit pa</strong> (50% o higit pa). Nakakikilabot dahil halos wala nang halaga ang salapi ng bansa—kadalasang bunga ng labis na pag-imprenta at paglabas ng pera ng pamahalaan para labanan ang matinding krisis, tulad ng lumolobong utang ng bansa o pagpondo sa giyera. Nangyari sa Germany noong <strong>1920s</strong>, Zimbabwe noong <strong>2000s</strong>, at Venezuela noong <strong>2010s</strong>; ang pinakamalalang antas ng implasyon na maaaring mangyari sa isang bansa.
+            </li>
+        </ul>
 
-    <h3>3. Mga Dahilan ng Implasyon</h3>
-    <ul>
-        <li data-en="<strong>Two Main Causes:</strong> Rising product <em>demand</em> and rising <em>production costs</em>.">
-            <strong>Dalawang Pangunahing Dahilan:</strong> Pag-angat ng <em>demand</em> para sa produkto at pag-angat ng gastos sa produksiyon[span_133](start_span)[span_133](end_span)[span_134](start_span)[span_134](end_span).
-        </li>
-        <li data-en="<strong>Demand-Pull Inflation (Pigura 12.5):</strong> Occurs when price rises because <em>demand</em> for a product exceeds its limited <em>supply</em>, prompting consumers to compete for goods (demand curve shifts rightward from D1 to D2 while supply stays unchanged, creating a higher equilibrium price from P1 to P2). Excess money in circulation also triggers demand-pull inflation as people with plenty of cash buy freely, causing supply shortages.">
-            <strong>Demand-Pull Inflation (Pigura 12.5):</strong> Pagtaas ng presyo dahil mas malaki ang <em>demand</em> kaysa sa limitadong <em>suplay</em> ng produkto, kaya nag-aagawan ang mga konsumer (kumikilos pakanan ang kurba ng <em>demand</em> mula D1 patungong D2 habang hindi nagbabago ang <em>suplay</em>, kaya tumataas ang presyo mula P1 papuntang P2). Ang labis na salapi sa sirkulasyon ay lumilikha rin ng <em>demand-pull inflation</em> kapag maraming pera ang hawak ng tao at bumibili nang bumibili, na nagdudulot ng kakulangan ng suplay[span_135](start_span)[span_135](end_span)[span_136](start_span)[span_136](end_span)[span_137](start_span)[span_137](end_span).
-        </li>
-        <li data-en="<strong>Cost-Push Inflation (Pigura 12.6):</strong> Occurs when product prices rise due to higher prices of factors of production—such as higher oil prices (<strong>oil-push inflation</strong>) or higher workers' daily wages (<strong>wage inflation</strong>). Supply curve shifts leftward from S to S1 while demand stays unchanged, shrinking supply and raising price from P to P1 as producers pass on added production costs.">
-            <strong>Cost-Push Inflation (Pigura 12.6):</strong> Pagtaas ng presyo ng produkto dahil sa pag-angat ng presyo ng mga salik ng produksiyon—gaya ng pagtaas ng presyo ng petrolyo (<strong>oil-push inflation</strong>) o pagtaas ng sahod ng mga manggagawa (<strong>wage inflation</strong>). Kumikilos pakaliwa ang kurba ng <em>suplay</em> mula S patungong S1 habang nananatili ang <em>demand</em>, kaya lumiliit ang suplay at tumataas ang presyo mula P patungong P1 dahil binabawi ng prodyuser ang dagdag na gastusin[span_138](start_span)[span_138](end_span)[span_139](start_span)[span_139](end_span)[span_140](start_span)[span_140](end_span).
-        </li>
-    </ul>
+        <h3>3. Mga Dahilan ng Implasyon</h3>
+        <ul>
+            <li data-en="<strong>Two Main Causes:</strong> Rising product <em>demand</em> and rising <em>production costs</em>.">
+                <strong>Dalawang Pangunahing Dahilan:</strong> Pag-angat ng <em>demand</em> para sa produkto at pag-angat ng gastos sa produksiyon.
+            </li>
+            <li data-en="<strong>Demand-Pull Inflation (Pigura 12.5):</strong> Occurs when price rises because <em>demand</em> for a product exceeds its limited <em>supply</em>, prompting consumers to compete for goods (demand curve shifts rightward from D1 to D2 while supply stays unchanged, creating a higher equilibrium price from P1 to P2). Excess money in circulation also triggers demand-pull inflation as people with plenty of cash buy freely, causing supply shortages.">
+                <strong>Demand-Pull Inflation (Pigura 12.5):</strong> Pagtaas ng presyo dahil mas malaki ang <em>demand</em> kaysa sa limitadong <em>suplay</em> ng produkto, kaya nag-aagawan ang mga konsumer (kumikilos pakanan ang kurba ng <em>demand</em> mula D1 patungong D2 habang hindi nagbabago ang <em>suplay</em>, kaya tumataas ang presyo mula P1 papuntang P2). Ang labis na salapi sa sirkulasyon ay lumilikha rin ng <em>demand-pull inflation</em> kapag maraming pera ang hawak ng tao at bumibili nang bumibili, na nagdudulot ng kakulangan ng suplay.
+            </li>
+            <li data-en="<strong>Cost-Push Inflation (Pigura 12.6):</strong> Occurs when product prices rise due to higher prices of factors of production—such as higher oil prices (<strong>oil-push inflation</strong>) or higher workers' daily wages (<strong>wage inflation</strong>). Supply curve shifts leftward from S to S1 while demand stays unchanged, shrinking supply and raising price from P to P1 as producers pass on added production costs.">
+                <strong>Cost-Push Inflation (Pigura 12.6):</strong> Pagtaas ng presyo ng produkto dahil sa pag-angat ng presyo ng mga salik ng produksiyon—gaya ng pagtaas ng presyo ng petrolyo (<strong>oil-push inflation</strong>) o pagtaas ng sahod ng mga manggagawa (<strong>wage inflation</strong>). Kumikilos pakaliwa ang kurba ng <em>suplay</em> mula S patungong S1 habang nananatili ang <em>demand</em>, kaya lumiliit ang suplay at tumataas ang presyo mula P patungong P1 dahil binabawi ng prodyuser ang dagdag na gastusin.
+            </li>
+        </ul>
 
-    <h3>4. Ang Epekto at Solusyon sa Implasyon</h3>
-    <ul>
-        <li data-en="<strong>1. Falling Value of Money (Purchasing Power):</strong> As prices rise, consumers buy fewer units of the same goods for the same budget, weakening their purchasing capacity.">
-            <strong>1. Pagdausdos o Pagbaba ng Halaga ng Salapi:</strong> Habang tumataas ang presyo, mas kakaunti ang nabibili ng konsumer sa parehong halaga, kaya humihina ang kapasidad nilang bumili ng kailangang produkto[span_141](start_span)[span_141](end_span)[span_142](start_span)[span_142](end_span).
-        </li>
-        <li data-en="<strong>2. Higher Production Costs:</strong> Factors of production are also goods bought by producers; costly inputs mean higher production expenses and higher market prices.">
-            <strong>2. Pagpapataas sa Gastusin sa Produksiyon:</strong> Ang mga salik ng produksiyon ay mga produkto ring binibili ng prodyuser; kapag mahal ang mga ito, mataas ang gastos sa produksiyon at mataas din ang presyo sa pamilihan[span_143](start_span)[span_143](end_span)[span_144](start_span)[span_144](end_span).
-        </li>
-        <li data-en="<strong>3. Impact on Other Dimensions of Life:</strong> High inflation makes schooling and medical care expensive, lowering people's quality of life.">
-            <strong>3. Epekto sa Iba Pang Dimensiyon ng Buhay:</strong> Kapag mataas ang implasyon, mahal magpa-aral at magpagamot, kaya bumababa ang kalidad ng buhay ng tao[span_145](start_span)[span_145](end_span).
-        </li>
-        <li data-en="<strong>Microeconomic Solutions:</strong> Smart allocation of goods and time plus productive work—such as smart lighting use and efficient work habits to cut electricity consumption (lowering power costs/prices) and using alternative products.">
-            <strong>Solusyon sa Maykroekonomikong Paraan:</strong> Matalinong alokasyon ng produkto at oras pati produktibong paggawa—gaya ng matalinong paggamit ng ilaw at maayos na paggawa upang mabawasan ang konsumo ng kuryente (na nakapagpapababa ng gastos sa produksiyon at presyo) at paggamit ng mga alternatibong produkto[span_146](start_span)[span_146](end_span)[span_147](start_span)[span_147](end_span).
-        </li>
-        <li data-en="<strong>Macroeconomic Solutions:</strong> Reducing excess money circulating in the economy through the right combination of <strong>fiscal policy</strong> (<em>patakarang piskal</em>) of the government and <strong>monetary policy</strong> (<em>patakarang pananalapi</em>) of the <strong>Bangko Sentral ng Pilipinas (BSP)</strong> so circulating money matches the economy's needs and stabilizes prices without causing harmful inflation or deflation.">
-            <strong>Solusyon sa Makroekonomikong Konteksto:</strong> Pagbabawas sa dami ng salaping umiikot sa ekonomiya sa pamamagitan ng tamang kombinasyon ng <strong>patakarang piskal</strong> ng pamahalaan at <strong>patakarang pananalapi</strong> ng <strong>Bangko Sentral ng Pilipinas (BSP)</strong> upang ang salaping nasa sirkulasyon ay katumbas ng pangangailangan ng ekonomiya at mapatatag ang presyo nang hindi nagkakaroon ng mapaminsalang implasyon o <em>deplasyon</em>[span_148](start_span)[span_148](end_span)[span_149](start_span)[span_149](end_span).
-        </li>
-    </ul>
+        <h3>4. Ang Epekto at Solusyon sa Implasyon</h3>
+        <ul>
+            <li data-en="<strong>1. Falling Value of Money (Purchasing Power):</strong> As prices rise, consumers buy fewer units of the same goods for the same budget, weakening their purchasing capacity.">
+                <strong>1. Pagdausdos o Pagbaba ng Halaga ng Salapi:</strong> Habang tumataas ang presyo, mas kakaunti ang nabibili ng konsumer sa parehong halaga, kaya humihina ang kapasidad nilang bumili ng kailangang produkto.
+            </li>
+            <li data-en="<strong>2. Higher Production Costs:</strong> Factors of production are also goods bought by producers; costly inputs mean higher production expenses and higher market prices.">
+                <strong>2. Pagpapataas sa Gastusin sa Produksiyon:</strong> Ang mga salik ng produksiyon ay mga produkto ring binibili ng prodyuser; kapag mahal ang mga ito, mataas ang gastos sa produksiyon at mataas din ang presyo sa pamilihan.
+            </li>
+            <li data-en="<strong>3. Impact on Other Dimensions of Life:</strong> High inflation makes schooling and medical care expensive, lowering people's quality of life.">
+                <strong>3. Epekto sa Iba Pang Dimensiyon ng Buhay:</strong> Kapag mataas ang implasyon, mahal magpa-aral at magpagamot, kaya bumababa ang kalidad ng buhay ng tao.
+            </li>
+            <li data-en="<strong>Microeconomic Solutions:</strong> Smart allocation of goods and time plus productive work—such as smart lighting use and efficient work habits to cut electricity consumption (lowering power costs/prices) and using alternative products.">
+                <strong>Solusyon sa Maykroekonomikong Paraan:</strong> Matalinong alokasyon ng produkto at oras pati produktibong paggawa—gaya ng matalinong paggamit ng ilaw at maayos na paggawa upang mabawasan ang konsumo ng kuryente (na nakapagpapababa ng gastos sa produksiyon at presyo) at paggamit ng mga alternatibong produkto.
+            </li>
+            <li data-en="<strong>Macroeconomic Solutions:</strong> Reducing excess money circulating in the economy through the right combination of <strong>fiscal policy</strong> (<em>patakarang piskal</em>) of the government and <strong>monetary policy</strong> (<em>patakarang pananalapi</em>) of the <strong>Bangko Sentral ng Pilipinas (BSP)</strong> so circulating money matches the economy's needs and stabilizes prices without causing harmful inflation or deflation.">
+                <strong>Solusyon sa Makroekonomikong Konteksto:</strong> Pagbabawas sa dami ng salaping umiikot sa ekonomiya sa pamamagitan ng tamang kombinasyon ng <strong>patakarang piskal</strong> ng pamahalaan at <strong>patakarang pananalapi</strong> ng <strong>Bangko Sentral ng Pilipinas (BSP)</strong> upang ang salaping nasa sirkulasyon ay katumbas ng pangangailangan ng ekonomiya at mapatatag ang presyo nang hindi nagkakaroon ng mapaminsalang implasyon o <em>deplasyon</em>.
+            </li>
+        </ul>
 
-    <blockquote data-en="<strong>Summary:</strong> Inflation is the rise in the price level of goods over time, categorized into creeping (1–3%), walking (3–10%), galloping (10–50%), and hyperinflation (50%+ monthly). Driven by demand-pull and cost-push factors, it lowers money value and quality of life, and can be addressed via microeconomic habits and fiscal/monetary policies.">
-        <strong>Pagbubuod:</strong> Ang implasyon ay ang pagtaas ng antas ng presyo ng mga bilihin sa paglipas ng panahon, sa anyong <em>creeping</em> (1–3%), <em>walking</em> (3–10%), <em>galloping</em> (10–50%), at <em>hyperinflation</em> (50%+ bawat buwan). Dulot ng <em>demand-pull</em> at <em>cost-push</em>, nagpapababa ito ng halaga ng salapi at kalidad ng buhay, at tinutugunan sa pamamagitan ng maykroekonomikong pagtitipid/pagiging produktibo at patakarang piskal at pananalapi[span_150](start_span)[span_150](end_span)[span_151](start_span)[span_151](end_span).
-    </blockquote>
+        <blockquote data-en="<strong>Summary:</strong> Inflation is the rise in the price level of goods over time, categorized into creeping (1–3%), walking (3–10%), galloping (10–50%), and hyperinflation (50%+ monthly). Driven by demand-pull and cost-push factors, it lowers money value and quality of life, and can be addressed via microeconomic habits and fiscal/monetary policies.">
+            <strong>Pagbubuod:</strong> Ang implasyon ay ang pagtaas ng antas ng presyo ng mga bilihin sa paglipas ng panahon, sa anyong <em>creeping</em> (1–3%), <em>walking</em> (3–10%), <em>galloping</em> (10–50%), at <em>hyperinflation</em> (50%+ bawat buwan). Dulot ng <em>demand-pull</em> at <em>cost-push</em>, nagpapababa ito ng halaga ng salapi at kalidad ng buhay, at tinutugunan sa pamamagitan ng maykroekonomikong pagtitipid/pagiging produktibo at patakarang piskal at pananalapi.
+        </blockquote>
+    </section>
+
+    <!-- FULL REVIEWER (ENTIRE LESSONS: KABANATA 9 TO 12) -->
+    <section id="lesson5" class="lesson-panel" aria-label="Reviewer: Buong Aralin – Kabanata 9 hanggang Kabanata 12">
+        <h2>Reviewer: Buong Aralin – Kabanata 9 hanggang Kabanata 12</h2>
+        <p data-en="<strong>Updated Scope Note:</strong> This reviewer covers the <strong>entire lessons from Kabanata 9 to Kabanata 12</strong>, including <em>Mga Dahilan ng Implasyon</em> (demand-pull at cost-push), mga epekto, at mga solusyon.">
+            <strong>Paalala sa Na-update na Saklaw:</strong> Saklaw ng reviewer na ito ang <strong>buong aralin mula Kabanata 9 hanggang Kabanata 12</strong>, kabilang na ang <em>Mga Dahilan ng Implasyon</em> (<em>demand-pull</em> at <em>cost-push</em>), mga epekto, at mga solusyon.
+        </p>
+
+        <h3>Kabanata 9: Paikot na Daloy ng Ekonomiya</h3>
+        <ul>
+            <li data-en="<strong>Circular Flow &amp; Quesnay (1758):</strong> Money, goods, and services circulate continuously; one sector's spending is another's income. First illustrated by <strong>François Quesnay</strong> in <em>'Tableau Économique'</em> (1758).">
+                <strong>Paikot na Daloy at Quesnay (1758):</strong> Tuloy-tuloy na umiikot ang salapi, produkto, at serbisyo; ang paggasta ng isa ay kita ng iba. Unang inilarawan ni <strong>François Quesnay</strong> sa <em>"Tableau Économique"</em> (1758).
+            </li>
+            <li data-en="<strong>5 Sectors &amp; Models 1–5:</strong> <em>Households</em>, <em>Firms/Business</em>, <em>Financial Market</em>, <em>Government</em>, and <em>Foreign Sector</em>. Model 1: producer &amp; consumer are one. Model 2: households supply factors (wages, rent, interest, entrepreneur income) &amp; buy finished goods; firms pay production expenses. Model 3: financial market channels savings into loans/investment with interest. Model 4: government collects taxes and funds public services/programs (scholarships, pensions, PhilHealth, subsidies). Model 5: foreign sector brings imports, exports, foreign investment/loans, and OFW opportunities.">
+                <strong>5 Sektor at Mga Modelo 1–5:</strong> <em>Sambahayan</em>, <em>Bahay-kalakal</em>, <em>Pamilihang Pinansiyal</em>, <em>Pamahalaan</em>, at <em>Panlabas na Sektor</em>. Modelo 1: iisa ang prodyuser at konsiyumer. Modelo 2: nagbibigay ng salik ang sambahayan (pasahod, renta, interes, kita ng entreprenyur) at bumibili ng tapos na produkto; gumagastos sa produksiyon ang bahay-kalakal. Modelo 3: pinagdadaluyan ng ipon ang pamilihang pinansiyal para sa pautang/pamumuhunan at interes. Modelo 4: naniningil ng buwis ang pamahalaan para sa serbisyo at ayuda (<em>scholarship</em>, pensiyon, <em>PhilHealth</em>, subsidyo). Modelo 5: may <em>import</em>, <em>eksport</em>, dayuhang pamumuhunan/pautang, at trabaho sa ibang bansa.
+            </li>
+        </ul>
+
+        <h3>Kabanata 10: Pagsukat ng Pambansang Produkto at Kita</h3>
+        <ul>
+            <li data-en="<strong>Market Price, Approaches &amp; Value-Added:</strong> Market prices aggregate goods of different units. Main approaches: <em>National Product / Expenditure Approach</em> and <em>National Income Approach</em>. Use <strong>value-added</strong> on <em>intermediate</em> vs. <em>final products</em> to avoid <strong>double counting error</strong>.">
+                <strong>Presyo, Paraan at Value-Added:</strong> Pinagsasama ang iba't ibang yunit gamit ang presyo sa pamilihan. Pangunahing paraan: <em>National Product / Expenditure Approach</em> at <em>National Income Approach</em>. Gamitin ang <strong>value-added</strong> sa <em>intermediate</em> vs. <em>final product</em> upang maiwasan ang <strong>double counting error</strong>.
+            </li>
+            <li data-en="<strong>GDP, GNI, Formulas, Limitations &amp; HDI:</strong> GDP = C + G + I + (X - M) (output within territory; largest <em>product account</em>). GNI = GDP + NFIA or C + I + G + (X - M) + NFIA (income of citizens locally &amp; abroad; largest <em>income account</em>); Income approach adds <em>Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA</em>. Excludes unpaid volunteer work, home upkeep, informal/black market, second-hand goods, externalities, and consumption's health/life effects. <strong>HDI</strong> (UN/UNDP 2025 report): Philippines scored <strong>0.720</strong> (rank <strong>117th</strong> of 193; <em>high human development</em>, below East Asia &amp; Pacific average of <strong>0.775</strong>).">
+                <strong>GDP, GNI, Pormula, Limitasyon at HDI:</strong> GDP = C + G + I + (X - M) (produksiyon sa loob ng teritoryo; pinakamalaking <em>product account</em>). GNI = GDP + NFIA o C + I + G + (X - M) + NFIA (kita ng mamamayan sa loob at labas ng bansa; pinakamalaking <em>income account</em>); sa <em>Income approach</em>: <em>Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA</em>. Hindi kasama ang boluntaryong paggawa, pag-aayos ng sariling bahay, impormal/<em>black market</em>, <em>second-hand</em>, <em>externalities</em>, at epekto sa kalusugan/buhay. <strong>HDI</strong> (UNDP 2025): iskor ng Pilipinas <strong>0.720</strong> (ika-<strong>117</strong> sa 193; <em>high human development</em>, mas mababa sa <strong>0.775</strong> ng East Asia at Pacific).
+            </li>
+        </ul>
+
+        <h3>Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya</h3>
+        <ul>
+            <li data-en="<strong>Unemployment &amp; Economic Cycle:</strong> Capable and willing workers lack suitable jobs; <em>recession</em> is 2 consecutive quarters (6 months) of negative GDP/GNI growth toward the <em>trough/depression</em> (PH unemployment: <strong>5.1%</strong> in 2019 to <strong>10.3%</strong> in 2020 per PSA).">
+                <strong>Unemployment at Economic Cycle:</strong> May kakayahan at kagustuhang magtrabaho ngunit kulang ang mapapasukang trabaho; ang <em>recession</em> ay 2 magkasunod na <em>quarter</em> (6 na buwan) ng negatibong paglago patungong <em>trough/depression</em> (unemployment sa PH: <strong>5.1%</strong> noong 2019 at <strong>10.3%</strong> noong 2020 ayon sa PSA).
+            </li>
+            <li data-en="<strong>5 Types, Impacts &amp; Programs:</strong> <em>Cyclical</em> (recession), <em>Seasonal</em> (weather/seasons/occasions), <em>Structural</em> (production/distribution shifts like RFID on SLEX/NLEX), <em>Institutional</em> (policy shifts like CSE or agency abolition/DOGE), and <em>Frictional</em> (switching jobs for better pay/growth; signs of high employment). Impacts: higher poverty (<strong>16.7%</strong> in 2018 to <strong>18.1%</strong> in 2021) and hunger (<strong>10.7%</strong> in 2023 to <strong>20.2%</strong> in 2024 per PSA), lack of income for food/medicine, and informal work. Programs: <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962)</strong> and DOLE's <strong>TUPAD</strong>.">
+                <strong>5 Uri, Epekto at Programa:</strong> <em>Cyclical</em> (<em>recession</em>), <em>Seasonal</em> (panahon/okasyon), <em>Structural</em> (pagbabago sa produksiyon/distribusyon gaya ng RFID sa SLEX/NLEX), <em>Institutional</em> (patakaran gaya ng CSE o pagbuwag sa ahensiya/DOGE), at <em>Frictional</em> (paglipat para sa mas magandang oportunidad; palatandaan ng mataas na empleo). Epekto: pagtaas ng kahirapan (<strong>16.7%</strong> noong 2018 sa <strong>18.1%</strong> noong 2021) at kagutuman (<strong>10.7%</strong> noong 2023 sa <strong>20.2%</strong> noong 2024 ayon sa PSA), kakulangan sa kita sa pagkain/gamot, at impormal na trabaho. Programa: <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962)</strong> at <strong>TUPAD</strong> ng DOLE.
+            </li>
+        </ul>
+
+        <h3>Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya</h3>
+        <ul>
+            <li data-en="<strong>Inflation &amp; 4 Types:</strong> Rise in price level over time. <em>Creeping</em> (<strong>1%–3%</strong>, up to 3%), <em>Walking</em> (<strong>3%–10%</strong>, above 3% up to 10%; PH 2021–2023), <em>Galloping</em> (<strong>10%–50%</strong>; Angola &amp; Argentina 2024), and <em>Hyperinflation</em> (<strong>50%+ per month</strong>; Germany 1920s, Zimbabwe 2000s, Venezuela 2010s).">
+                <strong>Implasyon at 4 na Uri:</strong> Pagtaas sa antas ng presyo sa takdang panahon. <em>Creeping</em> (<strong>1%–3%</strong>, hindi hihigit sa 3%), <em>Walking</em> (<strong>3%–10%</strong>, higit sa 3% hanggang 10%; PH 2021–2023), <em>Galloping</em> (<strong>10%–50%</strong>; Angola at Argentina 2024), at <em>Hyperinflation</em> (<strong>50%+ kada buwan</strong>; Germany 1920s, Zimbabwe 2000s, Venezuela 2010s).
+            </li>
+            <li data-en="<strong>Causes (Included), Effects &amp; Solutions:</strong> <em>Demand-pull inflation</em> (excess demand over supply / excess money in circulation) and <em>cost-push inflation</em> (higher input costs like oil/<em>oil-push</em> or wages/<em>wage inflation</em>). Effects: lower money value/purchasing power, higher production costs, and costlier schooling/healthcare. Solutions: microeconomic smart allocation, energy efficiency, alternative goods; macroeconomic <strong>fiscal policy</strong> and <strong>BSP monetary policy</strong>.">
+                <strong>Mga Dahilan (Kasama), Epekto at Solusyon:</strong> <em>Demand-pull inflation</em> (labis na <em>demand</em> kaysa <em>suplay</em> o sobrang pera sa sirkulasyon) at <em>cost-push inflation</em> (mataas na gastos sa salik gaya ng petrolyo/<em>oil-push</em> o sahod/<em>wage inflation</em>). Epekto: pagbaba ng halaga ng pera, mahal na produksiyon, at mahal na edukasyon/pagpapagamot. Solusyon: matalinong pag-aalokasyon, pagtitipid sa kuryente, at alternatibong produkto sa maykroekonomiks; <strong>patakarang piskal</strong> at <strong>patakarang pananalapi ng BSP</strong> sa makroekonomiks.
+            </li>
+        </ul>
+    </section>
+
+    <!-- AI AP PRACTICE QUIZ -->
+    <section id="lesson6" class="lesson-panel" aria-label="AP Practice Quiz">
+        <div class="quiz-box" id="ap-quiz-section">
+            <h2>AP 9 Practice Quiz (Kabanata 9–12)</h2>
+            <p>Piliin ang mga aralin (Kabanata) na gusto mong isama at pumili ng antas ng hirap (difficulty):</p>
+
+            <div class="quiz-lessons" id="ap-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="ap-topic" value="Kabanata 9: Paikot na Daloy ng Ekonomiya (5 Sektor, Modelo 1–5, Quesnay, Import/Eksport)" checked>
+                    Kabanata 9: Paikot na Daloy ng Ekonomiya
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="ap-topic" value="Kabanata 10: Pagsukat ng Pambansang Produkto at Kita (GDP, GNI, Value-Added, Limitasyon, HDI)" checked>
+                    Kabanata 10: Pambansang Produkto at Kita
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="ap-topic" value="Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya (5 Uri ng Unemployment, Epekto, TBP Plan, TUPAD)" checked>
+                    Kabanata 11: Unemployment
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="ap-topic" value="Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya (4 Uri ng Implasyon, Demand-Pull, Cost-Push, Epekto at Solusyon)" checked>
+                    Kabanata 12: Implasyon
+                </label>
+            </div>
+
+            <div class="quiz-controls">
+                <select id="ap-quiz-difficulty" aria-label="Difficulty Level">
+                    <option value="easy">Easy – Kahulugan, Sektor at Pangunahing Konsepto</option>
+                    <option value="medium">Medium – Pagsusuri ng Sitwasyon at Pag-uuri</option>
+                    <option value="hard">Hard – Kompyutasyon (GDP/GNI/Value-Added) at Malalim na Pagsusuri</option>
+                </select>
+                <button type="button" id="btn-generate-ap-quiz" onclick="generateApQuiz()">Generate 5-Item Quiz</button>
+            </div>
+
+            <div id="ap-quiz-status"></div>
+            <div id="ap-quiz-container"></div>
+            <button type="button" id="btn-check-ap-quiz" style="display:none; margin-top:15px;" onclick="gradeApQuiz()">Check My Answers</button>
+            <div id="ap-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
-<!-- BOTTOM CHAMFERED REVIEWER WINDOW (ENTIRE LESSONS: KABANATA 9 TO 12) -->
-<div class="container chamfer-window reviewer-window" id="full-reviewer-9-12">
-    <h2>Reviewer: Buong Aralin – Kabanata 9 hanggang Kabanata 12</h2>
-    <p data-en="<strong>Updated Scope Note:</strong> This reviewer covers the <strong>entire lessons from Kabanata 9 to Kabanata 12</strong>, including <em>Mga Dahilan ng Implasyon</em> (demand-pull at cost-push), mga epekto, at mga solusyon.">
-        <strong>Paalala sa Na-update na Saklaw:</strong> Saklaw ng reviewer na ito ang <strong>buong aralin mula Kabanata 9 hanggang Kabanata 12</strong>, kabilang na ang <em>Mga Dahilan ng Implasyon</em> (<em>demand-pull</em> at <em>cost-push</em>), mga epekto, at mga solusyon[span_152](start_span)[span_152](end_span)[span_153](start_span)[span_153](end_span)[span_154](start_span)[span_154](end_span).
-    </p>
-
-    <h3>Kabanata 9: Paikot na Daloy ng Ekonomiya</h3>
-    <ul>
-        <li data-en="<strong>Circular Flow &amp; Quesnay (1758):</strong> Money, goods, and services circulate continuously; one sector's spending is another's income. First illustrated by <strong>François Quesnay</strong> in <em>'Tableau Économique'</em> (1758).">
-            <strong>Paikot na Daloy at Quesnay (1758):</strong> Tuloy-tuloy na umiikot ang salapi, produkto, at serbisyo; ang paggasta ng isa ay kita ng iba. Unang inilarawan ni <strong>François Quesnay</strong> sa <em>"Tableau Économique"</em> (1758)[span_155](start_span)[span_155](end_span).
-        </li>
-        <li data-en="<strong>5 Sectors &amp; Models 1–5:</strong> <em>Households</em>, <em>Firms/Business</em>, <em>Financial Market</em>, <em>Government</em>, and <em>Foreign Sector</em>. Model 1: producer &amp; consumer are one. Model 2: households supply factors (wages, rent, interest, entrepreneur income) &amp; buy finished goods; firms pay production expenses. Model 3: financial market channels savings into loans/investment with interest. Model 4: government collects taxes and funds public services/programs (scholarships, pensions, PhilHealth, subsidies). Model 5: foreign sector brings imports, exports, foreign investment/loans, and OFW opportunities.">
-            <strong>5 Sektor at Mga Modelo 1–5:</strong> <em>Sambahayan</em>, <em>Bahay-kalakal</em>, <em>Pamilihang Pinansiyal</em>, <em>Pamahalaan</em>, at <em>Panlabas na Sektor</em>. Modelo 1: iisa ang prodyuser at konsiyumer. Modelo 2: nagbibigay ng salik ang sambahayan (pasahod, renta, interes, kita ng entreprenyur) at bumibili ng tapos na produkto; gumagastos sa produksiyon ang bahay-kalakal. Modelo 3: pinagdadaluyan ng ipon ang pamilihang pinansiyal para sa pautang/pamumuhunan at interes. Modelo 4: naniningil ng buwis ang pamahalaan para sa serbisyo at ayuda (<em>scholarship</em>, pensiyon, <em>PhilHealth</em>, subsidyo). Modelo 5: may <em>import</em>, <em>eksport</em>, dayuhang pamumuhunan/pautang, at trabaho sa ibang bansa[span_156](start_span)[span_156](end_span)[span_157](start_span)[span_157](end_span)[span_158](start_span)[span_158](end_span)[span_159](start_span)[span_159](end_span)[span_160](start_span)[span_160](end_span).
-        </li>
-    </ul>
-
-    <h3>Kabanata 10: Pagsukat ng Pambansang Produkto at Kita</h3>
-    <ul>
-        <li data-en="<strong>Market Price, Approaches &amp; Value-Added:</strong> Market prices aggregate goods of different units. Main approaches: <em>National Product / Expenditure Approach</em> and <em>National Income Approach</em>. Use <strong>value-added</strong> on <em>intermediate</em> vs. <em>final products</em> to avoid <strong>double counting error</strong>.">
-            <strong>Presyo, Paraan at Value-Added:</strong> Pinagsasama ang iba't ibang yunit gamit ang presyo sa pamilihan. Pangunahing paraan: <em>National Product / Expenditure Approach</em> at <em>National Income Approach</em>. Gamitin ang <strong>value-added</strong> sa <em>intermediate</em> vs. <em>final product</em> upang maiwasan ang <strong>double counting error</strong>[span_161](start_span)[span_161](end_span)[span_162](start_span)[span_162](end_span)[span_163](start_span)[span_163](end_span).
-        </li>
-        <li data-en="<strong>GDP, GNI, Formulas, Limitations &amp; HDI:</strong> $\\text{GDP} = C + G + I + (X - M)$ (output within territory; largest <em>product account</em>). $\\text{GNI} = \\text{GDP} + \\text{NFIA}$ or $C + I + G + (X - M) + \\text{NFIA}$ (income of citizens locally &amp; abroad; largest <em>income account</em>); Income approach adds <em>Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA</em>. Excludes unpaid volunteer work, home upkeep, informal/black market, second-hand goods, externalities, and consumption's health/life effects. <strong>HDI</strong> (UN/UNDP 2025 report): Philippines scored <strong>0.720</strong> (rank <strong>117th</strong> of 193; <em>high human development</em>, below East Asia &amp; Pacific average of <strong>0.775</strong>).">
-            <strong>GDP, GNI, Pormula, Limitasyon at HDI:</strong> $\\text{GDP} = C + G + I + (X - M)$ (produksiyon sa loob ng teritoryo; pinakamalaking <em>product account</em>). $\\text{GNI} = \\text{GDP} + \\text{NFIA}$ o $C + I + G + (X - M) + \\text{NFIA}$ (kita ng mamamayan sa loob at labas ng bansa; pinakamalaking <em>income account</em>); sa <em>Income approach</em>: <em>Sahod + Renta + Interes + Tubo + Indirect Taxes + Depreciation + NFIA</em>. Hindi kasama ang boluntaryong paggawa, pag-aayos ng sariling bahay, impormal/<em>black market</em>, <em>second-hand</em>, <em>externalities</em>, at epekto sa kalusugan/buhay. <strong>HDI</strong> (UNDP 2025): iskor ng Pilipinas <strong>0.720</strong> (ika-<strong>117</strong> sa 193; <em>high human development</em>, mas mababa sa <strong>0.775</strong> ng East Asia at Pacific)[span_164](start_span)[span_164](end_span)[span_165](start_span)[span_165](end_span)[span_166](start_span)[span_166](end_span)[span_167](start_span)[span_167](end_span)[span_168](start_span)[span_168](end_span).
-        </li>
-    </ul>
-
-    <h3>Kabanata 11: Unemployment Bilang Suliraning Pang-Ekonomiya</h3>
-    <ul>
-        <li data-en="<strong>Unemployment &amp; Economic Cycle:</strong> Capable and willing workers lack suitable jobs; <em>recession</em> is 2 consecutive quarters (6 months) of negative GDP/GNI growth toward the <em>trough/depression</em> (PH unemployment: <strong>5.1%</strong> in 2019 to <strong>10.3%</strong> in 2020 per PSA).">
-            <strong>Unemployment at Economic Cycle:</strong> May kakayahan at kagustuhang magtrabaho ngunit kulang ang mapapasukang trabaho; ang <em>recession</em> ay 2 magkasunod na <em>quarter</em> (6 na buwan) ng negatibong paglago patungong <em>trough/depression</em> (unemployment sa PH: <strong>5.1%</strong> noong 2019 at <strong>10.3%</strong> noong 2020 ayon sa PSA)[span_169](start_span)[span_169](end_span)[span_170](start_span)[span_170](end_span).
-        </li>
-        <li data-en="<strong>5 Types, Impacts &amp; Programs:</strong> <em>Cyclical</em> (recession), <em>Seasonal</em> (weather/seasons/occasions), <em>Structural</em> (production/distribution shifts like RFID on SLEX/NLEX), <em>Institutional</em> (policy shifts like CSE or agency abolition/DOGE), and <em>Frictional</em> (switching jobs for better pay/growth; signs of high employment). Impacts: higher poverty (<strong>16.7%</strong> in 2018 to <strong>18.1%</strong> in 2021) and hunger (<strong>10.7%</strong> in 2023 to <strong>20.2%</strong> in 2024 per PSA), lack of income for food/medicine, and informal work. Programs: <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962)</strong> and DOLE's <strong>TUPAD</strong>.">
-            <strong>5 Uri, Epekto at Programa:</strong> <em>Cyclical</em> (<em>recession</em>), <em>Seasonal</em> (panahon/okasyon), <em>Structural</em> (pagbabago sa produksiyon/distribusyon gaya ng RFID sa SLEX/NLEX), <em>Institutional</em> (patakaran gaya ng CSE o pagbuwag sa ahensiya/DOGE), at <em>Frictional</em> (paglipat para sa mas magandang oportunidad; palatandaan ng mataas na empleo). Epekto: pagtaas ng kahirapan (<strong>16.7%</strong> noong 2018 sa <strong>18.1%</strong> noong 2021) at kagutuman (<strong>10.7%</strong> noong 2023 sa <strong>20.2%</strong> noong 2024 ayon sa PSA), kakulangan sa kita sa pagkain/gamot, at impormal na trabaho. Programa: <strong>Trabaho Para sa Bayan (TBP) Plan 2025–2034 (RA 11962)</strong> at <strong>TUPAD</strong> ng DOLE[span_171](start_span)[span_171](end_span)[span_172](start_span)[span_172](end_span)[span_173](start_span)[span_173](end_span)[span_174](start_span)[span_174](end_span).
-        </li>
-    </ul>
-
-    <h3>Kabanata 12: Implasyon Bilang Suliraning Pang-Ekonomiya</h3>
-    <ul>
-        <li data-en="<strong>Inflation &amp; 4 Types:</strong> Rise in price level over time. <em>Creeping</em> (<strong>1%–3%</strong>, up to 3%), <em>Walking</em> (<strong>3%–10%</strong>, above 3% up to 10%; PH 2021–2023), <em>Galloping</em> (<strong>10%–50%</strong>; Angola &amp; Argentina 2024), and <em>Hyperinflation</em> (<strong>50%+ per month</strong>; Germany 1920s, Zimbabwe 2000s, Venezuela 2010s).">
-            <strong>Implasyon at 4 na Uri:</strong> Pagtaas sa antas ng presyo sa takdang panahon. <em>Creeping</em> (<strong>1%–3%</strong>, hindi hihigit sa 3%), <em>Walking</em> (<strong>3%–10%</strong>, higit sa 3% hanggang 10%; PH 2021–2023), <em>Galloping</em> (<strong>10%–50%</strong>; Angola at Argentina 2024), at <em>Hyperinflation</em> (<strong>50%+ kada buwan</strong>; Germany 1920s, Zimbabwe 2000s, Venezuela 2010s)[span_175](start_span)[span_175](end_span)[span_176](start_span)[span_176](end_span)[span_177](start_span)[span_177](end_span)[span_178](start_span)[span_178](end_span)[span_179](start_span)[span_179](end_span).
-        </li>
-        <li data-en="<strong>Causes (Included), Effects &amp; Solutions:</strong> <em>Demand-pull inflation</em> (excess demand over supply / excess money in circulation) and <em>cost-push inflation</em> (higher input costs like oil/<em>oil-push</em> or wages/<em>wage inflation</em>). Effects: lower money value/purchasing power, higher production costs, and costlier schooling/healthcare. Solutions: microeconomic smart allocation, energy efficiency, alternative goods; macroeconomic <strong>fiscal policy</strong> and <strong>BSP monetary policy</strong>.">
-            <strong>Mga Dahilan (Kasama), Epekto at Solusyon:</strong> <em>Demand-pull inflation</em> (labis na <em>demand</em> kaysa <em>suplay</em> o sobrang pera sa sirkulasyon) at <em>cost-push inflation</em> (mataas na gastos sa salik gaya ng petrolyo/<em>oil-push</em> o sahod/<em>wage inflation</em>). Epekto: pagbaba ng halaga ng pera, mahal na produksiyon, at mahal na edukasyon/pagpapagamot. Solusyon: matalinong pag-aalokasyon, pagtitipid sa kuryente, at alternatibong produkto sa maykroekonomiks; <strong>patakarang piskal</strong> at <strong>patakarang pananalapi ng BSP</strong> sa makroekonomiks[span_180](start_span)[span_180](end_span)[span_181](start_span)[span_181](end_span)[span_182](start_span)[span_182](end_span)[span_183](start_span)[span_183](end_span)[span_184](start_span)[span_184](end_span).
-        </li>
-    </ul>
-</div>
-
 <script>
+    (function () {
+        const DEFAULT_LESSON = "lesson1";
+        const navLinks = Array.from(document.querySelectorAll(".lesson-nav a[data-lesson]"));
+        const panels = Array.from(document.querySelectorAll(".lesson-panel"));
+        const validIds = new Set(panels.map((panel) => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, "").trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach((panel) => {
+                panel.classList.toggle("is-active", panel.id === activeId);
+            });
+
+            navLinks.forEach((link) => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle("active", isMatch);
+                link.setAttribute("aria-current", isMatch ? "page" : "false");
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, "", `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: "instant" });
+            });
+        });
+
+        const jumpBtn = document.getElementById("btn-jump-reviewer");
+        if (jumpBtn) {
+            jumpBtn.addEventListener("click", () => {
+                renderLesson("lesson5", false);
+                window.location.hash = "#lesson5";
+                window.scrollTo({ top: 0, behavior: "instant" });
+            });
+        }
+
+        window.addEventListener("hashchange", () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+
     document.querySelectorAll('[data-en]').forEach((el) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -611,42 +808,118 @@
 
         el.append(btn, box);
     });
-
-    function smoothTweenScrollTo(targetEl, duration = 750) {
-        if (!targetEl) return;
-        const startY = window.scrollY || window.pageYOffset;
-        const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 24;
-        const endY = Math.max(0, targetEl.getBoundingClientRect().top + startY - marginTop);
-        const distance = endY - startY;
-        const startTime = performance.now();
-
-        function easeInOutCubic(t) {
-            return t < 0.5
-                ? 4 * t * t * t
-                : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        function step(now) {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = easeInOutCubic(progress);
-            window.scrollTo(0, startY + distance * eased);
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
-        }
-
-        requestAnimationFrame(step);
-    }
-
-    document.getElementById('btn-jump-reviewer').addEventListener('click', () => {
-        smoothTweenScrollTo(document.getElementById('full-reviewer-9-12'), 750);
-    });
 </script>
 
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
+<script>
+    const AP_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl) ? CHAT_CONFIG.apiUrl : '/api/chat';
+    let currentApQuestions = [];
+
+    async function generateApQuiz() {
+        const selectedLessons = Array.from(document.querySelectorAll('input[name="ap-topic"]:checked'))
+            .map(cb => cb.value);
+
+        const difficulty = document.getElementById('ap-quiz-difficulty').value;
+        const btn = document.getElementById('btn-generate-ap-quiz');
+        const status = document.getElementById('ap-quiz-status');
+        const container = document.getElementById('ap-quiz-container');
+        const checkBtn = document.getElementById('btn-check-ap-quiz');
+        const scoreDiv = document.getElementById('ap-quiz-score');
+
+        if (selectedLessons.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Pumili muna ng kahit isang aralin (Kabanata) bago gumawa ng quiz.</p>';
+            return;
+        }
+
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Gumagawa ng bagong pagsusulit para sa napiling aralin... maghintay sandali.</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: "Focus on clear recall of definitions, economists/laws (e.g., François Quesnay, RA 11962, TUPAD, BSP), the 5 sectors, 4 types of inflation ranges, and basic classifications in Filipino.",
+            medium: "Focus on situational identification and application—such as identifying which circular flow model applies, classifying types of unemployment (cyclical, seasonal, structural, institutional, frictional), or distinguishing demand-pull vs. cost-push inflation scenarios.",
+            hard: "Create multi-step analytical and computational questions in Filipino—including computing GDP = C + G + I + (X - M), GNI = GDP + NFIA, Income Approach GNI, Gross Value-Added vs. double counting error, or evaluating combined macroeconomic effects and fiscal/monetary policy responses."
+        };
+
+        const systemInstruction = `Generate 5 multiple-choice questions in Filipino (Tagalog, matching Philippine Grade 9 Araling Panlipunan Ekonomiks terminology) for Grade 9 Araling Panlipunan.
+SELECTED LESSONS TO COVER: ${selectedLessons.join(' | ')}.
+DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Distribute the 5 questions across the selected lessons only.
+
+Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+[
+  {
+    "question": "Buong tanong dito sa Filipino",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Malinaw na paliwanag at solusyon sa Filipino"
+  }
+]`;
+
+        try {
+            const response = await fetch(AP_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'ap'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            currentApQuestions = JSON.parse(cleanedJson);
+
+            renderApQuiz(currentApQuestions);
+            status.innerHTML = '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Hindi makagawa ng quiz ngayon. Suriin ang API endpoint o subukan muli pagkalipas ng ilang segundo.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderApQuiz(questions) {
+        const container = document.getElementById('ap-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
+            <div class="quiz-question" id="ap-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="ap-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="ap-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeApQuiz() {
+        let score = 0;
+        currentApQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="ap-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`ap-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Tama!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Mali.</strong> Tamang sagot: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('ap-quiz-score').innerHTML = `Iskor: ${score} / ${currentApQuestions.length}`;
+    }
+</script>
 </body>
 </html>
