@@ -3,26 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research 9 – Quarter 3</title>
+    <title>Research 9 – 3rd Quarter Reviewer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
     <script src="auth-guard.js"></script>
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-research-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-research-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+        }
+    </style>
 </head>
 <body data-subject="research">
 
 <div class="container">
     <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <h1>Research (TO BE ADDED)</h1>
-  
+    <h1>Research 9 – 3rd Quarter Notes</h1>
+
+    <!-- LESSON SWITCHER (#lesson1 to #lesson2) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Intro to APA Style</a>
+        <a href="#lesson2" data-lesson="lesson2" class="btn-quiz-jump">Research Practice Quiz</a>
+    </nav>
+
+    <!-- LESSON 1: INTRODUCTION TO APA STYLE -->
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Introduction to APA Style">
+        <h2>1. Introduction to APA Style (7th Edition)</h2>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>What is APA?</strong> <strong>APA</strong> stands for the <em>American Psychological Association</em>. It is the standard citation and formatting style used in the social sciences, education, psychology, business, and school research papers.</li>
+            <li><strong>Current Edition:</strong> The <strong>APA 7th Edition</strong> (published October 2019) is the active standard used in academic writing.</li>
+            <li><strong>Why Do We Cite Sources?</strong>
+                <ol>
+                    <li><strong>Avoid Plagiarism:</strong> Gives proper credit to the original authors for their ideas, data, and exact words.</li>
+                    <li><strong>Build Credibility:</strong> Proves that your claims are backed by reliable, verifiable evidence.</li>
+                    <li><strong>Help Readers Trace Sources:</strong> Allows readers or panelists to locate the exact books, articles, or websites you used.</li>
+                </ol>
+            </li>
+            <li><strong>Two-Part Citation System:</strong> Every source used in an APA paper must appear in <strong>two places</strong>:
+                <ul>
+                    <li><em>In-Text Citation:</em> Brief pointer inside the body paragraph (Author, Year).</li>
+                    <li><em>Reference List Entry:</em> Complete bibliographic details at the end of the paper so the reader can find the source.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Quoting vs. Paraphrasing vs. Summarizing</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>What It Means</th>
+                    <th>APA Citation Requirement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Direct Quotation</strong></td>
+                    <td>Copying the author's exact words inside quotation marks (<code>"..."</code>).</td>
+                    <td>Author, Year, <strong>and Page/Paragraph number</strong> (e.g., <code>p. 45</code> or <code>para. 3</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Paraphrasing</strong></td>
+                    <td>Restating a specific idea or passage in your own words and sentence structure.</td>
+                    <td>Author and Year (page number optional, though helpful). <strong>Preferred in APA.</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Summarizing</strong></td>
+                    <td>Condensing the main points of an entire article, chapter, or study into a brief overview.</td>
+                    <td>Author and Year.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <blockquote>
+            <strong>Key Rule:</strong> Even if you rewrite an idea completely in your own words (paraphrasing), you <strong>must still cite the source</strong>. Presenting someone else's idea without credit is still plagiarism.
+        </blockquote>
+    </section>
+
+    <!-- LESSON 2: RESEARCH PRACTICE QUIZ -->
+    <section id="lesson2" class="lesson-panel" aria-label="Research Practice Quiz">
+        <div class="quiz-box" id="research-quiz-section">
+            <h2>Research 9 Practice Quiz – Intro to APA Style</h2>
+            <p>Choose a difficulty level and test your knowledge of APA 7th Edition basics.</p>
+
+            <div class="quiz-controls">
+                <select id="research-quiz-difficulty" aria-label="Quiz Difficulty">
+                    <option value="all">All Questions (6 Items)</option>
+                    <option value="easy">Easy – Core APA Concepts</option>
+                    <option value="medium">Medium – Quoting, Paraphrasing &amp; Summarizing</option>
+                </select>
+                <button type="button" id="btn-load-research-quiz" onclick="renderResearchQuiz()">Load Quiz</button>
+            </div>
+
+            <div id="research-quiz-container"></div>
+            <button type="button" id="btn-check-research-quiz" style="display:none; margin-top:15px;" onclick="gradeResearchQuiz()">Check My Answers</button>
+            <div id="research-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
+
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+
+    const RESEARCH_QUIZ_BANK = [
+        {
+            level: 'easy',
+            question: 'What does APA stand for in academic research?',
+            options: [
+                'A. American Psychological Association',
+                'B. Academic Publishing Alliance',
+                'C. Association of Psychology Authors',
+                'D. American Press Association'
+            ],
+            answerIndex: 0,
+            explanation: 'APA stands for the American Psychological Association, commonly used in social sciences, education, psychology, business, and research.'
+        },
+        {
+            level: 'easy',
+            question: 'Which edition of APA is the active standard covered in your notes?',
+            options: [
+                'A. APA 5th Edition',
+                'B. APA 6th Edition',
+                'C. APA 7th Edition',
+                'D. APA 8th Edition'
+            ],
+            answerIndex: 2,
+            explanation: 'The APA 7th Edition (published October 2019) is the active standard.'
+        },
+        {
+            level: 'easy',
+            question: 'What are the two places every cited source must appear in an APA paper?',
+            options: [
+                'A. Title page and abstract',
+                'B. In-text citation and reference list entry',
+                'C. Footnote and appendix',
+                'D. Introduction and conclusion'
+            ],
+            answerIndex: 1,
+            explanation: 'APA uses a two-part system: an in-text citation in the body paragraph and a full reference list entry at the end.'
+        },
+        {
+            level: 'medium',
+            question: 'Which citation details are required for a direct quotation in APA 7th Edition?',
+            options: [
+                'A. Author and Year only',
+                'B. Year and title only',
+                'C. Author, Year, and Page or Paragraph number',
+                'D. Only the reference list entry at the end'
+            ],
+            answerIndex: 2,
+            explanation: 'Direct quotations require Author, Year, and a specific locator such as a page number (p. 45) or paragraph number (para. 3).'
+        },
+        {
+            level: 'medium',
+            question: 'Which method is generally preferred in APA and requires citing the source even when written in your own words?',
+            options: [
+                'A. Paraphrasing',
+                'B. Copying without quotation marks',
+                'C. Guessing the year',
+                'D. Skipping the reference list'
+            ],
+            answerIndex: 0,
+            explanation: 'Paraphrasing restates a specific idea in your own words and sentence structure, is preferred in APA, and still requires an in-text citation (Author, Year).'
+        },
+        {
+            level: 'medium',
+            question: 'Condensing the main points of an entire article, chapter, or study into a brief overview is called:',
+            options: [
+                'A. Direct quotation',
+                'B. Summarizing',
+                'C. Plagiarizing',
+                'D. Formatting'
+            ],
+            answerIndex: 1,
+            explanation: 'Summarizing condenses the main points of an entire source into a brief overview and cites Author and Year.'
+        }
+    ];
+
+    let activeResearchQuestions = [];
+
+    function renderResearchQuiz() {
+        const difficulty = document.getElementById('research-quiz-difficulty').value;
+        activeResearchQuestions = difficulty === 'all'
+            ? RESEARCH_QUIZ_BANK
+            : RESEARCH_QUIZ_BANK.filter(q => q.level === difficulty);
+
+        const container = document.getElementById('research-quiz-container');
+        const checkBtn = document.getElementById('btn-check-research-quiz');
+        const scoreDiv = document.getElementById('research-quiz-score');
+
+        scoreDiv.innerHTML = '';
+        checkBtn.style.display = 'inline-block';
+
+        container.innerHTML = activeResearchQuestions.map((q, qIdx) => `
+            <div class="quiz-question" id="res-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="res-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="res-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeResearchQuiz() {
+        let score = 0;
+        activeResearchQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="res-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`res-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('research-quiz-score').innerHTML = `Score: ${score} / ${activeResearchQuestions.length}`;
+    }
+
+    renderResearchQuiz();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
 </body>
 </html>
-
