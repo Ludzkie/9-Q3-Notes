@@ -62,3 +62,21 @@ export const logIn = action({
     return { ok: true, username: user.username };
   },
 });
+
+export const deleteAccount = action({
+  args: {
+    username: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const normalized = args.username.trim().toLowerCase();
+    if (!normalized) {
+      throw new Error("Username is required.");
+    }
+
+    await ctx.runMutation(internal.users.deleteUserByUsername, {
+      username: normalized,
+    });
+
+    return { ok: true };
+  },
+});
