@@ -21,6 +21,26 @@
             border: 1px solid var(--border-glow, #3a506b);
             background: var(--bg-surface, rgba(0, 0, 0, 0.2));
         }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.12));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
         .quiz-controls {
             display: flex;
             flex-wrap: wrap;
@@ -48,6 +68,15 @@
             color: var(--ink-on-accent, #0b132b);
             border: none;
             font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-meta {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
         }
         .quiz-question {
             margin-bottom: 18px;
@@ -352,23 +381,43 @@
         </blockquote>
     </section>
 
-    <!-- LESSON 5: VALUES PRACTICE QUIZ -->
+    <!-- LESSON 5: AI VALUES PRACTICE QUIZ -->
     <section id="lesson5" class="lesson-panel" aria-label="Values Practice Quiz">
         <div class="quiz-box" id="values-quiz-section">
-            <h2>Values Education 9 Practice Quiz (Lessons 1–4)</h2>
-            <p>Choose a topic filter to review Social Justice, Work Efficiency, Hardwork &amp; Frugality, and Time Management.</p>
+            <h2>Values Education 9 AI Practice Quiz</h2>
+            <p>Check one or more lessons at the same time, pick a difficulty level, and generate fresh AI questions that won't repeat.</p>
 
-            <div class="quiz-controls">
-                <select id="values-quiz-topic" aria-label="Quiz Topic">
-                    <option value="all">All Quarter 3 Lessons (8 Items)</option>
-                    <option value="justice">Lesson 1 – Social Justice</option>
-                    <option value="efficiency">Lesson 2 – Work Efficiency</option>
-                    <option value="virtues">Lesson 3 – Hardwork, Determination &amp; Frugality</option>
-                    <option value="time">Lesson 4 – Time Management</option>
-                </select>
-                <button type="button" id="btn-load-values-quiz" onclick="renderValuesQuiz()">Load Quiz</button>
+            <div class="quiz-lessons" id="values-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="values-topic" value="Lesson 1: Social Justice and Injustice (Justice, Social Justice, Equality vs. Equity, Principles, Forms of Injustice)" checked>
+                    Lesson 1: Social Justice &amp; Injustice
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="values-topic" value="Lesson 2: Work Efficiency (Kagalingan sa Paggawa, Efficiency vs. Effectiveness, Worker Qualities, Barriers)" checked>
+                    Lesson 2: Work Efficiency
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="values-topic" value="Lesson 3: Hardwork (Kasipagan), Determination (Pagpupunyagi), and Frugality (Pagtitipid vs. Kakuriputan)" checked>
+                    Lesson 3: Hardwork, Determination &amp; Frugality
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="values-topic" value="Lesson 4: Time Management (Non-renewable time, Eisenhower Priority Matrix Quadrants 1–4, Pomodoro Technique, Punctuality)" checked>
+                    Lesson 4: Time Management
+                </label>
             </div>
 
+            <div class="quiz-controls">
+                <select id="values-quiz-difficulty" aria-label="Quiz Difficulty">
+                    <option value="easy">Easy – Core Definitions &amp; Concepts</option>
+                    <option value="medium">Medium – Situational Application &amp; Comparison</option>
+                    <option value="hard">Hard – Priority Matrix &amp; Deep Scenario Analysis</option>
+                </select>
+                <button type="button" id="btn-generate-values-quiz" onclick="generateValuesQuiz()">Generate 5 New Questions</button>
+                <button type="button" id="btn-reset-values-history" onclick="resetValuesQuizHistory()">Reset Seen Questions</button>
+            </div>
+
+            <div class="quiz-meta" id="values-quiz-meta">Unique questions generated this session: 0</div>
+            <div id="values-quiz-status"></div>
             <div id="values-quiz-container"></div>
             <button type="button" id="btn-check-values-quiz" style="display:none; margin-top:15px;" onclick="gradeValuesQuiz()">Check My Answers</button>
             <div id="values-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
@@ -426,122 +475,133 @@
 
         renderLesson(resolveLessonId(), true);
     })();
+</script>
+<script src="theme.js"></script>
+<script src="chat-config.js"></script>
+<script src="chat.js"></script>
+<script>
+    const VALUES_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl)
+        ? CHAT_CONFIG.apiUrl
+        : '/api/chat';
 
-    const VALUES_QUIZ_BANK = [
-        {
-            topic: 'justice',
-            question: 'What is the difference between equity and equality in social justice?',
-            options: [
-                'A. Equity gives everyone the exact same thing; equality adjusts to needs',
-                'B. Equity gives individuals what they need based on circumstances; equality gives the same resources regardless of starting point',
-                'C. Equity applies only to laws; equality applies only to money',
-                'D. There is no difference between them'
-            ],
-            answerIndex: 1,
-            explanation: 'Equity tailors support to a person’s circumstances and disadvantages so they can succeed, whereas equality gives everyone identical treatment or resources regardless of starting point.'
-        },
-        {
-            topic: 'justice',
-            question: 'Which social justice principle prioritizes protecting and uplifting the poor, marginalized, and powerless?',
-            options: [
-                'A. Preferential Option for the Vulnerable',
-                'B. Mediocre Mindset',
-                'C. Stinginess (Kakuriputan)',
-                'D. Procrastination'
-            ],
-            answerIndex: 0,
-            explanation: 'Preferential Option for the Vulnerable calls on society to prioritize protecting and uplifting those who are poor, marginalized, or powerless.'
-        },
-        {
-            topic: 'efficiency',
-            question: 'Which habit is a barrier to work efficiency?',
-            options: [
-                'A. Having a clear goal before starting',
-                'B. Taking pride in clean, accurate output',
-                'C. Constantly switching between schoolwork and social media notifications',
-                'D. Adapting to better methods'
-            ],
-            answerIndex: 2,
-            explanation: 'Distractions and multitasking—like switching between schoolwork and social media notifications—reduce concentration and increase errors.'
-        },
-        {
-            topic: 'efficiency',
-            question: 'Work efficiency involves producing high-quality results with minimal wasted time, effort, and resources while:',
-            options: [
-                'A. Doing the bare minimum just to pass',
-                'B. Doing things right (efficiency) and doing the right things (effectiveness)',
-                'C. Waiting until the deadline to start',
-                'D. Ignoring feedback from others'
-            ],
-            answerIndex: 1,
-            explanation: 'Work efficiency combines doing things right (efficiency) with doing the right things (effectiveness) to achieve quality results without waste.'
-        },
-        {
-            topic: 'virtues',
-            question: 'Which virtue sustains your effort when facing obstacles, failures, or discouragement?',
-            options: [
-                'A. Determination / Perseverance (Pagpupunyagi)',
-                'B. Laziness (Katamaran)',
-                'C. Stinginess (Kakuriputan)',
-                'D. Impulsiveness'
-            ],
-            answerIndex: 0,
-            explanation: 'Determination or perseverance (pagpupunyagi) is the resilience to keep going despite difficulties, setbacks, or fatigue.'
-        },
-        {
-            topic: 'virtues',
-            question: 'How does frugality (pagtitipid) differ from stinginess (kakuriputan)?',
-            options: [
-                'A. Frugality hoards out of greed; stinginess spends wisely',
-                'B. Frugality manages resources wisely and avoids waste while remaining generous; stinginess hoards out of greed and refuses to help',
-                'C. Frugality means never buying needs',
-                'D. Stinginess is a type of time management'
-            ],
-            answerIndex: 1,
-            explanation: 'Frugality is mindful, responsible use of resources so you can save and share, whereas stinginess hoards out of greed and refuses to help even when capable.'
-        },
-        {
-            topic: 'time',
-            question: 'In the Eisenhower Priority Matrix, where do advance reviewing and long-term projects belong?',
-            options: [
-                'A. Quadrant 1 (Urgent & Important)',
-                'B. Quadrant 2 (Not Urgent, but Important)',
-                'C. Quadrant 3 (Urgent, but Not Important)',
-                'D. Quadrant 4 (Not Urgent & Not Important)'
-            ],
-            answerIndex: 1,
-            explanation: 'Advance reviewing, long-term projects, and skill-building are Not Urgent, but Important (Quadrant 2)—the zone to schedule and prioritize.'
-        },
-        {
-            topic: 'time',
-            question: 'In the Pomodoro Technique described in your notes, how long is one focused study interval followed by a short break?',
-            options: [
-                'A. 10 minutes study / 10 minutes break',
-                'B. 25 minutes study / 5 minutes break',
-                'C. 50 minutes study / 15 minutes break',
-                'D. 60 minutes study / 2 minutes break'
-            ],
-            answerIndex: 1,
-            explanation: 'The Pomodoro Technique uses 25 minutes of focused study followed by a 5-minute break, with a longer 15–20 minute rest after 4 cycles.'
+    let currentValuesQuestions = [];
+    const seenValuesQuestions = new Set();
+
+    function normalizeQuestionKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function updateValuesHistoryMeta() {
+        const metaEl = document.getElementById('values-quiz-meta');
+        if (metaEl) {
+            metaEl.textContent = `Unique questions generated this session: ${seenValuesQuestions.size}`;
         }
-    ];
+    }
 
-    let activeValuesQuestions = [];
+    function resetValuesQuizHistory() {
+        seenValuesQuestions.clear();
+        updateValuesHistoryMeta();
+        document.getElementById('values-quiz-status').innerHTML =
+            '<p><em>Seen question history cleared. Next generation can draw from any subtopic again.</em></p>';
+    }
 
-    function renderValuesQuiz() {
-        const topic = document.getElementById('values-quiz-topic').value;
-        activeValuesQuestions = topic === 'all'
-            ? VALUES_QUIZ_BANK
-            : VALUES_QUIZ_BANK.filter(q => q.topic === topic);
+    async function generateValuesQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="values-topic"]:checked'))
+            .map(cb => cb.value);
+        const difficulty = document.getElementById('values-quiz-difficulty').value;
 
+        const btn = document.getElementById('btn-generate-values-quiz');
+        const status = document.getElementById('values-quiz-status');
         const container = document.getElementById('values-quiz-container');
         const checkBtn = document.getElementById('btn-check-values-quiz');
         const scoreDiv = document.getElementById('values-quiz-score');
 
-        scoreDiv.innerHTML = '';
-        checkBtn.style.display = 'inline-block';
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Please check at least one lesson before generating a quiz.</p>';
+            return;
+        }
 
-        container.innerHTML = activeValuesQuestions.map((q, qIdx) => `
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Generating fresh, non-repeating AI questions for your selected lessons...</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: 'Focus on clear definitions, core principles, virtues vs. opposites (e.g., frugality vs. stinginess, hardwork vs. laziness), and basic facts.',
+            medium: 'Focus on realistic student/school/community scenarios requiring classification (e.g., equality vs. equity, social justice vs. injustice, efficiency barriers, or choosing the right virtue).',
+            hard: 'Create nuanced scenario-based questions—such as Eisenhower Priority Matrix trade-offs, competing school/work demands, or distinguishing subtle differences between related concepts.'
+        };
+
+        const avoidList = Array.from(seenValuesQuestions).slice(-25);
+        const avoidInstruction = avoidList.length > 0
+            ? `\nDO NOT repeat or rephrase any of these previously asked questions:\n- ${avoidList.join('\n- ')}`
+            : '';
+
+        const systemInstruction = `Generate 5 original multiple-choice questions for Grade 9 Values Education.
+SELECTED LESSONS (mix and distribute across ONLY these checked lessons): ${selectedTopics.join(' | ')}.
+DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
+
+Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+[
+  {
+    "question": "Question text here",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Clear explanation of why the answer is right"
+  }
+]`;
+
+        try {
+            const response = await fetch(VALUES_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'values'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                throw new Error('Invalid quiz format');
+            }
+
+            const freshQuestions = parsed.filter(q => {
+                const key = normalizeQuestionKey(q.question);
+                if (!key || seenValuesQuestions.has(key)) return false;
+                seenValuesQuestions.add(key);
+                return true;
+            });
+
+            currentValuesQuestions = freshQuestions.length > 0 ? freshQuestions : parsed;
+            updateValuesHistoryMeta();
+            renderValuesQuiz(currentValuesQuestions);
+
+            status.innerHTML = freshQuestions.length < parsed.length
+                ? `<p><em>Filtered out ${parsed.length - freshQuestions.length} duplicate question(s) so your set stays fresh.</em></p>`
+                : '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Could not generate AI questions right now. Check your /api/chat endpoint or try again.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderValuesQuiz(questions) {
+        const container = document.getElementById('values-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
             <div class="quiz-question" id="val-q-block-${qIdx}">
                 <p><strong>${qIdx + 1}. ${q.question}</strong></p>
                 ${q.options.map((opt, oIdx) => `
@@ -556,7 +616,7 @@
 
     function gradeValuesQuiz() {
         let score = 0;
-        activeValuesQuestions.forEach((q, qIdx) => {
+        currentValuesQuestions.forEach((q, qIdx) => {
             const selected = document.querySelector(`input[name="val-q-${qIdx}"]:checked`);
             const expDiv = document.getElementById(`val-exp-${qIdx}`);
             expDiv.style.display = 'block';
@@ -571,13 +631,8 @@
             }
         });
 
-        document.getElementById('values-quiz-score').innerHTML = `Score: ${score} / ${activeValuesQuestions.length}`;
+        document.getElementById('values-quiz-score').innerHTML = `Score: ${score} / ${currentValuesQuestions.length}`;
     }
-
-    renderValuesQuiz();
 </script>
-<script src="theme.js"></script>
-<script src="chat-config.js"></script>
-<script src="chat.js"></script>
 </body>
 </html>
