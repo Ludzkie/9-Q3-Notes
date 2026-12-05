@@ -97,23 +97,21 @@
 
 <script src="theme.js"></script>
 <script>
-    function clearSessionAndRedirect() {
-        localStorage.clear();
-        sessionStorage.clear();
-        window.location.href = "login.html"; // Change if your login page has a different filename
-    }
-
-    // Sign Out
+    // Sign Out using your built-in ClassReviewerAuth helper
     document.getElementById("signOutBtn").addEventListener("click", () => {
-        clearSessionAndRedirect();
+        if (window.ClassReviewerAuth && window.ClassReviewerAuth.logout) {
+            window.ClassReviewerAuth.logout();
+        } else {
+            sessionStorage.removeItem("crh_auth_session");
+            localStorage.removeItem("crh_auth_session");
+            window.location.replace("login.html");
+        }
     });
 
     // Delete Account
     document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
-        const username =
-            localStorage.getItem("username") ||
-            localStorage.getItem("currentUser") ||
-            sessionStorage.getItem("username");
+        const session = window.ClassReviewerAuth && window.ClassReviewerAuth.getSession();
+        const username = session && session.username;
 
         if (!username) {
             alert("Could not find your logged-in username. Please sign in again.");
@@ -142,7 +140,7 @@
             }
 
             alert("Your account has been deleted.");
-            clearSessionAndRedirect();
+            window.ClassReviewerAuth.logout();
         } catch (err) {
             alert(err.message);
             btn.disabled = false;
