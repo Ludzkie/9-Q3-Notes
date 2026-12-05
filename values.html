@@ -14,6 +14,74 @@
         .lesson-panel.is-active {
             display: block;
         }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-values-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-values-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+        }
     </style>
 </head>
 <body data-subject="values">
@@ -23,12 +91,13 @@
 
     <h1>Values Education 9 – 3rd Quarter Notes</h1>
 
-    <!-- LESSON SWITCHER (#lesson1 to #lesson4) -->
+    <!-- LESSON SWITCHER (#lesson1 to #lesson5) -->
     <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
         <a href="#lesson1" data-lesson="lesson1">Lesson 1: Social Justice</a>
         <a href="#lesson2" data-lesson="lesson2">Lesson 2: Work Efficiency</a>
         <a href="#lesson3" data-lesson="lesson3">Lesson 3: Hardwork &amp; Frugality</a>
         <a href="#lesson4" data-lesson="lesson4">Lesson 4: Time Management</a>
+        <a href="#lesson5" data-lesson="lesson5" class="btn-quiz-jump">Values Practice Quiz</a>
     </nav>
 
     <!-- LESSON 1: SOCIAL JUSTICE AND INJUSTICE -->
@@ -283,6 +352,29 @@
         </blockquote>
     </section>
 
+    <!-- LESSON 5: VALUES PRACTICE QUIZ -->
+    <section id="lesson5" class="lesson-panel" aria-label="Values Practice Quiz">
+        <div class="quiz-box" id="values-quiz-section">
+            <h2>Values Education 9 Practice Quiz (Lessons 1–4)</h2>
+            <p>Choose a topic filter to review Social Justice, Work Efficiency, Hardwork &amp; Frugality, and Time Management.</p>
+
+            <div class="quiz-controls">
+                <select id="values-quiz-topic" aria-label="Quiz Topic">
+                    <option value="all">All Quarter 3 Lessons (8 Items)</option>
+                    <option value="justice">Lesson 1 – Social Justice</option>
+                    <option value="efficiency">Lesson 2 – Work Efficiency</option>
+                    <option value="virtues">Lesson 3 – Hardwork, Determination &amp; Frugality</option>
+                    <option value="time">Lesson 4 – Time Management</option>
+                </select>
+                <button type="button" id="btn-load-values-quiz" onclick="renderValuesQuiz()">Load Quiz</button>
+            </div>
+
+            <div id="values-quiz-container"></div>
+            <button type="button" id="btn-check-values-quiz" style="display:none; margin-top:15px;" onclick="gradeValuesQuiz()">Check My Answers</button>
+            <div id="values-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
+
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
@@ -334,6 +426,155 @@
 
         renderLesson(resolveLessonId(), true);
     })();
+
+    const VALUES_QUIZ_BANK = [
+        {
+            topic: 'justice',
+            question: 'What is the difference between equity and equality in social justice?',
+            options: [
+                'A. Equity gives everyone the exact same thing; equality adjusts to needs',
+                'B. Equity gives individuals what they need based on circumstances; equality gives the same resources regardless of starting point',
+                'C. Equity applies only to laws; equality applies only to money',
+                'D. There is no difference between them'
+            ],
+            answerIndex: 1,
+            explanation: 'Equity tailors support to a person’s circumstances and disadvantages so they can succeed, whereas equality gives everyone identical treatment or resources regardless of starting point.'
+        },
+        {
+            topic: 'justice',
+            question: 'Which social justice principle prioritizes protecting and uplifting the poor, marginalized, and powerless?',
+            options: [
+                'A. Preferential Option for the Vulnerable',
+                'B. Mediocre Mindset',
+                'C. Stinginess (Kakuriputan)',
+                'D. Procrastination'
+            ],
+            answerIndex: 0,
+            explanation: 'Preferential Option for the Vulnerable calls on society to prioritize protecting and uplifting those who are poor, marginalized, or powerless.'
+        },
+        {
+            topic: 'efficiency',
+            question: 'Which habit is a barrier to work efficiency?',
+            options: [
+                'A. Having a clear goal before starting',
+                'B. Taking pride in clean, accurate output',
+                'C. Constantly switching between schoolwork and social media notifications',
+                'D. Adapting to better methods'
+            ],
+            answerIndex: 2,
+            explanation: 'Distractions and multitasking—like switching between schoolwork and social media notifications—reduce concentration and increase errors.'
+        },
+        {
+            topic: 'efficiency',
+            question: 'Work efficiency involves producing high-quality results with minimal wasted time, effort, and resources while:',
+            options: [
+                'A. Doing the bare minimum just to pass',
+                'B. Doing things right (efficiency) and doing the right things (effectiveness)',
+                'C. Waiting until the deadline to start',
+                'D. Ignoring feedback from others'
+            ],
+            answerIndex: 1,
+            explanation: 'Work efficiency combines doing things right (efficiency) with doing the right things (effectiveness) to achieve quality results without waste.'
+        },
+        {
+            topic: 'virtues',
+            question: 'Which virtue sustains your effort when facing obstacles, failures, or discouragement?',
+            options: [
+                'A. Determination / Perseverance (Pagpupunyagi)',
+                'B. Laziness (Katamaran)',
+                'C. Stinginess (Kakuriputan)',
+                'D. Impulsiveness'
+            ],
+            answerIndex: 0,
+            explanation: 'Determination or perseverance (pagpupunyagi) is the resilience to keep going despite difficulties, setbacks, or fatigue.'
+        },
+        {
+            topic: 'virtues',
+            question: 'How does frugality (pagtitipid) differ from stinginess (kakuriputan)?',
+            options: [
+                'A. Frugality hoards out of greed; stinginess spends wisely',
+                'B. Frugality manages resources wisely and avoids waste while remaining generous; stinginess hoards out of greed and refuses to help',
+                'C. Frugality means never buying needs',
+                'D. Stinginess is a type of time management'
+            ],
+            answerIndex: 1,
+            explanation: 'Frugality is mindful, responsible use of resources so you can save and share, whereas stinginess hoards out of greed and refuses to help even when capable.'
+        },
+        {
+            topic: 'time',
+            question: 'In the Eisenhower Priority Matrix, where do advance reviewing and long-term projects belong?',
+            options: [
+                'A. Quadrant 1 (Urgent & Important)',
+                'B. Quadrant 2 (Not Urgent, but Important)',
+                'C. Quadrant 3 (Urgent, but Not Important)',
+                'D. Quadrant 4 (Not Urgent & Not Important)'
+            ],
+            answerIndex: 1,
+            explanation: 'Advance reviewing, long-term projects, and skill-building are Not Urgent, but Important (Quadrant 2)—the zone to schedule and prioritize.'
+        },
+        {
+            topic: 'time',
+            question: 'In the Pomodoro Technique described in your notes, how long is one focused study interval followed by a short break?',
+            options: [
+                'A. 10 minutes study / 10 minutes break',
+                'B. 25 minutes study / 5 minutes break',
+                'C. 50 minutes study / 15 minutes break',
+                'D. 60 minutes study / 2 minutes break'
+            ],
+            answerIndex: 1,
+            explanation: 'The Pomodoro Technique uses 25 minutes of focused study followed by a 5-minute break, with a longer 15–20 minute rest after 4 cycles.'
+        }
+    ];
+
+    let activeValuesQuestions = [];
+
+    function renderValuesQuiz() {
+        const topic = document.getElementById('values-quiz-topic').value;
+        activeValuesQuestions = topic === 'all'
+            ? VALUES_QUIZ_BANK
+            : VALUES_QUIZ_BANK.filter(q => q.topic === topic);
+
+        const container = document.getElementById('values-quiz-container');
+        const checkBtn = document.getElementById('btn-check-values-quiz');
+        const scoreDiv = document.getElementById('values-quiz-score');
+
+        scoreDiv.innerHTML = '';
+        checkBtn.style.display = 'inline-block';
+
+        container.innerHTML = activeValuesQuestions.map((q, qIdx) => `
+            <div class="quiz-question" id="val-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="val-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="val-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeValuesQuiz() {
+        let score = 0;
+        activeValuesQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="val-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`val-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('values-quiz-score').innerHTML = `Score: ${score} / ${activeValuesQuestions.length}`;
+    }
+
+    renderValuesQuiz();
 </script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
