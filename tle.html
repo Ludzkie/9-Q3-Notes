@@ -6,6 +6,101 @@
     <title>TLE Accounting - 3rd Quarter Study Notes</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 15px 0 20px 0;
+        }
+        .quiz-topic-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.08));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-topic-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .quiz-controls select, .quiz-controls button, #btn-check-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls button, #btn-check-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+        }
+    </style>
 </head>
 <body data-subject="tle">
 
@@ -14,230 +109,520 @@
 
     <h1>TLE Accounting – 3rd Quarter Study Notes</h1>
 
-    <!-- 1. THE WORKSHEET -->
-    <h2>1. The Worksheet</h2>
+    <!-- LESSON SWITCHER (#lesson1 to #lesson7) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Accounting Lessons">
+        <a href="#lesson1" data-lesson="lesson1">1. Account Titles</a>
+        <a href="#lesson2" data-lesson="lesson2">2. The Worksheet</a>
+        <a href="#lesson3" data-lesson="lesson3">3. COGS, Terms &amp; Freight</a>
+        <a href="#lesson4" data-lesson="lesson4">4. Closing Entries</a>
+        <a href="#lesson5" data-lesson="lesson5">5. 12% VAT</a>
+        <a href="#lesson6" data-lesson="lesson6">6. Special Journals</a>
+        <a href="#lesson7" data-lesson="lesson7" class="btn-quiz-jump">7. AI Practice Quiz</a>
+    </nav>
 
-    <h3>Definition and Purpose</h3>
-    <ul>
-        <li><strong>What It Is:</strong> A common working paper and summary device used by accountants to gather all information needed for preparing financial statements, adjusting entries, closing entries, and the post-closing trial balance on one sheet.</li>
-        <li><strong>Main Purpose:</strong> Ensures the <em>arithmetical accuracy</em> of accounting records before adjustments and closing entries are formally journalized in the books.</li>
-    </ul>
+    <!-- 1. COMPLETE GUIDE TO MERCHANDISING ACCOUNT TITLES -->
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Merchandising Account Titles Guide">
+        <h2>1. Merchandising Account Titles Guide (What They Do &amp; Where They Belong)</h2>
+        <p>Before preparing worksheets, VAT entries, or special journals, you need to know what each account means, its <strong>normal balance</strong>, whether it is a <strong>Real (Balance Sheet)</strong> or <strong>Nominal (Income Statement)</strong> account, and which financial statement column it goes into.</p>
 
-    <h3>Steps in Preparing a 10-Column Worksheet</h3>
-    <ol>
-        <li><strong>Write the Heading:</strong> Centered at the top: Name of Business, Name of Working Paper (<em>Worksheet</em>), and Period Covered.</li>
-        <li><strong>Unadjusted Trial Balance:</strong> Copy account titles and balances from the general ledger; total the Debit and Credit columns to prove equality.</li>
-        <li><strong>Adjustments:</strong> Enter adjusting entries in the Adjustments columns labeled with letters/numbers (e.g., a, b, c). Add new accounts at the bottom if they are not listed in the unadjusted trial balance.</li>
-        <li><strong>Adjusted Trial Balance:</strong> Combine the Unadjusted Trial Balance and Adjustments columns across to the Adjusted Trial Balance columns and verify that total debits equal total credits.</li>
-        <li><strong>Extend to Financial Statement Columns:</strong> Extend <em>Assets, Liabilities, and Owner's Equity</em> to the Balance Sheet columns; extend <em>Revenues and Expenses</em> to the Income Statement columns.</li>
-        <li><strong>Handle Merchandise Inventory (Direct Extension Method):</strong> Extend <strong>Beginning Inventory</strong> to the Income Statement <em>Debit</em> column. Extend <strong>Ending Inventory</strong> to the Income Statement <em>Credit</em> column and the Balance Sheet <em>Debit</em> column.</li>
-        <li><strong>Compute Net Income or Net Loss:</strong> Total the last four columns. The difference between the Income Statement columns must equal the difference between the Balance Sheet columns:
-            <ul>
-                <li><strong>Net Income:</strong> Income Statement Credit &gt; Debit (write the balancing figure under Income Statement Debit and Balance Sheet Credit).</li>
-                <li><strong>Net Loss:</strong> Income Statement Debit &gt; Credit (write the balancing figure under Income Statement Credit and Balance Sheet Debit).</li>
-            </ul>
-        </li>
-        <li><strong>Double Rule:</strong> Rule double lines under all final column totals.</li>
-    </ol>
+        <h3>A. Assets &amp; Contra-Assets (Real Accounts &rarr; Balance Sheet)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Title</th>
+                    <th>What It Means / Does</th>
+                    <th>Normal Balance</th>
+                    <th>Worksheet &amp; Financial Statement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cash</strong></td>
+                    <td>Currency, coins, checks, and bank deposits immediately available for use.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Accounts Receivable (AR)</strong></td>
+                    <td>Money owed to the business by customers who bought goods/services <em>on account</em> (verbal/invoice promise).</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Allowance for Bad Debts</strong><br><em>(Contra-Asset)</em></td>
+                    <td>Estimated portion of Accounts Receivable that may not be collected (doubtful accounts). Deducted from AR.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Contra-Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Notes Receivable (NR)</strong></td>
+                    <td>Claims supported by a formal written <em>promissory note</em> from a customer or borrower.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Merchandise Inventory</strong></td>
+                    <td>Unsold goods held for sale. <strong>Beginning Inventory</strong> is an Income Statement cost; <strong>Ending Inventory</strong> is a Balance Sheet asset.</td>
+                    <td>Debit</td>
+                    <td>Beg: IS (Debit)<br>End: IS (Credit) &amp; BS (Debit)</td>
+                </tr>
+                <tr>
+                    <td><strong>Input Tax / Creditable Input Tax</strong></td>
+                    <td>12% VAT paid by the business when buying goods/supplies. Deducted from Output Tax at month-end.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Office / Store Supplies</strong></td>
+                    <td>Unused paper, pens, packaging, and store materials on hand.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Prepaid Insurance / Rent</strong></td>
+                    <td>Expenses paid in advance before they are used or expired.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Furniture &amp; Fixtures / Equipment</strong></td>
+                    <td>Long-term physical assets used in store or office operations.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Non-Current Asset</td>
+                </tr>
+                <tr>
+                    <td><strong>Accumulated Depreciation</strong><br><em>(Contra-Asset)</em></td>
+                    <td>Total depreciation recorded on a fixed asset since it was purchased.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Contra-Non-Current Asset</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>Rules for Extending Amounts to the Adjusted Trial Balance</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Unadjusted Trial Balance</th>
-                <th>Adjustment Column</th>
-                <th>Rule / Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Debit</strong></td>
-                <td><strong>Debit</strong></td>
-                <td>Add the two amounts (extend to Adjusted Debit)</td>
-            </tr>
-            <tr>
-                <td><strong>Debit</strong></td>
-                <td><strong>Credit</strong></td>
-                <td>Subtract Credit from Debit (extend to Adjusted Debit)</td>
-            </tr>
-            <tr>
-                <td><strong>Credit</strong></td>
-                <td><strong>Credit</strong></td>
-                <td>Add the two amounts (extend to Adjusted Credit)</td>
-            </tr>
-            <tr>
-                <td><strong>Credit</strong></td>
-                <td><strong>Debit</strong></td>
-                <td>Subtract Debit from Credit (extend to Adjusted Credit)</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>B. Liabilities &amp; Owner's Equity (Real Accounts &rarr; Balance Sheet)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Title</th>
+                    <th>What It Means / Does</th>
+                    <th>Normal Balance</th>
+                    <th>Worksheet &amp; Financial Statement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Accounts Payable (AP)</strong></td>
+                    <td>Debts owed by the business to suppliers for goods/supplies bought <em>on account</em>.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Current Liability</td>
+                </tr>
+                <tr>
+                    <td><strong>Notes Payable (NP)</strong></td>
+                    <td>Written promissory notes issued by the business to suppliers or banks.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Current / Non-Current Liability</td>
+                </tr>
+                <tr>
+                    <td><strong>Output Tax / VAT Payable</strong></td>
+                    <td>12% VAT collected from customers on sales. Net excess over Input Tax is remitted to the BIR.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Current Liability</td>
+                </tr>
+                <tr>
+                    <td><strong>Salaries / Utilities Payable</strong></td>
+                    <td>Accrued expenses already incurred at year-end but not yet paid.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Current Liability</td>
+                </tr>
+                <tr>
+                    <td><strong>Mortgage Payable</strong></td>
+                    <td>Long-term loan secured by real estate or property collateral.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Non-Current Liability</td>
+                </tr>
+                <tr>
+                    <td><strong>Owner, Capital</strong></td>
+                    <td>Owner's investment and accumulated net earnings in the business.</td>
+                    <td>Credit</td>
+                    <td>Balance Sheet (Credit) &rarr; Owner's Equity</td>
+                </tr>
+                <tr>
+                    <td><strong>Owner, Drawing</strong><br><em>(Temporary Equity)</em></td>
+                    <td>Cash or merchandise withdrawn by the owner for personal use. Closed directly to Capital at year-end.</td>
+                    <td>Debit</td>
+                    <td>Balance Sheet (Debit) &rarr; Contra-Equity</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <!-- 2. COST OF GOODS SOLD -->
-    <h2>2. Statement of Cost of Goods Sold (Cost of Sales)</h2>
+        <h3>C. Revenues, Costs &amp; Expenses (Nominal Accounts &rarr; Income Statement)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Account Title</th>
+                    <th>What It Means / Does</th>
+                    <th>Normal Balance</th>
+                    <th>Worksheet &amp; Financial Statement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sales</strong></td>
+                    <td>Gross revenue earned from selling merchandise (cash or credit), excluding 12% VAT.</td>
+                    <td>Credit</td>
+                    <td>Income Statement (Credit) &rarr; Revenue</td>
+                </tr>
+                <tr>
+                    <td><strong>Sales Returns &amp; Allowances</strong><br><em>(Contra-Revenue)</em></td>
+                    <td>Deductions from Sales for defective goods returned by customers or price reductions granted.</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Contra-Revenue</td>
+                </tr>
+                <tr>
+                    <td><strong>Sales Discounts</strong><br><em>(Contra-Revenue)</em></td>
+                    <td>Cash discounts granted to customers who pay within the discount period (e.g., <em>2/10, n/30</em>).</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Contra-Revenue</td>
+                </tr>
+                <tr>
+                    <td><strong>Purchases</strong></td>
+                    <td>Cost of merchandise bought for resale to customers, excluding 12% VAT.</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Cost of Goods Sold</td>
+                </tr>
+                <tr>
+                    <td><strong>Purchase Returns &amp; Allowances</strong><br><em>(Contra-Cost)</em></td>
+                    <td>Deductions from Purchases when the business returns defective items to suppliers.</td>
+                    <td>Credit</td>
+                    <td>Income Statement (Credit) &rarr; Cost of Goods Sold</td>
+                </tr>
+                <tr>
+                    <td><strong>Purchase Discounts</strong><br><em>(Contra-Cost)</em></td>
+                    <td>Cash discounts earned by the business for paying suppliers early within the discount period.</td>
+                    <td>Credit</td>
+                    <td>Income Statement (Credit) &rarr; Cost of Goods Sold</td>
+                </tr>
+                <tr>
+                    <td><strong>Freight-in (Transportation-in)</strong></td>
+                    <td>Shipping cost paid by the buyer to bring purchased merchandise to the store.</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Cost of Goods Sold</td>
+                </tr>
+                <tr>
+                    <td><strong>Freight-out (Delivery Expense)</strong></td>
+                    <td>Shipping cost paid by the seller to deliver sold goods to customers.</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Selling Expense</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating Expenses</strong><br><em>(Salaries, Rent, Utilities, Depreciation, Bad Debts)</em></td>
+                    <td>Day-to-day costs incurred to run the store (Selling Expenses) and office (Administrative Expenses).</td>
+                    <td>Debit</td>
+                    <td>Income Statement (Debit) &rarr; Operating Expenses</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <h3>Overview</h3>
-    <ul>
-        <li><strong>Definition:</strong> Represents the direct cost of merchandise inventory sold to customers during the period under the <em>periodic inventory system</em>.</li>
-        <li><strong>Role in Financial Statements:</strong> Usually a merchandising company's largest expense; deducted from <strong>Net Sales</strong> to compute <strong>Gross Profit</strong> (Gross Margin).</li>
-    </ul>
+    <!-- 2. THE WORKSHEET -->
+    <section id="lesson2" class="lesson-panel" aria-label="Lesson 2: The Worksheet">
+        <h2>2. The Worksheet</h2>
 
-    <h3>Cost of Goods Sold Formula Structure</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Component</th>
-                <th>Calculation / Operation</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Merchandise Inventory, Beginning</strong></td>
-                <td>Starting inventory balance</td>
-            </tr>
-            <tr>
-                <td><strong>Net Purchases</strong></td>
-                <td>Purchases &minus; (Purchase Returns &amp; Allowances + Purchase Discounts)</td>
-            </tr>
-            <tr>
-                <td><strong>Net Cost of Purchases</strong></td>
-                <td>Net Purchases + Freight-in</td>
-            </tr>
-            <tr>
-                <td><strong>Goods Available for Sale</strong></td>
-                <td>Merchandise Inventory, Beginning + Net Cost of Purchases</td>
-            </tr>
-            <tr>
-                <td><strong>Cost of Goods Sold (Cost of Sales)</strong></td>
-                <td>Goods Available for Sale &minus; <strong>Merchandise Inventory, End</strong></td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>Definition and Purpose</h3>
+        <ul>
+            <li><strong>What It Is:</strong> A multi-column working paper used by accountants to organize unadjusted balances, adjusting entries, financial statement extensions, and net income/loss on a single sheet.</li>
+            <li><strong>Main Purpose:</strong> Verifies the <em>arithmetical accuracy</em> of accounting records before entries are officially recorded in the journal and ledger.</li>
+        </ul>
 
-    <!-- 3. CLOSING ENTRIES & POST-CLOSING TRIAL BALANCE -->
-    <h2>3. Closing Entries &amp; Post-Closing Trial Balance</h2>
+        <h3>Steps in Preparing a 10-Column Worksheet</h3>
+        <ol>
+            <li><strong>Write the Heading:</strong> Centered at the top: Name of Business, Name of Working Paper (<em>Worksheet</em>), and Period Covered.</li>
+            <li><strong>Unadjusted Trial Balance:</strong> Copy account titles and balances from the general ledger; total Debit and Credit columns to prove equality.</li>
+            <li><strong>Adjustments:</strong> Enter year-end adjustments labeled with letters (a, b, c). Add new accounts at the bottom if they are not on the unadjusted trial balance.</li>
+            <li><strong>Adjusted Trial Balance:</strong> Combine Unadjusted Trial Balance and Adjustments columns across and prove equality.</li>
+            <li><strong>Extend to Financial Statement Columns:</strong> Extend <em>Assets, Liabilities, and Owner's Equity</em> to the Balance Sheet columns; extend <em>Revenues, Costs, and Expenses</em> to the Income Statement columns.</li>
+            <li><strong>Handle Merchandise Inventory (Direct Extension Method):</strong> Extend <strong>Beginning Inventory</strong> to Income Statement <em>Debit</em>. Extend <strong>Ending Inventory</strong> to Income Statement <em>Credit</em> and Balance Sheet <em>Debit</em>.</li>
+            <li><strong>Compute Net Income or Net Loss:</strong> Total the last four columns. The difference between the Income Statement columns must equal the difference between the Balance Sheet columns:
+                <ul>
+                    <li><strong>Net Income:</strong> Income Statement Credit &gt; Debit (write the balancing figure under Income Statement Debit and Balance Sheet Credit).</li>
+                    <li><strong>Net Loss:</strong> Income Statement Debit &gt; Credit (write the balancing figure under Income Statement Credit and Balance Sheet Debit).</li>
+                </ul>
+            </li>
+            <li><strong>Double Rule:</strong> Rule double lines under all final column totals.</li>
+        </ol>
 
-    <h3>Real vs. Nominal Accounts</h3>
-    <ul>
-        <li><strong>Real (Permanent) Accounts:</strong> Balance sheet accounts (<em>Assets, Liabilities, Owner's Capital</em>). Their balances carry forward to the next accounting period and are <strong>not closed</strong>.</li>
-        <li><strong>Nominal (Temporary) Accounts:</strong> Income statement accounts (<em>Revenues, Expenses, Cost accounts</em>) plus <em>Owner's Drawing</em>. They accumulate data for one period only and <strong>must be closed to zero</strong>.</li>
-    </ul>
+        <h3>Rules for Extending Amounts to the Adjusted Trial Balance</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Unadjusted Trial Balance</th>
+                    <th>Adjustment Column</th>
+                    <th>Rule / Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Debit</strong></td>
+                    <td><strong>Debit</strong></td>
+                    <td>Add the two amounts (extend to Adjusted Debit)</td>
+                </tr>
+                <tr>
+                    <td><strong>Debit</strong></td>
+                    <td><strong>Credit</strong></td>
+                    <td>Subtract Credit from Debit (extend to Adjusted Debit)</td>
+                </tr>
+                <tr>
+                    <td><strong>Credit</strong></td>
+                    <td><strong>Credit</strong></td>
+                    <td>Add the two amounts (extend to Adjusted Credit)</td>
+                </tr>
+                <tr>
+                    <td><strong>Credit</strong></td>
+                    <td><strong>Debit</strong></td>
+                    <td>Subtract Debit from Credit (extend to Adjusted Credit)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <h3>Four Steps in Closing a Merchandising Business</h3>
-    <ol>
-        <li><strong>Close Beginning Inventory &amp; Nominal Accounts with Debit Balances:</strong>
-            <br><em>Debit:</em> Income Summary (total)
-            <br><em>Credit:</em> Merchandise Inventory (Beginning), Sales Returns &amp; Allowances, Sales Discounts, Purchases, Freight-in, and all Expense accounts.
-        </li>
-        <li><strong>Set Up Ending Inventory &amp; Close Nominal Accounts with Credit Balances:</strong>
-            <br><em>Debit:</em> Merchandise Inventory (Ending), Sales, Purchase Returns &amp; Allowances, Purchase Discounts, and Other Income accounts.
-            <br><em>Credit:</em> Income Summary (total).
-        </li>
-        <li><strong>Close Income Summary to Owner's Capital:</strong>
-            <br><em>If Net Income:</em> Debit Income Summary; Credit Owner's Capital.
-            <br><em>If Net Loss:</em> Debit Owner's Capital; Credit Income Summary.
-        </li>
-        <li><strong>Close Owner's Drawing to Owner's Capital:</strong>
-            <br><em>Debit:</em> Owner's Capital
-            <br><em>Credit:</em> Owner's Drawing
-        </li>
-    </ol>
+    <!-- 3. COST OF GOODS SOLD & SHIPPING / DISCOUNT TERMS -->
+    <section id="lesson3" class="lesson-panel" aria-label="Lesson 3: Cost of Goods Sold, Credit Terms and Freight Rules">
+        <h2>3. Cost of Goods Sold, Credit Terms &amp; Freight Rules</h2>
 
-    <h3>Post-Closing Trial Balance</h3>
-    <ul>
-        <li><strong>Purpose:</strong> Prepared after posting closing entries to confirm that total debits equal total credits before starting the new accounting period.</li>
-        <li><strong>Accounts Included:</strong> Contains <strong>only real accounts</strong> (Assets, Contra-Assets, Liabilities, and updated Owner's Capital), including the new <em>Ending Merchandise Inventory</em>.</li>
-    </ul>
+        <h3>Cost of Goods Sold (Cost of Sales) Formula</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Calculation / Operation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Merchandise Inventory, Beginning</strong></td>
+                    <td>Starting inventory balance</td>
+                </tr>
+                <tr>
+                    <td><strong>Net Purchases</strong></td>
+                    <td>Purchases &minus; (Purchase Returns &amp; Allowances + Purchase Discounts)</td>
+                </tr>
+                <tr>
+                    <td><strong>Net Cost of Purchases</strong></td>
+                    <td>Net Purchases + Freight-in</td>
+                </tr>
+                <tr>
+                    <td><strong>Goods Available for Sale</strong></td>
+                    <td>Merchandise Inventory, Beginning + Net Cost of Purchases</td>
+                </tr>
+                <tr>
+                    <td><strong>Cost of Goods Sold (Cost of Sales)</strong></td>
+                    <td>Goods Available for Sale &minus; <strong>Merchandise Inventory, End</strong></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <!-- 4. VALUE ADDED TAX (VAT) -->
-    <h2>4. Value Added Tax (VAT)</h2>
+        <h3>Credit Terms &amp; Discounts Quick Reference</h3>
+        <ul>
+            <li><strong>2/10, n/30:</strong> Buyer gets a <strong>2% cash discount</strong> if paid within <strong>10 days</strong> from the invoice date; otherwise, the net (full) amount is due within <strong>30 days</strong>.</li>
+            <li><strong>Important Discount Rule:</strong> Cash discounts apply <em>only</em> to the net merchandise price (<strong>after subtracting returns and allowances</strong>), never to freight charges!</li>
+            <li><strong>Trade Discounts (e.g., 10%, 5%):</strong> Deducted immediately from the list price to get the invoice price; trade discounts are <em>never recorded</em> in the accounting books.</li>
+        </ul>
 
-    <h3>Core Concepts &amp; Accounts</h3>
-    <ul>
-        <li><strong>Definition:</strong> A 12% consumption tax imposed on the purchase and sale of goods and services. VAT is never added directly to the <em>Purchases</em> or <em>Sales</em> accounts.</li>
-        <li><strong>Input Tax (Asset):</strong> The 12% VAT paid by the business on purchases of merchandise or supplies.</li>
-        <li><strong>Output Tax (Liability):</strong> The 12% VAT collected by the business from customers on sales.</li>
-    </ul>
+        <h3>Freight Terms (Who Pays vs. Who Owns)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Freight Term</th>
+                    <th>Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>FOB Shipping Point</strong></td>
+                    <td>Ownership transfers to the <strong>Buyer</strong> at shipping point; <strong>Buyer</strong> shoulders the freight (<em>Freight-in</em>).</td>
+                </tr>
+                <tr>
+                    <td><strong>FOB Destination</strong></td>
+                    <td>Ownership transfers to the <strong>Buyer</strong> upon arrival; <strong>Seller</strong> shoulders the freight (<em>Freight-out</em>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Freight Collect</strong></td>
+                    <td>The <strong>Buyer</strong> pays the courier upon delivery (if FOB Destination, buyer deducts this from what they owe the seller).</td>
+                </tr>
+                <tr>
+                    <td><strong>Freight Prepaid</strong></td>
+                    <td>The <strong>Seller</strong> pays the courier upfront (if FOB Shipping Point, seller adds this to the buyer's receivable).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <h3>VAT Computation Rules (12% Rate)</h3>
-    <ul>
-        <li><strong>Exclusive of VAT:</strong> Multiply the base price by <strong>12% (0.12)</strong> to get the VAT. Add them together for the total invoice amount.</li>
-        <li><strong>Inclusive of VAT:</strong> Divide the total invoice amount by <strong>112% (1.12)</strong> to get the base price (Sales or Purchases). Subtract the base price from the total (or multiply base by 0.12) to get the VAT.</li>
-    </ul>
+    <!-- 4. CLOSING ENTRIES & POST-CLOSING TRIAL BALANCE -->
+    <section id="lesson4" class="lesson-panel" aria-label="Lesson 4: Closing Entries and Post-Closing Trial Balance">
+        <h2>4. Closing Entries &amp; Post-Closing Trial Balance</h2>
 
-    <h3>End-of-Month VAT Settlement</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Condition</th>
-                <th>Resulting Account</th>
-                <th>Classification &amp; Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Output Tax &gt; Input Tax</strong></td>
-                <td><strong>VAT Payable</strong></td>
-                <td><em>Current Liability</em> — Remitted to the Bureau of Internal Revenue (BIR) the following month.</td>
-            </tr>
-            <tr>
-                <td><strong>Input Tax &gt; Output Tax</strong></td>
-                <td><strong>Creditable Input Tax</strong></td>
-                <td><em>Other Current Asset</em> — Carried over as a tax credit to reduce future VAT payables.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>Four Steps in Closing a Merchandising Business</h3>
+        <ol>
+            <li><strong>Close Beginning Inventory &amp; Nominal Accounts with Debit Balances:</strong>
+                <br><em>Debit:</em> Income Summary (total)
+                <br><em>Credit:</em> Merchandise Inventory (Beginning), Sales Returns &amp; Allowances, Sales Discounts, Purchases, Freight-in, and all Expense accounts.
+            </li>
+            <li><strong>Set Up Ending Inventory &amp; Close Nominal Accounts with Credit Balances:</strong>
+                <br><em>Debit:</em> Merchandise Inventory (Ending), Sales, Purchase Returns &amp; Allowances, Purchase Discounts, and Other Income accounts.
+                <br><em>Credit:</em> Income Summary (total).
+            </li>
+            <li><strong>Close Income Summary to Owner's Capital:</strong>
+                <br><em>If Net Income:</em> Debit Income Summary; Credit Owner's Capital.
+                <br><em>If Net Loss:</em> Debit Owner's Capital; Credit Income Summary.
+            </li>
+            <li><strong>Close Owner's Drawing to Owner's Capital:</strong>
+                <br><em>Debit:</em> Owner's Capital
+                <br><em>Credit:</em> Owner's Drawing
+            </li>
+        </ol>
 
-    <!-- 5. SUBSIDIARY LEDGERS AND SPECIAL JOURNALS -->
-    <h2>5. Subsidiary Ledgers &amp; Special Journals</h2>
+        <h3>Post-Closing Trial Balance</h3>
+        <ul>
+            <li><strong>Purpose:</strong> Prepared after posting closing entries to verify that total debits equal total credits for the new accounting period.</li>
+            <li><strong>Accounts Included:</strong> Contains <strong>only real accounts</strong> (Assets, Contra-Assets, Liabilities, and updated Owner's Capital), including the new <em>Ending Merchandise Inventory</em>.</li>
+        </ul>
+    </section>
 
-    <h3>Controlling Accounts vs. Subsidiary Ledgers</h3>
-    <ul>
-        <li><strong>Controlling Account:</strong> A general ledger account that shows the total summary balance of a group of related accounts (e.g., <em>Accounts Receivable</em> or <em>Accounts Payable</em>).</li>
-        <li><strong>Subsidiary Ledger:</strong> A separate group of individual accounts arranged alphabetically—such as the <em>Accounts Receivable Ledger</em> (customers) and <em>Accounts Payable Ledger</em> (suppliers)—whose balances must equal the controlling account total.</li>
-    </ul>
+    <!-- 5. VALUE ADDED TAX (VAT) -->
+    <section id="lesson5" class="lesson-panel" aria-label="Lesson 5: Value Added Tax">
+        <h2>5. Value Added Tax (VAT)</h2>
 
-    <h3>The Four Special Journals &amp; The General Journal</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Journal</th>
-                <th>Transactions Recorded</th>
-                <th>Key Examples</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Sales Journal (SJ)</strong></td>
-                <td>Sales of merchandise <em>on account</em> (credit sales) only</td>
-                <td>Selling goods to a customer with credit terms (e.g., 2/10, n/30).</td>
-            </tr>
-            <tr>
-                <td><strong>Purchases Journal (PJ)</strong></td>
-                <td>Purchases of merchandise <em>on account</em> (credit purchases) only</td>
-                <td>Buying inventory from a supplier on credit.</td>
-            </tr>
-            <tr>
-                <td><strong>Cash Receipts Journal (CRJ)</strong></td>
-                <td>All transactions involving an <em>inflow (receipt) of cash</em></td>
-                <td>Cash sales, customer account collections, cash investments by owner, bank loan proceeds.</td>
-            </tr>
-            <tr>
-                <td><strong>Cash Payments Journal (CPJ)</strong></td>
-                <td>All transactions involving an <em>outflow (payment) of cash</em></td>
-                <td>Cash purchases, paying suppliers, paying utilities/salaries, owner cash withdrawals, loan payments.</td>
-            </tr>
-            <tr>
-                <td><strong>General Journal (GJ)</strong></td>
-                <td>Transactions that <em>cannot</em> fit into any of the four special journals</td>
-                <td>Sales/purchase returns on account, non-cash investments/withdrawals, issuing/receiving notes in lieu of accounts, adjusting &amp; closing entries.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>VAT Computation Rules (12% Rate)</h3>
+        <ul>
+            <li><strong>Exclusive of VAT ("plus 12% VAT"):</strong> Multiply the base price by <strong>12% (0.12)</strong> to get the VAT. Add them together for the total invoice amount.</li>
+            <li><strong>Inclusive of VAT ("inclusive of 12% VAT"):</strong> Divide the total invoice amount by <strong>112% (1.12)</strong> to get the base price (Sales or Purchases). Subtract the base price from the total to get the VAT.</li>
+        </ul>
 
-    <blockquote>
-        <strong>Quick Tip for Special Journals:</strong> Always check if cash moved first! If cash was received (even a partial down payment on a sale), it goes in the <strong>Cash Receipts Journal</strong>. If cash was paid out (even a down payment on a purchase), it goes in the <strong>Cash Payments Journal</strong>.
-    </blockquote>
+        <h3>End-of-Month VAT Settlement</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condition</th>
+                    <th>Resulting Account</th>
+                    <th>Classification &amp; Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Output Tax &gt; Input Tax</strong></td>
+                    <td><strong>VAT Payable</strong></td>
+                    <td><em>Current Liability</em> — Remitted to the Bureau of Internal Revenue (BIR) the following month.</td>
+                </tr>
+                <tr>
+                    <td><strong>Input Tax &gt; Output Tax</strong></td>
+                    <td><strong>Creditable Input Tax</strong></td>
+                    <td><em>Other Current Asset</em> — Carried over as a tax credit to reduce future VAT payables.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 6. SUBSIDIARY LEDGERS AND SPECIAL JOURNALS -->
+    <section id="lesson6" class="lesson-panel" aria-label="Lesson 6: Subsidiary Ledgers and Special Journals">
+        <h2>6. Subsidiary Ledgers &amp; Special Journals</h2>
+
+        <h3>Controlling Accounts vs. Subsidiary Ledgers</h3>
+        <ul>
+            <li><strong>Controlling Account:</strong> A general ledger account that summarizes the total balance of related accounts (e.g., <em>Accounts Receivable</em> or <em>Accounts Payable</em>).</li>
+            <li><strong>Subsidiary Ledger:</strong> Separate individual records arranged alphabetically—such as the <em>Accounts Receivable Ledger</em> (customers) and <em>Accounts Payable Ledger</em> (suppliers)—whose total must match the controlling account.</li>
+        </ul>
+
+        <h3>The Four Special Journals &amp; The General Journal</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Journal</th>
+                    <th>Transactions Recorded</th>
+                    <th>Key Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sales Journal (SJ)</strong></td>
+                    <td>Sales of merchandise <em>on account</em> (credit sales) only</td>
+                    <td>Selling goods to a customer with credit terms (e.g., 2/10, n/30).</td>
+                </tr>
+                <tr>
+                    <td><strong>Purchases Journal (PJ)</strong></td>
+                    <td>Purchases of merchandise <em>on account</em> (credit purchases) only</td>
+                    <td>Buying inventory from a supplier on credit.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cash Receipts Journal (CRJ)</strong></td>
+                    <td>All transactions involving an <em>inflow (receipt) of cash</em></td>
+                    <td>Cash sales, customer collections, cash investments by owner, bank loan proceeds.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cash Payments Journal (CPJ)</strong></td>
+                    <td>All transactions involving an <em>outflow (payment) of cash</em></td>
+                    <td>Cash purchases, paying suppliers, paying utilities/salaries, owner cash withdrawals, loan payments.</td>
+                </tr>
+                <tr>
+                    <td><strong>General Journal (GJ)</strong></td>
+                    <td>Transactions that <em>cannot</em> fit into any of the four special journals</td>
+                    <td>Sales/purchase returns on account, non-cash investments/withdrawals, issuing/receiving notes in lieu of accounts, adjusting &amp; closing entries.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <blockquote>
+            <strong>Quick Rule for Special Journals:</strong> Always check if cash moved first! If cash was received (even a partial down payment on a sale), it goes in the <strong>Cash Receipts Journal</strong>. If cash was paid out (even a down payment on a purchase), it goes in the <strong>Cash Payments Journal</strong>.
+        </blockquote>
+    </section>
+
+    <!-- 7. AI PRACTICE QUIZ GENERATOR -->
+    <section id="lesson7" class="lesson-panel" aria-label="Lesson 7: AI Accounting Practice Quiz">
+        <div class="quiz-box" id="ai-quiz-section">
+            <h2>7. AI Accounting Practice Quiz</h2>
+            <p>Choose the topics you want to include and pick your difficulty level:</p>
+
+            <div class="quiz-topics" id="quiz-topic-list">
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="Account Titles, Normal Balances & T-Balances" checked>
+                    Account Titles, Normal Balances &amp; T-Balances
+                </label>
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="Trial Balance & 10-Column Worksheet" checked>
+                    Trial Balance &amp; 10-Column Worksheet
+                </label>
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="Cost of Goods Sold (Cost of Sales)" checked>
+                    Cost of Goods Sold (Cost of Sales)
+                </label>
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="Closing Entries & Post-Closing Trial Balance" checked>
+                    Closing Entries &amp; Post-Closing Trial Balance
+                </label>
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="12% Value Added Tax (VAT Payable / Creditable Input Tax)" checked>
+                    12% Value Added Tax (VAT)
+                </label>
+                <label class="quiz-topic-item">
+                    <input type="checkbox" name="quiz-topic" value="Special Journals, Discounts, Credit Terms & Freight Terms" checked>
+                    Special Journals, Discounts, Terms &amp; Freight
+                </label>
+            </div>
+            
+            <div class="quiz-controls">
+                <select id="quiz-difficulty">
+                    <option value="easy">Easy – Concepts, Balances &amp; Classifications</option>
+                    <option value="medium">Medium – Step-by-Step Computations &amp; Entries</option>
+                    <option value="hard">Hard – Combined Discounts, Credit Terms, Returns, Freight &amp; VAT</option>
+                </select>
+                <button id="btn-generate-quiz" onclick="generateAccountingQuiz()">Generate 5-Item Quiz</button>
+            </div>
+
+            <div id="quiz-status"></div>
+            <div id="quiz-container"></div>
+            <button id="btn-check-quiz" style="display:none; margin-top:15px;" onclick="gradeQuiz()">Check My Answers</button>
+            <div id="quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
@@ -247,5 +632,160 @@
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
+<script>
+    (function () {
+        const DEFAULT_LESSON = "lesson1";
+        const navLinks = Array.from(document.querySelectorAll(".lesson-nav a[data-lesson]"));
+        const panels = Array.from(document.querySelectorAll(".lesson-panel"));
+        const validIds = new Set(panels.map((panel) => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, "").trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach((panel) => {
+                panel.classList.toggle("is-active", panel.id === activeId);
+            });
+
+            navLinks.forEach((link) => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle("active", isMatch);
+                link.setAttribute("aria-current", isMatch ? "page" : "false");
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, "", `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: "instant" });
+            });
+        });
+
+        window.addEventListener("hashchange", () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
+<script>
+    const QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl) ? CHAT_CONFIG.apiUrl : '/api/chat';
+    let currentQuestions = [];
+
+    async function generateAccountingQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="quiz-topic"]:checked'))
+            .map(cb => cb.value);
+
+        const difficulty = document.getElementById('quiz-difficulty').value;
+        const btn = document.getElementById('btn-generate-quiz');
+        const status = document.getElementById('quiz-status');
+        const container = document.getElementById('quiz-container');
+        const checkBtn = document.getElementById('btn-check-quiz');
+        const scoreDiv = document.getElementById('quiz-score');
+
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Please select at least one accounting topic first.</p>';
+            return;
+        }
+
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Generating fresh accounting problems for your selected topics... please wait.</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: "Keep questions focused on definitions, normal debit/credit balances, T-account side rules, real vs. nominal accounts, and journal identification.",
+            medium: "Focus on single-step calculations such as 12% VAT inclusive/exclusive amounts, Cost of Goods Sold components, worksheet extensions, or identifying accounts in closing entries.",
+            hard: "Create multi-step merchandising problems that combine credit terms (e.g., 2/10, n/30), 12% VAT (inclusive/exclusive), returns & allowances, freight terms (FOB Shipping Point/Destination, Freight Collect/Prepaid), T-account balances, or closing entries in one question."
+        };
+
+        const systemInstruction = `Generate 5 multiple-choice questions for Grade 9/10 TLE Accounting (Philippine curriculum).
+        SELECTED TOPICS TO COVER: ${selectedTopics.join(' | ')}.
+        DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+        Distribute the 5 questions across the selected topics only.
+
+        Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+        [
+          {
+            "question": "Full problem text here",
+            "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+            "answerIndex": 0,
+            "explanation": "Clear step-by-step computation and rule explanation"
+          }
+        ]`;
+
+        try {
+            const response = await fetch(QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'tle'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            currentQuestions = JSON.parse(cleanedJson);
+
+            renderQuiz(currentQuestions);
+            status.innerHTML = '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Could not generate quiz right now. Check your API endpoint in <code>QUIZ_API_URL</code> or try again in a few seconds.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderQuiz(questions) {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
+            <div class="quiz-question" id="q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeQuiz() {
+        let score = 0;
+        currentQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('quiz-score').innerHTML = `Score: ${score} / ${currentQuestions.length}`;
+    }
+</script>
 </body>
 </html>
