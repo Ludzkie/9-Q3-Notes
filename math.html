@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
     <script src="auth-guard.js"></script>
-    <!-- Renders LaTeX math equations cleanly in the browser -->
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
@@ -15,6 +14,12 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
     <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
         .graph-grid {
             display: flex;
             flex-wrap: wrap;
@@ -28,17 +33,121 @@
             padding: 12px;
             text-align: center;
             background: rgba(128, 128, 128, 0.05);
-            max-width: 280px;
+            max-width: 290px;
             flex: 1 1 240px;
         }
         .graph-card svg {
             width: 100%;
             height: auto;
-            max-width: 240px;
+            max-width: 245px;
         }
         .graph-caption {
             font-size: 0.9em;
             margin-top: 8px;
+        }
+        .example-box {
+            border-left: 3px solid rgba(194, 24, 91, 0.65);
+            padding: 8px 14px;
+            margin: 12px 0;
+            background: rgba(128, 128, 128, 0.04);
+            border-radius: 0 8px 8px 0;
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.12));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-math-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-math-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-meta {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
         }
     </style>
 </head>
@@ -49,516 +158,907 @@
 
     <h1>Math 9 – 3rd Quarter Notes</h1>
 
-    <!-- QUADRATIC FUNCTIONS AND THEIR KEY FEATURES -->
-    <h2>Quadratic Functions and Their Key Features</h2>
+    <!-- LESSON SWITCHER (#lesson1 to #lesson5) -->
+    <nav class="lesson-nav" aria-label="Quarter 3 Math Lessons">
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Quadratic Features</a>
+        <a href="#lesson2" data-lesson="lesson2">Lesson 2: Transforming Forms</a>
+        <a href="#lesson3" data-lesson="lesson3">Lesson 3: Parameters &amp; Graphing</a>
+        <a href="#lesson4" data-lesson="lesson4">Lesson 4: Solving &amp; Word Problems</a>
+        <a href="#lesson5" data-lesson="lesson5" class="btn-quiz-jump">Math Practice Quiz</a>
+    </nav>
 
-    <h3>Definition and Forms</h3>
-    <ul>
-        <li><strong>Quadratic Function:</strong> A mathematical relationship in which the highest exponent (degree) of the independent variable is <strong>2</strong>[cite: 1, 6].</li>
-        <li><strong>Standard / General Form:</strong> Commonly expressed as $f(x) = ax^2 + bx + c$ (or $y = ax^2 + bx + c$), where $a$, $b$, and $c$ are constants (real numbers) and $a \neq 0$[cite: 1, 3, 14].</li>
-        <li><strong>Graph (Parabola):</strong> Unlike linear functions that produce a straight line, a quadratic function produces a symmetrical U-shaped curve called a <strong>parabola</strong>[cite: 1, 6].</li>
-        <li><strong>Direction of Opening ($a$):</strong>
+    <!-- ========================================================= -->
+    <!-- LESSON 1 -->
+    <!-- ========================================================= -->
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Quadratic Functions and Their Features">
+        <h2>Lesson 1: Quadratic Functions and Their Features</h2>
+
+        <h3>Definition and Standard Form</h3>
+        <ul>
+            <li><strong>Quadratic Function:</strong> A function in which the highest exponent (degree) of the independent variable ($x$) is <strong>2</strong>.</li>
+            <li><strong>Standard Form:</strong> Written as $f(x) = ax^2 + bx + c$ or $y = ax^2 + bx + c$, where $a$, $b$, and $c$ are real numbers and $a \neq 0$.</li>
+            <li><strong>Why $a \neq 0$?</strong> If $a = 0$, the $x^2$ term disappears and the equation becomes linear ($y = bx + c$) instead of quadratic.</li>
+        </ul>
+
+        <div class="example-box">
+            <p><strong>Example 1 (Identifying Quadratic vs. Non-Quadratic):</strong></p>
             <ul>
-                <li>If $a &gt; 0$, the parabola opens <strong>upward</strong>[cite: 1, 3].</li>
-                <li>If $a &lt; 0$, the parabola opens <strong>downward</strong>[cite: 1, 3].</li>
+                <li>$f(x) = 3x^2 - 7x + 2 \rightarrow$ <strong>Quadratic</strong> ($a = 3, b = -7, c = 2$).</li>
+                <li>$y = -4x^2 + 9 \rightarrow$ <strong>Quadratic</strong> ($a = -4, b = 0, c = 9$).</li>
+                <li>$f(x) = 5x - 1 \rightarrow$ <strong>Not quadratic</strong> (highest exponent of $x$ is $1$, linear).</li>
+                <li>$y = x^3 + 2x^2 - 4 \rightarrow$ <strong>Not quadratic</strong> (highest exponent of $x$ is $3$, cubic).</li>
             </ul>
-        </li>
-    </ul>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 220 190">
-                <!-- Axes -->
-                <line x1="20" y1="150" x2="200" y2="150" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-                <line x1="55" y1="15" x2="55" y2="175" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-                <!-- Axis of symmetry -->
-                <line x1="115" y1="20" x2="115" y2="165" stroke="#888" stroke-dasharray="4,4" stroke-width="1.5"/>
-                <!-- Upward Parabola -->
-                <path d="M 65 30 Q 115 230 165 30" fill="none" stroke="#c2185b" stroke-width="2.5"/>
-                <!-- Vertex -->
-                <circle cx="115" cy="130" r="4.5" fill="#222"/>
-                <text x="122" y="138" font-size="11" fill="currentColor">vertex (minimum)</text>
-                <text x="120" y="30" font-size="10" fill="#666">axis of symmetry</text>
-            </svg>
-            <div class="graph-caption"><strong>Opens Upward ($a &gt; 0$)</strong><br>Vertex is the minimum point[cite: 1, 6].</div>
         </div>
 
-        <div class="graph-card">
-            <svg viewBox="0 0 220 190">
-                <!-- Axes -->
-                <line x1="20" y1="150" x2="200" y2="150" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-                <line x1="55" y1="15" x2="55" y2="175" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-                <!-- Axis of symmetry -->
-                <line x1="115" y1="20" x2="115" y2="165" stroke="#888" stroke-dasharray="4,4" stroke-width="1.5"/>
-                <!-- Downward Parabola -->
-                <path d="M 65 160 Q 115 -40 165 160" fill="none" stroke="#c2185b" stroke-width="2.5"/>
-                <!-- Vertex -->
-                <circle cx="115" cy="60" r="4.5" fill="#222"/>
-                <!-- x-intercepts -->
-                <circle cx="71" cy="150" r="4" fill="#c2185b"/>
-                <circle cx="159" cy="150" r="4" fill="#c2185b"/>
-                <text x="122" y="56" font-size="11" fill="currentColor">vertex (maximum)</text>
-                <text x="22" y="144" font-size="10" fill="#c2185b">x-intercepts</text>
-            </svg>
-            <div class="graph-caption"><strong>Opens Downward ($a &lt; 0$)</strong><br>Vertex is the maximum point[cite: 1, 6].</div>
+        <div class="example-box">
+            <p><strong>Example 2 (Rewriting into Standard Form &amp; Finding $a, b, c$):</strong> Rewrite $y = 2x(x - 3) + 4$ in standard form.</p>
+            <ol>
+                <li>Distribute $2x$: $y = 2x^2 - 6x + 4$.</li>
+                <li>Standard form is $y = 2x^2 - 6x + 4$, with $a = 2$, $b = -6$, and $c = 4$.</li>
+            </ol>
         </div>
-    </div>
 
-    <h3>Key Features of a Parabola</h3>
-    <ul>
-        <li><strong>Vertex:</strong> The turning point where the parabola changes direction (from decreasing to increasing when opening upward, or from increasing to decreasing when opening downward)[cite: 2, 6]. Its $y$- or $k$-coordinate in $(x, y)$ or $(h, k)$ represents the <strong>maximum</strong> or <strong>minimum value</strong> of the function[cite: 2, 6].</li>
-        <li><strong>Axis (Line) of Symmetry:</strong> The vertical line passing through the vertex that divides the parabola into two equal mirror-image halves, with equation $x = h$[cite: 2, 6].</li>
-        <li><strong>$x$-Intercept(s) / Zeros / Roots:</strong> The point(s) where the graph intersects the horizontal $x$-axis (where $y = 0$ or $f(x) = 0$)[cite: 2, 3, 6, 26]. A parabola can have:
+        <h3>Features of Quadratic Equations / Functions (Parabola)</h3>
+        <ul>
+            <li><strong>Parabola:</strong> The smooth, symmetrical U-shaped curve that represents the graph of a quadratic function.
+                <ul>
+                    <li>If $a &gt; 0$, the parabola opens <strong>upward</strong>.</li>
+                    <li>If $a &lt; 0$, the parabola opens <strong>downward</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Vertex:</strong> The turning point $(h, k)$ where the parabola changes direction (from decreasing to increasing, or increasing to decreasing).
+                <ul>
+                    <li><strong>Minimum Value:</strong> When $a &gt; 0$ (opens upward), the vertex is the lowest point on the graph, and $k$ is the <strong>minimum value</strong>.</li>
+                    <li><strong>Maximum Value:</strong> When $a &lt; 0$ (opens downward), the vertex is the highest point on the graph, and $k$ is the <strong>maximum value</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Axis of Symmetry (Line of Symmetry):</strong> The vertical line passing through the vertex that splits the parabola into two equal mirror-image halves. Its equation is $x = h$ or $x = -\frac{b}{2a}$.</li>
+            <li><strong>$y$-Intercept:</strong> The point $(0, y)$ where the graph crosses the vertical $y$-axis (occurs when $x = 0$). In standard form $y = ax^2 + bx + c$, the $y$-intercept is $(0, c)$.</li>
+            <li><strong>$x$-Intercept(s):</strong> The point(s) $(x, 0)$ where the graph touches or crosses the horizontal $x$-axis (occurs when $y = 0$). A parabola can have <strong>two</strong>, <strong>one</strong>, or <strong>no</strong> $x$-intercepts.</li>
+        </ul>
+
+        <div class="graph-grid">
+            <div class="graph-card">
+                <svg viewBox="0 0 220 190">
+                    <line x1="20" y1="150" x2="200" y2="150" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="55" y1="15" x2="55" y2="175" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="115" y1="20" x2="115" y2="165" stroke="#888" stroke-dasharray="4,4" stroke-width="1.5"/>
+                    <path d="M 65 30 Q 115 230 165 30" fill="none" stroke="#c2185b" stroke-width="2.5"/>
+                    <circle cx="115" cy="130" r="4.5" fill="#222"/>
+                    <circle cx="55" cy="70" r="4" fill="#1976d2"/>
+                    <text x="122" y="138" font-size="10.5" fill="currentColor">vertex (min)</text>
+                    <text x="120" y="30" font-size="10" fill="#666">axis of symmetry</text>
+                    <text x="61" y="68" font-size="9.5" fill="#1976d2">y-int</text>
+                </svg>
+                <div class="graph-caption"><strong>Opens Upward ($a &gt; 0$)</strong><br>Vertex is a minimum; no $x$-intercepts here.</div>
+            </div>
+
+            <div class="graph-card">
+                <svg viewBox="0 0 220 190">
+                    <line x1="20" y1="150" x2="200" y2="150" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="55" y1="15" x2="55" y2="175" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="115" y1="20" x2="115" y2="165" stroke="#888" stroke-dasharray="4,4" stroke-width="1.5"/>
+                    <path d="M 65 160 Q 115 -40 165 160" fill="none" stroke="#c2185b" stroke-width="2.5"/>
+                    <circle cx="115" cy="60" r="4.5" fill="#222"/>
+                    <circle cx="71" cy="150" r="4" fill="#c2185b"/>
+                    <circle cx="159" cy="150" r="4" fill="#c2185b"/>
+                    <circle cx="55" cy="112" r="4" fill="#1976d2"/>
+                    <text x="122" y="56" font-size="10.5" fill="currentColor">vertex (max)</text>
+                    <text x="18" y="165" font-size="9.5" fill="#c2185b">x-intercepts</text>
+                </svg>
+                <div class="graph-caption"><strong>Opens Downward ($a &lt; 0$)</strong><br>Vertex is a maximum; two $x$-intercepts.</div>
+            </div>
+
+            <div class="graph-card">
+                <svg viewBox="0 0 220 190">
+                    <line x1="20" y1="150" x2="200" y2="150" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="55" y1="15" x2="55" y2="175" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                    <line x1="125" y1="20" x2="125" y2="165" stroke="#888" stroke-dasharray="4,4" stroke-width="1.5"/>
+                    <path d="M 75 30 Q 125 270 175 30" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+                    <circle cx="125" cy="150" r="4.5" fill="#222"/>
+                    <text x="131" y="144" font-size="10" fill="currentColor">1 x-intercept</text>
+                    <text x="131" y="164" font-size="9.5" fill="#2e7d32">(vertex on x-axis)</text>
+                </svg>
+                <div class="graph-caption"><strong>One $x$-Intercept</strong><br>Parabola touches the $x$-axis at its vertex.</div>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 1 (Upward Parabola Features):</strong> Find the opening, vertex, minimum value, axis of symmetry, and intercepts of $y = x^2 - 6x + 5$.</p>
+            <ol>
+                <li><strong>Opening:</strong> $a = 1 &gt; 0 \rightarrow$ opens <strong>upward</strong> (has a <strong>minimum</strong>).</li>
+                <li><strong>Vertex &amp; Axis of Symmetry:</strong> $x = -\frac{-6}{2(1)} = 3$; $y = (3)^2 - 6(3) + 5 = -4$. Vertex is <strong>$(3, -4)$</strong>, minimum value is <strong>$-4$</strong>, axis of symmetry is <strong>$x = 3$</strong>.</li>
+                <li><strong>$y$-Intercept ($x = 0$):</strong> $y = (0)^2 - 6(0) + 5 = 5 \rightarrow$ <strong>$(0, 5)$</strong>.</li>
+                <li><strong>$x$-Intercepts ($y = 0$):</strong> $x^2 - 6x + 5 = 0 \rightarrow (x - 1)(x - 5) = 0 \rightarrow$ <strong>$(1, 0)$</strong> and <strong>$(5, 0)$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2 (Downward Parabola Features):</strong> Find the opening, vertex, maximum value, axis of symmetry, and $y$-intercept of $y = -2x^2 + 8x - 3$.</p>
+            <ol>
+                <li><strong>Opening:</strong> $a = -2 &lt; 0 \rightarrow$ opens <strong>downward</strong> (has a <strong>maximum</strong>).</li>
+                <li><strong>Vertex &amp; Axis of Symmetry:</strong> $x = -\frac{8}{2(-2)} = 2$; $y = -2(2)^2 + 8(2) - 3 = -8 + 16 - 3 = 5$. Vertex is <strong>$(2, 5)$</strong>, maximum value is <strong>$5$</strong>, axis of symmetry is <strong>$x = 2$</strong>.</li>
+                <li><strong>$y$-Intercept ($x = 0$):</strong> $y = -3 \rightarrow$ <strong>$(0, -3)$</strong>.</li>
+            </ol>
+        </div>
+
+        <h3>Graph of Forms of Quadratic Equations and Their Relationship</h3>
+        <p>The three main forms represent the <strong>exact same parabola</strong>, but each highlights different geometric features directly from the equation:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Form</th>
+                    <th>Equation</th>
+                    <th>Key Features &amp; Relationship</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Standard Form</strong></td>
+                    <td>$y = ax^2 + bx + c$</td>
+                    <td>Directly shows $y$-intercept $(0, c)$ and opening ($a$). Expanding vertex or factored form gives standard form.</td>
+                </tr>
+                <tr>
+                    <td><strong>Vertex Form</strong></td>
+                    <td>$y = a(x - h)^2 + k$</td>
+                    <td>Directly shows vertex $(h, k)$ and axis of symmetry $x = h$. Completing the square on standard form gives vertex form.</td>
+                </tr>
+                <tr>
+                    <td><strong>Factored / Intercept Form</strong></td>
+                    <td>$y = a(x - p)(x - q)$</td>
+                    <td>Directly shows $x$-intercepts $(p, 0)$ and $(q, 0)$. The axis of symmetry is halfway between them: $x = \frac{p + q}{2}$.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="graph-grid">
+            <div class="graph-card">
+                <svg viewBox="0 0 215 185">
+                    <line x1="20" y1="125" x2="195" y2="125" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="55" y1="15" x2="55" y2="170" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="125" y1="20" x2="125" y2="165" stroke="#888" stroke-dasharray="3,3" stroke-width="1.3"/>
+                    <path d="M 65 20 Q 125 270 185 20" fill="none" stroke="#c2185b" stroke-width="2.2"/>
+                    <circle cx="125" cy="145" r="4" fill="#222"/>
+                    <circle cx="55" cy="85" r="3.8" fill="#1976d2"/>
+                    <circle cx="95" cy="125" r="3.8" fill="#2e7d32"/>
+                    <circle cx="155" cy="125" r="3.8" fill="#2e7d32"/>
+                    <text x="131" y="154" font-size="9.5" fill="currentColor">V(3, -4)</text>
+                    <text x="61" y="82" font-size="9" fill="#1976d2">(0, 5)</text>
+                    <text x="85" y="138" font-size="9" fill="#2e7d32">(1, 0)</text>
+                    <text x="150" y="138" font-size="9" fill="#2e7d32">(5, 0)</text>
+                </svg>
+                <div class="graph-caption"><strong>One Parabola, Three Forms</strong><br>Standard: $y = x^2 - 6x + 5$<br>Vertex: $y = (x - 3)^2 - 4$<br>Factored: $y = (x - 1)(x - 5)$</div>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example (Connecting All Three Forms):</strong> Given $y = (x + 2)(x - 4)$:</p>
+            <ol>
+                <li><strong>$x$-Intercepts (Factored Form):</strong> $(-2, 0)$ and $(4, 0)$.</li>
+                <li><strong>Axis of Symmetry &amp; Vertex:</strong> Midpoint $x = \frac{-2 + 4}{2} = 1$; $y = (1 + 2)(1 - 4) = 3(-3) = -9 \rightarrow$ vertex is <strong>$(1, -9)$</strong>, so vertex form is $y = (x - 1)^2 - 9$.</li>
+                <li><strong>Standard Form &amp; $y$-Intercept:</strong> Expand $(x + 2)(x - 4) = x^2 - 2x - 8$; $y$-intercept is <strong>$(0, -8)$</strong>.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 2 -->
+    <!-- ========================================================= -->
+    <section id="lesson2" class="lesson-panel" aria-label="Lesson 2: Transforming Forms and Sketching Quadratic Graphs">
+        <h2>Lesson 2: Transforming Forms and Sketching Quadratic Graphs</h2>
+
+        <h3>Transforming a Quadratic Equation from General Form to Vertex Form</h3>
+        <p>To convert $y = ax^2 + bx + c$ into $y = a(x - h)^2 + k$ by <strong>completing the square</strong>:</p>
+        <ol>
+            <li>Group the $x^2$ and $x$ terms; factor out $a$ from those two terms if $a \neq 1$.</li>
+            <li>Take half of the coefficient of $x$ inside the group and square it: $\left(\frac{b'}{2}\right)^2$.</li>
+            <li>Add that value inside the parentheses to form a Perfect Square Trinomial (PST), and subtract $a \cdot \left(\frac{b'}{2}\right)^2$ outside to keep the value of $y$ unchanged.</li>
+            <li>Factor the PST into $(x - h)^2$ and combine the constants outside into $k$.</li>
+        </ol>
+
+        <div class="example-box">
+            <p><strong>Example 1 ($a = 1$):</strong> Transform $y = x^2 + 8x + 10$ into vertex form.</p>
+            <ol>
+                <li>Group $x$-terms: $y = (x^2 + 8x) + 10$.</li>
+                <li>Complete square: $\left(\frac{8}{2}\right)^2 = 4^2 = 16$. Add $16$ inside and subtract $16$ outside: $y = (x^2 + 8x + 16) + 10 - 16$.</li>
+                <li>Factor PST &amp; simplify: <strong>$y = (x + 4)^2 - 6$</strong> (Vertex: $(-4, -6)$).</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2 ($a &gt; 1$):</strong> Transform $y = 2x^2 - 12x + 15$ into vertex form.</p>
+            <ol>
+                <li>Factor out $2$ from $2x^2 - 12x$: $y = 2(x^2 - 6x) + 15$.</li>
+                <li>Complete square inside: $\left(\frac{-6}{2}\right)^2 = (-3)^2 = 9$. Since it's multiplied by $2$, subtract $2(9) = 18$ outside: $y = 2(x^2 - 6x + 9) + 15 - 18$.</li>
+                <li>Factor PST &amp; simplify: <strong>$y = 2(x - 3)^2 - 3$</strong> (Vertex: $(3, -3)$).</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 3 ($a &lt; 0$):</strong> Transform $y = -x^2 - 4x + 1$ into vertex form.</p>
+            <ol>
+                <li>Factor out $-1$ from $-x^2 - 4x$: $y = -(x^2 + 4x) + 1$.</li>
+                <li>Complete square inside: $\left(\frac{4}{2}\right)^2 = 2^2 = 4$. Since it's multiplied by $-1$, subtract $(-1)(4) = -4$ outside (i.e., add $+4$): $y = -(x^2 + 4x + 4) + 1 + 4$.</li>
+                <li>Factor PST &amp; simplify: <strong>$y = -(x + 2)^2 + 5$</strong> (Vertex: $(-2, 5)$).</li>
+            </ol>
+        </div>
+
+        <h3>Transforming from Vertex Form to General Form</h3>
+        <ol>
+            <li>Expand the squared binomial $(x - h)^2 = x^2 - 2hx + h^2$.</li>
+            <li>Multiply/distribute $a$ across each term of the trinomial.</li>
+            <li>Combine like terms (especially the constant terms with $k$) and write in descending powers of $x$: $y = ax^2 + bx + c$.</li>
+        </ol>
+
+        <div class="example-box">
+            <p><strong>Example 1:</strong> Transform $y = (x - 5)^2 + 2$ into general form.</p>
+            <ol>
+                <li>Expand $(x - 5)^2$: $y = (x^2 - 10x + 25) + 2$.</li>
+                <li>Combine constants: <strong>$y = x^2 - 10x + 27$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2:</strong> Transform $y = 3(x + 1)^2 - 7$ into general form.</p>
+            <ol>
+                <li>Expand $(x + 1)^2$: $y = 3(x^2 + 2x + 1) - 7$.</li>
+                <li>Distribute $3$: $y = 3x^2 + 6x + 3 - 7$.</li>
+                <li>Combine constants: <strong>$y = 3x^2 + 6x - 4$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 3:</strong> Transform $y = -2(x - 3)^2 + 8$ into general form.</p>
+            <ol>
+                <li>Expand $(x - 3)^2$: $y = -2(x^2 - 6x + 9) + 8$.</li>
+                <li>Distribute $-2$: $y = -2x^2 + 12x - 18 + 8$.</li>
+                <li>Combine constants: <strong>$y = -2x^2 + 12x - 10$</strong>.</li>
+            </ol>
+        </div>
+
+        <h3>Sketching the Graph of a Quadratic Equation</h3>
+        <ul>
+            <li><strong>Using a Table of Values:</strong> Select $x$-values (including negative, zero, and positive values around the vertex), substitute each into the equation to solve for $y$, plot the points $(x, y)$, and connect them with a smooth parabola.</li>
+            <li><strong>Using the Equation:</strong> Identify the vertex, axis of symmetry, $y$-intercept, and $x$-intercepts (plus symmetric points), then plot and sketch the curve.</li>
+        </ul>
+
+        <div class="example-box">
+            <p><strong>Example 1 (Sketching $y = x^2 - 4$ via Table of Values):</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>$x$</th>
+                        <td>$-3$</td>
+                        <td>$-2$</td>
+                        <td>$-1$</td>
+                        <td>$0$</td>
+                        <td>$1$</td>
+                        <td>$2$</td>
+                        <td>$3$</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>$y = x^2 - 4$</th>
+                        <td>$5$</td>
+                        <td>$0$</td>
+                        <td>$-3$</td>
+                        <td>$-4$</td>
+                        <td>$-3$</td>
+                        <td>$0$</td>
+                        <td>$5$</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Vertex is $(0, -4)$, $x$-intercepts are $(-2, 0)$ and $(2, 0)$, and $y$-intercept is $(0, -4)$.</p>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2 (Sketching $y = -x^2 + 4x$ via Equation &amp; Table):</strong></p>
             <ul>
-                <li><strong>No $x$-intercepts</strong> if it does not meet the $x$-axis[cite: 2];</li>
-                <li><strong>One $x$-intercept</strong> if it touches the $x$-axis at one point (tangent to the $x$-axis)[cite: 2]; or</li>
-                <li><strong>Two $x$-intercepts</strong> if it intersects the $x$-axis at two distinct points[cite: 2].</li>
+                <li>Vertex: $x = -\frac{4}{2(-1)} = 2$, $y = -(2)^2 + 4(2) = 4 \rightarrow$ <strong>$(2, 4)$</strong> (opens downward).</li>
+                <li>$x$-intercepts: $-x^2 + 4x = 0 \rightarrow -x(x - 4) = 0 \rightarrow$ <strong>$(0, 0)$</strong> and <strong>$(4, 0)$</strong>.</li>
             </ul>
-        </li>
-        <li><strong>$y$-Intercept:</strong> The point where the graph crosses the vertical $y$-axis, representing the value of $y$ when $x = 0$ (equal to $c$ in standard form)[cite: 2, 3, 6].</li>
-    </ul>
-
-    <h3>Forms of Quadratic Equations &amp; Vertex Shifts</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Form</th>
-                <th>Equation</th>
-                <th>Vertex / Key Info</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Standard Form</strong></td>
-                <td>$y = ax^2 + bx + c$[cite: 3]</td>
-                <td>$y$-intercept is $(0, c)$; $x$-coordinate of vertex is $x = -\frac{b}{2a}$[cite: 3].</td>
-            </tr>
-            <tr>
-                <td><strong>Vertex Form</strong></td>
-                <td>$f(x) = a(x - h)^2 + k$[cite: 4]</td>
-                <td>Vertex is $(h, k)$; $h$ is horizontal shift (left/right) and $k$ is vertical shift (up/down); axis of symmetry is $x = h$[cite: 4].</td>
-            </tr>
-            <tr>
-                <td><strong>Factored (Intercept) Form</strong></td>
-                <td>$y = a(x - p)(x - q)$[cite: 5, 6]</td>
-                <td>$p$ and $q$ are the $x$-intercepts; $x$-coordinate of vertex is midpoint $x = \frac{p + q}{2}$[cite: 6].</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 200 180">
-                <line x1="15" y1="120" x2="185" y2="120" stroke="currentColor" stroke-width="1.2"/>
-                <line x1="100" y1="15" x2="100" y2="165" stroke="currentColor" stroke-width="1.2"/>
-                <!-- y = x^2 -->
-                <path d="M 45 25 Q 100 215 155 25" fill="none" stroke="#c2185b" stroke-width="2"/>
-                <!-- y = x^2 + 3 -->
-                <path d="M 55 15 Q 100 165 145 15" fill="none" stroke="#1976d2" stroke-width="1.8" stroke-dasharray="3,2"/>
-                <circle cx="100" cy="120" r="3.5" fill="#c2185b"/>
-                <circle cx="100" cy="90" r="3.5" fill="#1976d2"/>
-                <text x="106" y="132" font-size="10" fill="currentColor">(0, 0)</text>
-                <text x="106" y="88" font-size="10" fill="#1976d2">(0, k)</text>
-            </svg>
-            <div class="graph-caption"><strong>$y = ax^2$ vs. $y = ax^2 + k$</strong><br>Vertex at $(0, 0)$ or $(0, k)$ on $y$-axis[cite: 4, 5].</div>
         </div>
 
-        <div class="graph-card">
-            <svg viewBox="0 0 200 180">
-                <line x1="15" y1="120" x2="185" y2="120" stroke="currentColor" stroke-width="1.2"/>
-                <line x1="100" y1="15" x2="100" y2="165" stroke="currentColor" stroke-width="1.2"/>
-                <!-- y = (x + 2)^2 -->
-                <path d="M 25 25 Q 65 215 105 25" fill="none" stroke="#c2185b" stroke-width="2"/>
-                <!-- y = (x - 2)^2 - 3 -->
-                <path d="M 95 40 Q 135 245 175 40" fill="none" stroke="#2e7d32" stroke-width="2"/>
-                <circle cx="65" cy="120" r="3.5" fill="#c2185b"/>
-                <circle cx="135" cy="142" r="3.5" fill="#2e7d32"/>
-                <text x="35" y="134" font-size="10" fill="#c2185b">(h, 0)</text>
-                <text x="122" y="156" font-size="10" fill="#2e7d32">(h, k)</text>
-            </svg>
-            <div class="graph-caption"><strong>$y = a(x - h)^2$ &amp; $y = a(x - h)^2 + k$</strong><br>Vertex at $(h, 0)$ or $(h, k)$[cite: 4, 5].</div>
+        <div class="graph-grid">
+            <div class="graph-card">
+                <svg viewBox="0 0 210 185">
+                    <line x1="20" y1="90" x2="190" y2="90" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="105" y1="15" x2="105" y2="170" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M 55 20 Q 105 245 155 20" fill="none" stroke="#c2185b" stroke-width="2.2"/>
+                    <circle cx="105" cy="145" r="4" fill="#222"/>
+                    <circle cx="77" cy="90" r="3.5" fill="#c2185b"/>
+                    <circle cx="133" cy="90" r="3.5" fill="#c2185b"/>
+                    <text x="111" y="152" font-size="9.5" fill="currentColor">(0, -4)</text>
+                    <text x="53" y="83" font-size="9" fill="#c2185b">(-2, 0)</text>
+                    <text x="136" y="83" font-size="9" fill="#c2185b">(2, 0)</text>
+                </svg>
+                <div class="graph-caption"><strong>Graph of $y = x^2 - 4$</strong><br>Upward parabola with vertex $(0, -4)$.</div>
+            </div>
+
+            <div class="graph-card">
+                <svg viewBox="0 0 210 185">
+                    <line x1="20" y1="135" x2="190" y2="135" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="55" y1="15" x2="55" y2="170" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="115" y1="20" x2="115" y2="160" stroke="#888" stroke-dasharray="3,3" stroke-width="1.3"/>
+                    <path d="M 55 135 Q 115 -45 175 135" fill="none" stroke="#1976d2" stroke-width="2.2"/>
+                    <circle cx="115" cy="45" r="4" fill="#222"/>
+                    <circle cx="55" cy="135" r="3.5" fill="#1976d2"/>
+                    <circle cx="175" cy="135" r="3.5" fill="#1976d2"/>
+                    <text x="121" y="42" font-size="9.5" fill="currentColor">V(2, 4)</text>
+                    <text x="42" y="148" font-size="9" fill="#1976d2">(0, 0)</text>
+                    <text x="165" y="148" font-size="9" fill="#1976d2">(4, 0)</text>
+                </svg>
+                <div class="graph-caption"><strong>Graph of $y = -x^2 + 4x$</strong><br>Downward parabola with vertex $(2, 4)$.</div>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <h3>Step-by-Step Example: Finding Features from Standard Form</h3>
-    <p><strong>Given:</strong> $y = x^2 - 6x + 9$, where $a = 1$, $b = -6$, and $c = 9$[cite: 3].</p>
-    <ol>
-        <li><strong>Opening &amp; Minimum:</strong> Since $a = 1 &gt; 0$, the parabola opens <strong>upward</strong>, so the vertex is the <strong>minimum point</strong>[cite: 3].</li>
-        <li><strong>Find $x$-coordinate of the vertex:</strong>
-            $$x = -\frac{b}{2a} = -\frac{-6}{2(1)} = \frac{6}{2} = 3 \quad \text{[cite: 3]}$$
-        </li>
-        <li><strong>Substitute $x = 3$ to find $y$:</strong>
-            $$y = (3)^2 - 6(3) + 9 = 9 - 18 + 9 = 0 \quad \text{[cite: 3]}$$
-            Vertex: <strong>$(3, 0)$</strong>; Minimum value: <strong>$0$</strong>[cite: 3].
-        </li>
-        <li><strong>Find the $y$-intercept ($x = 0$):</strong> Since $c = 9$, the graph passes through <strong>$(0, 9)$</strong>[cite: 3, 4].</li>
-        <li><strong>Find the $x$-intercept ($y = 0$):</strong>
-            $$x^2 - 6x + 9 = 0 \implies \sqrt{(x - 3)^2} = \sqrt{0} \implies x - 3 = 0 \implies x = 3 \quad \text{[cite: 4]}$$
-            The graph touches the $x$-axis at <strong>$(3, 0)$</strong>[cite: 4].
-        </li>
-    </ol>
+    <!-- ========================================================= -->
+    <!-- LESSON 3 -->
+    <!-- ========================================================= -->
+    <section id="lesson3" class="lesson-panel" aria-label="Lesson 3: Analyzing Parameters and Graphing Quadratic Functions">
+        <h2>Lesson 3: Analyzing Parameters &amp; Graphing Quadratic Functions</h2>
 
-    <!-- TRANSFORMING BETWEEN GENERAL FORM AND VERTEX FORM -->
-    <h2>Transforming Between General Form and Vertex Form</h2>
+        <h3>Analyzing the Effect of Parameters on the Graph of $y = a(x - h)^2 + k$</h3>
+        <ul>
+            <li><strong>Effect of $a$:</strong>
+                <ul>
+                    <li><strong>Direction:</strong> $a &gt; 0$ opens <strong>upward</strong>; $a &lt; 0$ reflects over the $x$-axis and opens <strong>downward</strong>.</li>
+                    <li><strong>Width / Stretch or Compression:</strong> Larger $|a|$ (e.g., $|a| &gt; 1$) makes the parabola <strong>narrower</strong> (vertical stretch); smaller $0 &lt; |a| &lt; 1$ makes it <strong>wider</strong> (vertical compression).</li>
+                </ul>
+            </li>
+            <li><strong>Effect of $h$:</strong>
+                <ul>
+                    <li>Shifts the graph <strong>horizontally</strong> (left or right).</li>
+                    <li>In $y = a(x - h)^2 + k$: positive $h$ shifts <strong>$h$ units right</strong>; negative $h$ (written as $x + |h|$) shifts <strong>$|h|$ units left</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>Effect of $k$:</strong>
+                <ul>
+                    <li>Shifts the graph <strong>vertically</strong> (up or down).</li>
+                    <li>Positive $k$ shifts <strong>$k$ units up</strong>; negative $k$ shifts <strong>$|k|$ units down</strong>.</li>
+                </ul>
+            </li>
+        </ul>
 
-    <h3>A. General Form $\rightarrow$ Perfect Square Trinomial (PST) $\rightarrow$ Vertex Form</h3>
-    <p>Transforming $y = ax^2 + bx + c$ to $y = a(x - h)^2 + k$ clearly identifies the maximum or minimum value and helps in graphing and modeling real-world systems[cite: 7, 8, 14].</p>
-    <ol>
-        <li><strong>Regroup:</strong> Group the terms containing $x$ in parentheses[cite: 8, 14].</li>
-        <li><strong>Complete the Square (PST):</strong> Compute $\text{last term} = \left(\frac{\text{middle term}}{2}\right)^2$ to create a Perfect Square Trinomial (PST)[cite: 8, 9, 14].</li>
-        <li><strong>Subtract &amp; Simplify:</strong> Subtract the number added to the grouped terms from the constant outside the parentheses, then simplify[cite: 8, 9, 14].</li>
-        <li><strong>Factor as Square of a Binomial:</strong> Rewrite the PST inside the parentheses as the square of a binomial[cite: 8, 9, 14].</li>
-    </ol>
+        <h3>Observing Changes in Vertex, Axis of Symmetry, and Shape</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Base Graph $y = x^2$</th>
+                    <th>After Parameter Changes in $y = a(x - h)^2 + k$</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Vertex</strong></td>
+                    <td>$(0, 0)$</td>
+                    <td>Shifted to <strong>$(h, k)$</strong> (depends on $h$ and $k$).</td>
+                </tr>
+                <tr>
+                    <td><strong>Axis of Symmetry</strong></td>
+                    <td>$x = 0$</td>
+                    <td>Shifted to <strong>$x = h$</strong> (depends only on $h$).</td>
+                </tr>
+                <tr>
+                    <td><strong>Shape &amp; Opening</strong></td>
+                    <td>Standard width, opens upward</td>
+                    <td>Changed only by <strong>$a$</strong> (narrower/wider, upward/downward); $h$ and $k$ do not change the shape.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <p><strong>Example A1:</strong> Transform $y = x^2 + 8x + 5$ into vertex form[cite: 8].</p>
-    <ol>
-        <li>$y = (x^2 + 8x) + 5$[cite: 8]</li>
-        <li>$\text{last term} = \left(\frac{8}{2}\right)^2 = (4)^2 = 16 \implies \text{PST: } x^2 + 8x + 16$[cite: 8]</li>
-        <li>$y = (x^2 + 8x + 16) + 5 - 16 = (x^2 + 8x + 16) - 11$[cite: 9]</li>
-        <li><strong>Vertex Form:</strong> $y = (x + 4)^2 - 11$[cite: 9]</li>
-    </ol>
+        <div class="graph-grid">
+            <div class="graph-card">
+                <svg viewBox="0 0 210 190">
+                    <line x1="15" y1="95" x2="195" y2="95" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="105" y1="10" x2="105" y2="180" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M 80 15 Q 105 175 130 15" fill="none" stroke="#c2185b" stroke-width="2"/>
+                    <path d="M 60 15 Q 105 175 150 15" fill="none" stroke="#1976d2" stroke-width="1.8"/>
+                    <path d="M 30 35 Q 105 155 180 35" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+                    <path d="M 60 175 Q 105 15 150 175" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <text x="128" y="25" font-size="9" fill="#c2185b">3x²</text>
+                    <text x="150" y="30" font-size="9" fill="#1976d2">x²</text>
+                    <text x="162" y="50" font-size="9" fill="#2e7d32">⅓x²</text>
+                    <text x="148" y="172" font-size="9" fill="#666">-x²</text>
+                </svg>
+                <div class="graph-caption"><strong>Effect of $a$ on Shape &amp; Opening</strong><br>Narrower, standard, wider, and inverted.</div>
+            </div>
 
-    <p><strong>Example A2:</strong> Transform $y = x^2 - 2x - 6$ into vertex form[cite: 9].</p>
-    <ol>
-        <li>$y = (x^2 - 2x) - 6$[cite: 9]</li>
-        <li>$\text{last term} = \left(\frac{-2}{2}\right)^2 = (-1)^2 = 1 \implies \text{PST: } x^2 - 2x + 1$[cite: 9]</li>
-        <li>$y = (x^2 - 2x + 1) - (6 - 1) = (x^2 - 2x + 1) - 7$[cite: 9]</li>
-        <li><strong>Vertex Form:</strong> $y = (x - 1)^2 - 7$[cite: 9]</li>
-    </ol>
-
-    <h3>B. Vertex Form $\rightarrow$ General Form</h3>
-    <ol>
-        <li><strong>Expand Binomial:</strong> Rewrite the square of a binomial in expanded form[cite: 10, 14].</li>
-        <li><strong>Multiply &amp; Combine Like Terms:</strong> Multiply by the coefficient $a$ of the grouped terms and combine like terms to simplify[cite: 10, 11, 14].</li>
-    </ol>
-
-    <p><strong>Example B1:</strong> Transform $y = (x - 7)^2 + 3$ into general form[cite: 10].</p>
-    <ol>
-        <li>$y = (x - 7)(x - 7) + 3 = x^2 - 7x - 7x + 49 + 3 = x^2 - 14x + 49 + 3$[cite: 10]</li>
-        <li><strong>General Form:</strong> $y = x^2 - 14x + 52$[cite: 10]</li>
-    </ol>
-
-    <p><strong>Example B2:</strong> Transform $y = 2(x + 5)^2 - 12$ into general form[cite: 10].</p>
-    <ol>
-        <li>$y = 2(x + 5)(x + 5) - 12 = 2(x^2 + 5x + 5x + 25) - 12 = 2(x^2 + 10x + 25) - 12$[cite: 10]</li>
-        <li><strong>General Form:</strong> $y = 2x^2 + 20x + 50 - 12 \implies \mathbf{y = 2x^2 + 20x + 38}$[cite: 11]</li>
-    </ol>
-
-    <!-- SKETCHING GRAPHS, PARAMETER EFFECTS, AND ZEROS -->
-    <h2>Sketching Graphs, Parameter Effects, and Zeros</h2>
-
-    <h3>Methods of Sketching a Quadratic Graph</h3>
-    <ul>
-        <li><strong>Using a Table of Values:</strong> Choose $x$-values (ideally including negative numbers, zero, and positive numbers), compute corresponding $y$-values using the function, plot the points on the Cartesian plane, and connect them smoothly to form a parabola[cite: 11, 12, 23].</li>
-        <li><strong>Using Equations / Key Features:</strong> Determine the vertex $(h, k)$ (by transforming to vertex form or using $h = -\frac{b}{2a}$ and $k = -\frac{b^2 - 4ac}{4a}$), solve for $x$-intercepts ($y = 0$) and $y$-intercept ($x = 0$), plot the points, and connect them to form a parabola[cite: 12, 13, 25].</li>
-    </ul>
-
-    <h3>Effects of Parameters $a$, $h$, and $k$ on $y = a(x - h)^2 + k$</h3>
-    <ul>
-        <li><strong>Effect of $a$:</strong> Affects vertical stretch/compression and opening direction[cite: 19, 26]. Larger $|a|$ (e.g., $a = 3$) makes the graph <strong>narrower</strong>; smaller $0 &lt; |a| &lt; 1$ (e.g., $a = \frac{1}{3}$) makes it <strong>wider</strong>[cite: 19, 26]. If $a &gt; 0$, it opens <strong>upward</strong>; if $a &lt; 0$, it opens <strong>downward</strong>[cite: 19, 26].</li>
-        <li><strong>Effect of $h$:</strong> Controls horizontal position of the vertex and axis of symmetry ($x = h$) along the $x$-axis without changing shape or orientation[cite: 18, 22, 26]. If $h &gt; 0$, it shifts <strong>right</strong>; if $h &lt; 0$, it shifts <strong>left</strong>[cite: 18, 26].</li>
-        <li><strong>Effect of $k$:</strong> Controls vertical position of the vertex along the $y$-axis without affecting width or opening direction[cite: 17, 26]. If $k &gt; 0$, it shifts <strong>upward</strong>; if $k &lt; 0$, it shifts <strong>downward</strong>[cite: 17, 26].</li>
-    </ul>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 210 190">
-                <line x1="15" y1="95" x2="195" y2="95" stroke="currentColor" stroke-width="1.2"/>
-                <line x1="105" y1="10" x2="105" y2="180" stroke="currentColor" stroke-width="1.2"/>
-                <!-- f(x) = 3x^2 (narrow) -->
-                <path d="M 80 15 Q 105 175 130 15" fill="none" stroke="#c2185b" stroke-width="2"/>
-                <!-- f(x) = x^2 (standard) -->
-                <path d="M 60 15 Q 105 175 150 15" fill="none" stroke="#1976d2" stroke-width="1.8"/>
-                <!-- f(x) = (1/3)x^2 (wide) -->
-                <path d="M 30 35 Q 105 155 180 35" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
-                <!-- f(x) = -x^2 (downward) -->
-                <path d="M 60 175 Q 105 15 150 175" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="3,2"/>
-                <text x="128" y="25" font-size="9" fill="#c2185b">3x²</text>
-                <text x="150" y="30" font-size="9" fill="#1976d2">x²</text>
-                <text x="162" y="50" font-size="9" fill="#2e7d32">⅓x²</text>
-                <text x="148" y="172" font-size="9" fill="#666">-x²</text>
-            </svg>
-            <div class="graph-caption"><strong>Effect of $a$</strong><br>Larger $|a|$ is narrower; smaller $|a|$ is wider; negative $a$ flips downward[cite: 19, 26].</div>
-        </div>
-
-        <div class="graph-card">
-            <svg viewBox="0 0 210 190">
-                <!-- Axes -->
-                <line x1="15" y1="75" x2="195" y2="75" stroke="currentColor" stroke-width="1.2"/>
-                <line x1="55" y1="10" x2="55" y2="180" stroke="currentColor" stroke-width="1.2"/>
-                <!-- Axis of symmetry x=4 -->
-                <line x1="115" y1="15" x2="115" y2="175" stroke="#888" stroke-dasharray="3,3" stroke-width="1.3"/>
-                <!-- y = x^2 - 8x + 7 -->
-                <path d="M 50 15 Q 115 295 180 15" fill="none" stroke="#c2185b" stroke-width="2.2"/>
-                <!-- Vertex (4, -9) -->
-                <circle cx="115" cy="155" r="4" fill="#222"/>
-                <!-- x-intercepts (1,0) and (7,0) -->
-                <circle cx="70" cy="75" r="3.5" fill="#c2185b"/>
-                <circle cx="160" cy="75" r="3.5" fill="#c2185b"/>
-                <!-- y-intercept (0,7) -->
-                <circle cx="55" cy="30" r="3.5" fill="#c2185b"/>
-                <text x="121" y="162" font-size="9.5" fill="currentColor">V(4, -9)</text>
-                <text x="68" y="68" font-size="9" fill="#c2185b">(1,0)</text>
-                <text x="155" y="68" font-size="9" fill="#c2185b">(7,0)</text>
-                <text x="20" y="32" font-size="9" fill="#c2185b">(0,7)</text>
-            </svg>
-            <div class="graph-caption"><strong>Graph of $y = x^2 - 8x + 7$</strong><br>Vertex $(4, -9)$, $x$-intercepts $(1, 0), (7, 0)$, $y$-intercept $(0, 7)$[cite: 13, 15].</div>
-        </div>
-    </div>
-
-    <h3>Step-by-Step Example: Sketching from General Form</h3>
-    <p><strong>Given:</strong> Sketch the graph of $y = x^2 - 8x + 7$ ($a = 1$, $b = -8$, $c = 7$)[cite: 13].</p>
-    <ol>
-        <li><strong>Find the vertex $(h, k)$:</strong>
-            $$h = -\frac{b}{2a} = -\frac{-8}{2(1)} = 4 \quad \text{[cite: 13]}$$
-            $$k = -\frac{b^2 - 4ac}{4a} = -\frac{(-8)^2 - 4(1)(7)}{4(1)} = -\frac{64 - 28}{4} = -\frac{36}{4} = -9 \quad \text{[cite: 13]}$$
-            Vertex: <strong>$(4, -9)$</strong>; Axis of symmetry: $x = 4$[cite: 13, 15].
-        </li>
-        <li><strong>Find the $x$-intercepts ($y = 0$):</strong>
-            $$0 = x^2 - 8x + 7 \implies 0 = (x - 1)(x - 7) \implies x = 1 \text{ or } x = 7 \quad \text{[cite: 13]}$$
-            $x$-intercepts: <strong>$(1, 0)$</strong> and <strong>$(7, 0)$</strong>[cite: 13, 15].
-        </li>
-        <li><strong>Find the $y$-intercept ($x = 0$):</strong>
-            $$y = (0)^2 - 8(0) + 7 = 7 \implies \mathbf{(0, 7)} \quad \text{[cite: 15]}$$
-        </li>
-        <li><strong>Plot &amp; Connect:</strong> Plot the vertex, intercepts, and symmetric points on the Cartesian plane and connect them smoothly to form an upward-opening parabola[cite: 13, 15].</li>
-    </ol>
-
-    <h3>Finding Zeros (Roots / $x$-Intercepts) in Factored Form</h3>
-    <p>For $f(x) = a(x - r_1)(x - r_2)$, the zeros are the values of $x$ where $f(x) = 0$[cite: 26, 28].</p>
-    <p><strong>Example:</strong> Find the zeros of $f(x) = 5(x - 3)(x + 2)$[cite: 28].</p>
-    <ol>
-        <li>Set $f(x) = 0$ and divide both sides by $5$: $0 = 5(x - 3)(x + 2) \implies 0 = (x - 3)(x + 2)$[cite: 28].</li>
-        <li>Set each factor equal to zero: $x - 3 = 0 \implies x = 3$, and $x + 2 = 0 \implies x = -2$[cite: 28].</li>
-        <li><strong>Zeros / $x$-intercepts:</strong> $x = 3$ and $x = -2$, corresponding to <strong>$(3, 0)$</strong> and <strong>$(-2, 0)$</strong>[cite: 28].</li>
-    </ol>
-
-    <!-- SOLVING QUADRATIC EQUATIONS AND WORD PROBLEMS -->
-    <h2>Solving Quadratic Equations and Word Problems</h2>
-
-    <p>A <strong>quadratic equation</strong> in general form is $ax^2 + bx + c = 0$ ($a \neq 0$), and the values of the variable that make it true are called <strong>roots</strong> or <strong>solutions</strong>[cite: 31].</p>
-
-    <h3>A. Extracting Square Roots (Square Root Property)</h3>
-    <ul>
-        <li>Useful when the squared term is isolated (no linear $x$ term)[cite: 31].</li>
-        <li>For $x^2 = k$: if $k &gt; 0$, two real solutions $x = \sqrt{k}$ or $x = -\sqrt{k}$; if $k = 0$, one real solution $x = 0$; if $k &lt; 0$, no real number solution[cite: 31].</li>
-    </ul>
-    <p><strong>Example:</strong> Solve $(y + 2)^2 = 81$[cite: 32].</p>
-    <ol>
-        <li>Take square roots on both sides: $\sqrt{(y + 2)^2} = \sqrt{81} \implies y + 2 = \pm 9$[cite: 32].</li>
-        <li>Solve both cases: $y + 2 = 9 \implies y = 7$, and $y + 2 = -9 \implies y = -11$[cite: 32].</li>
-        <li><strong>Roots:</strong> $y = 7$ or $y = -11$[cite: 32].</li>
-    </ol>
-
-    <h3>B. Factoring (Zero Factor Property)</h3>
-    <ul>
-        <li><strong>Zero Factor Property:</strong> If $ab = 0$, then $a = 0$ or $b = 0$[cite: 32].</li>
-    </ul>
-    <p><strong>Example:</strong> Solve $x(3x + 6) = 9$[cite: 34].</p>
-    <ol>
-        <li>Expand and write in standard form: $3x^2 + 6x = 9 \implies 3x^2 + 6x - 9 = 0$[cite: 34].</li>
-        <li>Divide all terms by GCF $3$: $x^2 + 2x - 3 = 0$[cite: 34].</li>
-        <li>Factor (factors of $-3$ whose sum is $2$ are $-1$ and $3$): $(x - 1)(x + 3) = 0$[cite: 34].</li>
-        <li>Equate each factor to zero: $x - 1 = 0 \implies x = 1$; $x + 3 = 0 \implies x = -3$[cite: 34].</li>
-        <li><strong>Solution Set:</strong> $\{1, -3\}$[cite: 34].</li>
-    </ol>
-
-    <h3>C. Quadratic Formula</h3>
-    <p>For $ax^2 + bx + c = 0$ ($a \neq 0$)[cite: 31]:</p>
-    $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \quad \text{[cite: 40]}$$
-
-    <p><strong>Example:</strong> Solve $8d^2 - 22d = -15$[cite: 39].</p>
-    <ol>
-        <li>Standard form: $8d^2 - 22d + 15 = 0$, so $a = 8$, $b = -22$, $c = 15$[cite: 39].</li>
-        <li>Substitute into the quadratic formula:
-            $$d = \frac{-(-22) \pm \sqrt{(-22)^2 - 4(8)(15)}}{2(8)} = \frac{22 \pm \sqrt{484 - 480}}{16} = \frac{22 \pm \sqrt{4}}{16} = \frac{22 \pm 2}{16} \quad \text{[cite: 39]}$$
-        </li>
-        <li>Solve both cases: $d = \frac{22 + 2}{16} = \frac{24}{16} = \frac{3}{2}$, and $d = \frac{22 - 2}{16} = \frac{20}{16} = \frac{5}{4}$[cite: 39].</li>
-        <li><strong>Solution Set:</strong> $\left\{\frac{3}{2}, \frac{5}{4}\right\}$[cite: 39].</li>
-    </ol>
-
-    <h3>D. Word Problem Example</h3>
-    <p><strong>Problem:</strong> A garden is made of a square section of side $x\text{ m}$ and an adjacent rectangle of dimensions $x$ by $(x + 4)\text{ m}$. The total area is $160\text{ m}^2$. Find $x$[cite: 37].</p>
-    <ol>
-        <li>Total area: $x^2 + x(x + 4) = x^2 + x^2 + 4x = 2x^2 + 4x$[cite: 37].</li>
-        <li>Set equal to $160$: $2x^2 + 4x = 160 \implies 2x^2 + 4x - 160 = 0$[cite: 37].</li>
-        <li>Divide by $2$: $x^2 + 2x - 80 = 0 \implies (x + 10)(x - 8) = 0$[cite: 37].</li>
-        <li>Solve: $x = -10$ (reject, since length cannot be negative) or $x = 8$[cite: 37].</li>
-        <li><strong>Answer:</strong> $x = 8\text{ meters}$[cite: 37].</li>
-    </ol>
-
-    <!-- SIMILARITY OF POLYGONS, TRIANGLES, AND SPECIAL RIGHT TRIANGLES -->
-    <h2>Similarity of Polygons, Triangles, and Special Right Triangles</h2>
-
-    <h3>Similar vs. Congruent Figures</h3>
-    <ul>
-        <li><strong>Similar Polygons:</strong> Polygons with the same shape but not necessarily the same size; corresponding interior angles are congruent (equal) and corresponding side lengths are proportional with a constant ratio called the <strong>scale factor</strong>[cite: 41]. Written using $\sim$ (e.g., $\triangle ABC \sim \triangle PQR$)[cite: 41].</li>
-        <li><strong>Congruent Figures:</strong> Figures that are exact in both shape and size, with all corresponding sides and angles equal[cite: 41].</li>
-    </ul>
-
-    <h3>Triangle Similarity Theorems &amp; Right Triangle Similarity</h3>
-    <ul>
-        <li><strong>AA Similarity Theorem (Angle-Angle):</strong> Two triangles are similar if two pairs of corresponding angles are congruent[cite: 43].</li>
-        <li><strong>SSS Similarity Theorem (Side-Side-Side):</strong> Two triangles are similar if their corresponding side lengths are proportional[cite: 43].</li>
-        <li><strong>SAS Similarity Theorem (Side-Angle-Side):</strong> Two triangles are similar if two pairs of corresponding sides are proportional and the included angles are congruent[cite: 44].</li>
-        <li><strong>Right Triangle Similarity:</strong> If an altitude is drawn from the right angle to the hypotenuse of a right triangle, the two smaller triangles formed are similar to each other and to the original triangle ($\triangle ACB \sim \triangle ADC \sim \triangle CDB$)[cite: 44, 45].</li>
-    </ul>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 220 150">
-                <!-- Triangle ABC -->
-                <polygon points="45,25 15,120 85,120" fill="none" stroke="currentColor" stroke-width="2"/>
-                <text x="42" y="18" font-size="11" fill="currentColor">A</text>
-                <text x="5" y="132" font-size="11" fill="currentColor">B</text>
-                <text x="87" y="132" font-size="11" fill="currentColor">C</text>
-                <!-- Triangle PQR -->
-                <polygon points="160,45 135,120 195,120" fill="none" stroke="#c2185b" stroke-width="2"/>
-                <text x="157" y="38" font-size="11" fill="#c2185b">P</text>
-                <text x="125" y="132" font-size="11" fill="#c2185b">Q</text>
-                <text x="197" y="132" font-size="11" fill="#c2185b">R</text>
-            </svg>
-            <div class="graph-caption"><strong>Similar Triangles ($\triangle ABC \sim \triangle PQR$)</strong><br>Corresponding angles congruent; sides proportional[cite: 41, 42].</div>
+            <div class="graph-card">
+                <svg viewBox="0 0 210 190">
+                    <line x1="15" y1="120" x2="195" y2="120" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="105" y1="10" x2="105" y2="180" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M 65 20 Q 105 220 145 20" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <path d="M 25 40 Q 65 240 105 40" fill="none" stroke="#c2185b" stroke-width="2"/>
+                    <path d="M 115 15 Q 155 165 195 15" fill="none" stroke="#2e7d32" stroke-width="2"/>
+                    <circle cx="65" cy="140" r="3.5" fill="#c2185b"/>
+                    <circle cx="155" cy="95" r="3.5" fill="#2e7d32"/>
+                    <text x="24" y="155" font-size="8.8" fill="#c2185b">(-2, -3)</text>
+                    <text x="146" y="88" font-size="8.8" fill="#2e7d32">(3, 2)</text>
+                </svg>
+                <div class="graph-caption"><strong>Effect of $h$ and $k$ on Vertex</strong><br>Shifts left/right and up/down without changing width.</div>
+            </div>
         </div>
 
-        <div class="graph-card">
-            <svg viewBox="0 0 220 150">
-                <!-- Right triangle ACB with altitude CD -->
-                <polygon points="20,120 200,120 130,30" fill="none" stroke="currentColor" stroke-width="2"/>
-                <line x1="130" y1="30" x2="130" y2="120" stroke="#c2185b" stroke-width="2"/>
-                <!-- Right angle boxes -->
-                <polyline points="122,36 128,43 135,37" fill="none" stroke="currentColor" stroke-width="1.3"/>
-                <polyline points="130,111 139,111 139,120" fill="none" stroke="#c2185b" stroke-width="1.3"/>
-                <text x="10" y="125" font-size="11" fill="currentColor">A</text>
-                <text x="204" y="125" font-size="11" fill="currentColor">B</text>
-                <text x="127" y="22" font-size="11" fill="currentColor">C</text>
-                <text x="127" y="135" font-size="11" fill="#c2185b">D</text>
-                <text x="65" y="136" font-size="10" fill="#666">hypotenuse</text>
-            </svg>
-            <div class="graph-caption"><strong>Right Triangle Similarity</strong><br>$\triangle ACB \sim \triangle ADC \sim \triangle CDB$[cite: 44, 45].</div>
-        </div>
-    </div>
-
-    <h3>Special Right Triangles</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Special Right Triangle</th>
-                <th>Side Ratio</th>
-                <th>Key Relationships</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>$30^\circ\text{--}60^\circ\text{--}90^\circ$ Triangle</strong></td>
-                <td>$1 : \sqrt{3} : 2$[cite: 48, 50]</td>
-                <td>Shorter leg is opposite $30^\circ$; hypotenuse $= 2 \times \text{shorter leg}$; longer leg $= \text{shorter leg} \times \sqrt{3}$[cite: 48, 49, 50].</td>
-            </tr>
-            <tr>
-                <td><strong>$45^\circ\text{--}45^\circ\text{--}90^\circ$ Triangle</strong></td>
-                <td>$1 : 1 : \sqrt{2}$[cite: 49, 50]</td>
-                <td>Isosceles right triangle (two legs equal); hypotenuse (diagonal) $= \text{leg} \times \sqrt{2}$[cite: 49, 50].</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 200 160">
-                <polygon points="50,20 50,135 130,135" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="50" y="123" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/>
-                <text x="55" y="48" font-size="10" fill="#c2185b">30°</text>
-                <text x="103" y="130" font-size="10" fill="#c2185b">60°</text>
-                <text x="30" y="82" font-size="11" fill="currentColor">√3</text>
-                <text x="86" y="150" font-size="11" fill="currentColor">1</text>
-                <text x="96" y="75" font-size="11" fill="#c2185b">2</text>
-            </svg>
-            <div class="graph-caption"><strong>$30^\circ\text{--}60^\circ\text{--}90^\circ$ Triangle</strong><br>Ratio $1 : \sqrt{3} : 2$[cite: 48, 50].</div>
+        <h3>Graphing Quadratic Functions After Modifying Parameters</h3>
+        <div class="example-box">
+            <p><strong>Example 1:</strong> Describe the transformations of $y = 2(x - 3)^2 + 1$ from $y = x^2$, and give its vertex and axis of symmetry.</p>
+            <ul>
+                <li><strong>Transformations:</strong> Narrower ($a = 2$), shifted <strong>$3$ units right</strong> ($h = 3$), and shifted <strong>$1$ unit up</strong> ($k = 1$).</li>
+                <li><strong>Vertex &amp; Axis:</strong> Vertex at <strong>$(3, 1)$</strong>; axis of symmetry at <strong>$x = 3$</strong>.</li>
+            </ul>
         </div>
 
-        <div class="graph-card">
-            <svg viewBox="0 0 200 160">
-                <polygon points="45,30 45,135 150,135" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="45" y="123" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/>
-                <text x="50" y="55" font-size="10" fill="#c2185b">45°</text>
-                <text x="122" y="130" font-size="10" fill="#c2185b">45°</text>
-                <text x="32" y="86" font-size="11" fill="currentColor">1</text>
-                <text x="94" y="150" font-size="11" fill="currentColor">1</text>
-                <text x="104" y="78" font-size="11" fill="#c2185b">√2</text>
-            </svg>
-            <div class="graph-caption"><strong>$45^\circ\text{--}45^\circ\text{--}90^\circ$ Triangle</strong><br>Ratio $1 : 1 : \sqrt{2}$[cite: 49, 50].</div>
+        <div class="example-box">
+            <p><strong>Example 2:</strong> Describe the transformations of $y = -\frac{1}{2}(x + 4)^2 - 2$ from $y = x^2$.</p>
+            <ul>
+                <li><strong>Transformations:</strong> Opens downward and wider ($a = -\frac{1}{2}$), shifted <strong>$4$ units left</strong> ($h = -4$), and shifted <strong>$2$ units down</strong> ($k = -2$).</li>
+                <li><strong>Vertex &amp; Axis:</strong> Vertex at <strong>$(-4, -2)$</strong>; axis of symmetry at <strong>$x = -4$</strong>.</li>
+            </ul>
         </div>
-    </div>
 
-    <h3>Step-by-Step Examples: Special Right Triangles</h3>
-    <p><strong>Example 1 ($30^\circ\text{--}60^\circ\text{--}90^\circ$):</strong> Given hypotenuse $= 18$, find the shorter leg ($a$) and longer leg ($b$)[cite: 49].</p>
-    <ul>
-        <li>$\text{shorter leg } (a) = \frac{18}{2} = 9$[cite: 49]</li>
-        <li>$\text{longer leg } (b) = 9 \cdot \sqrt{3} = 9\sqrt{3}$[cite: 49]</li>
-    </ul>
-
-    <p><strong>Example 2 ($45^\circ\text{--}45^\circ\text{--}90^\circ$):</strong> Given leg $= 4$, find the hypotenuse ($c$)[cite: 49].</p>
-    <ul>
-        <li>$\text{hypotenuse } (c) = \text{leg} \cdot \sqrt{2} = 4\sqrt{2}$[cite: 49]</li>
-    </ul>
-
-    <!-- DIRECT AND INVERSE VARIATION -->
-    <h2>Direct and Inverse Variation</h2>
-
-    <h3>A. Direct Variation</h3>
-    <ul>
-        <li><strong>Definition:</strong> A relationship where $y$ increases as $x$ increases (or both decrease together), written as $y = kx$ ($k \neq 0$), where $k$ is the <strong>constant of variation</strong> ($k = \frac{y}{x}$)[cite: 46, 47, 58].</li>
-        <li><strong>Graph &amp; Proportion:</strong> Its graph is a straight line passing through the origin $(0, 0)$, and a proportion is $\frac{y_2}{y_1} = \frac{x_2}{x_1}$[cite: 46, 51, 58].</li>
-    </ul>
-
-    <div class="graph-grid">
-        <div class="graph-card">
-            <svg viewBox="0 0 210 175">
-                <line x1="30" y1="145" x2="190" y2="145" stroke="currentColor" stroke-width="1.3"/>
-                <line x1="30" y1="15" x2="30" y2="145" stroke="currentColor" stroke-width="1.3"/>
-                <!-- Straight line through origin -->
-                <line x1="30" y1="145" x2="175" y2="25" stroke="#c2185b" stroke-width="2.3"/>
-                <circle cx="30" cy="145" r="3.5" fill="#222"/>
-                <circle cx="78" cy="105" r="3.5" fill="#c2185b"/>
-                <circle cx="126" cy="65" r="3.5" fill="#c2185b"/>
-                <text x="12" y="158" font-size="10" fill="currentColor">(0,0)</text>
-                <text x="115" y="55" font-size="10" fill="#c2185b">y = kx</text>
-                <text x="175" y="160" font-size="10" fill="currentColor">x</text>
-                <text x="18" y="22" font-size="10" fill="currentColor">y</text>
-            </svg>
-            <div class="graph-caption"><strong>Direct Variation Graph ($y = kx$)</strong><br>A straight line passing through the origin $(0, 0)$[cite: 46, 58].</div>
+        <div class="example-box">
+            <p><strong>Example 3 (Writing the Modified Equation):</strong> A parabola with vertex $(2, -1)$ is shifted $2$ units left and $5$ units up, and reflected across the $x$-axis. Write its new equation.</p>
+            <ul>
+                <li>New vertex: $(2 - 2, -1 + 5) = (0, 4)$, with $a = -1 \rightarrow$ <strong>$y = -x^2 + 4$</strong>.</li>
+            </ul>
         </div>
-    </div>
 
-    <p><strong>Example (Direct Variation):</strong> If $y$ varies directly as $x$, and $y = 4$ when $x = 2$, find $y$ when $x = 7$[cite: 52].</p>
-    <ol>
-        <li>Find $k$: $4 = k(2) \implies k = 2$[cite: 52].</li>
-        <li>Substitute $k = 2$ and $x = 7$ into $y = 2x$: $y = 2(7) = \mathbf{14}$[cite: 53].</li>
-    </ol>
+        <h3>Sketching the Graph of General Form ($y = ax^2 + bx + c$)</h3>
+        <ol>
+            <li><strong>Using Formula to Find the Vertex $(h, k)$:</strong>
+                $$h = -\frac{b}{2a}, \qquad k = f(h) = a(h)^2 + b(h) + c \quad \text{(or } k = \frac{4ac - b^2}{4a}\text{)}$$
+            </li>
+            <li><strong>Using a Table of Values for $x$ and $y$:</strong> Put the $x$-coordinate of the vertex ($h$) in the center row/column, pick nearby $x$-values on both sides, compute $y$, plot the points, and draw a smooth parabola.</li>
+        </ol>
 
-    <h3>B. Inverse Variation</h3>
-    <ul>
-        <li><strong>Definition:</strong> A relationship where two variables vary in opposite directions (as one increases, the other decreases), written as $y = \frac{k}{x}$ ($k$ is a constant, $k = xy$)[cite: 47, 54, 58].</li>
-        <li><strong>Inverse Proportion:</strong> Since $x_1 y_1 = x_2 y_2$, the proportion is $\frac{y_2}{y_1} = \frac{x_1}{x_2}$[cite: 54, 56].</li>
-    </ul>
+        <div class="example-box">
+            <p><strong>Example 1:</strong> Find the vertex using the formula and make a table of values for $y = x^2 - 6x + 8$.</p>
+            <ol>
+                <li>Here $a = 1$, $b = -6$, $c = 8$.</li>
+                <li>Vertex formula: $h = -\frac{-6}{2(1)} = 3$, and $k = (3)^2 - 6(3) + 8 = 9 - 18 + 8 = -1 \rightarrow$ Vertex is <strong>$(3, -1)$</strong>.</li>
+            </ol>
+            <table>
+                <thead>
+                    <tr>
+                        <th>$x$</th>
+                        <td>$1$</td>
+                        <td>$2$</td>
+                        <td><strong>$3$</strong></td>
+                        <td>$4$</td>
+                        <td>$5$</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>$y$</th>
+                        <td>$3$</td>
+                        <td>$0$</td>
+                        <td><strong>$-1$</strong></td>
+                        <td>$0$</td>
+                        <td>$3$</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <p><strong>Example (Inverse Variation):</strong> If $10$ painters can paint a mall wall in $8$ days, how many days will it take $16$ painters[cite: 56]? Let $c =$ number of painters and $d =$ number of days[cite: 56].</p>
-    <ol>
-        <li>Use $c = \frac{k}{d}$: $10 = \frac{k}{8} \implies k = 80$[cite: 56].</li>
-        <li>For $c = 16$: $16 = \frac{80}{d} \implies d = \frac{80}{16} = \mathbf{5\text{ days}}$[cite: 56, 57].</li>
-    </ol>
+        <div class="example-box">
+            <p><strong>Example 2:</strong> Find the vertex using the formula for $y = -x^2 + 2x + 3$ and list points to plot.</p>
+            <ol>
+                <li>Here $a = -1$, $b = 2$, $c = 3$.</li>
+                <li>Vertex formula: $h = -\frac{2}{2(-1)} = 1$, and $k = -(1)^2 + 2(1) + 3 = 4 \rightarrow$ Vertex is <strong>$(1, 4)$</strong>.</li>
+                <li>Points: $(-1, 0), (0, 3), \mathbf{(1, 4)}, (2, 3), (3, 0)$.</li>
+            </ol>
+        </div>
+    </section>
 
-    <blockquote>
-        <strong>Study Tip:</strong> Always check the sign of coefficients, balance terms carefully when completing the square, and verify whether solutions make sense in word problems (such as rejecting negative lengths)[cite: 8, 37].
-    </blockquote>
+    <!-- ========================================================= -->
+    <!-- LESSON 4 -->
+    <!-- ========================================================= -->
+    <section id="lesson4" class="lesson-panel" aria-label="Lesson 4: Solving Quadratic Equations and Word Problems">
+        <h2>Lesson 4: Solving Quadratic Equations and Word Problems</h2>
+
+        <h3>Quadratic Equations &amp; Roots / Solutions</h3>
+        <ul>
+            <li><strong>Quadratic Equation:</strong> A second-degree polynomial equation in standard form $ax^2 + bx + c = 0$, where $a$, $b$, and $c$ are real numbers and $a \neq 0$.</li>
+            <li><strong>Roots / Solutions:</strong> The values of the variable that make the quadratic equation true. Real roots are the $x$-coordinates of the $x$-intercepts of the corresponding parabola.</li>
+        </ul>
+
+        <div class="example-box">
+            <p><strong>Example (Checking Roots):</strong> Check if $x = 3$ and $x = -2$ are roots of $x^2 - x - 6 = 0$.</p>
+            <ul>
+                <li>For $x = 3$: $(3)^2 - (3) - 6 = 9 - 3 - 6 = 0$ (True $\rightarrow$ <strong>root</strong>).</li>
+                <li>For $x = -2$: $(-2)^2 - (-2) - 6 = 4 + 2 - 6 = 0$ (True $\rightarrow$ <strong>root</strong>).</li>
+            </ul>
+        </div>
+
+        <h3>Solving Quadratic Equations by Extracting Square Roots</h3>
+        <ul>
+            <li><strong>Square Root Property:</strong> If $x^2 = k$:
+                <ul>
+                    <li>If $k &gt; 0$, there are <strong>two real roots</strong>: $x = \sqrt{k}$ and $x = -\sqrt{k}$.</li>
+                    <li>If $k = 0$, there is <strong>one real root</strong>: $x = 0$.</li>
+                    <li>If $k &lt; 0$, there are <strong>no real roots</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>When to use:</strong> Best when the equation has no linear $x$-term ($ax^2 + c = 0$) or is already written with a squared expression isolated, like $a(x - h)^2 = k$.</li>
+        </ul>
+
+        <div class="example-box">
+            <p><strong>Example 1:</strong> Solve $2x^2 - 32 = 0$.</p>
+            <ol>
+                <li>Add $32$ and divide by $2$: $2x^2 = 32 \rightarrow x^2 = 16$.</li>
+                <li>Extract square roots: $x = \pm\sqrt{16} \rightarrow$ <strong>$x = 4$ or $x = -4$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2:</strong> Solve $(x + 3)^2 = 25$.</p>
+            <ol>
+                <li>Take the square root of both sides: $x + 3 = \pm 5$.</li>
+                <li>Split into two equations: $x + 3 = 5 \rightarrow x = 2$, and $x + 3 = -5 \rightarrow x = -8$.</li>
+                <li><strong>Roots:</strong> <strong>$x = 2$ or $x = -8$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 3:</strong> Solve $4(x - 1)^2 = 36$.</p>
+            <ol>
+                <li>Divide both sides by $4$: $(x - 1)^2 = 9$.</li>
+                <li>Extract square roots: $x - 1 = \pm 3 \rightarrow x = 1 + 3 = 4$ or $x = 1 - 3 = -2$.</li>
+                <li><strong>Roots:</strong> <strong>$x = 4$ or $x = -2$</strong>.</li>
+            </ol>
+        </div>
+
+        <h3>Solving Quadratic Equations by Factoring</h3>
+        <ul>
+            <li><strong>Zero Factor Property:</strong> If the product of two factors equals zero ($A \cdot B = 0$), then at least one factor must equal zero ($A = 0$ or $B = 0$).</li>
+            <li><strong>Steps:</strong>
+                <ol>
+                    <li>Rewrite the equation in standard form $ax^2 + bx + c = 0$ so one side is $0$.</li>
+                    <li>Factor the quadratic expression completely (factor out any GCF first).</li>
+                    <li>Set each factor equal to $0$ and solve for the variable.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <div class="example-box">
+            <p><strong>Example 1:</strong> Solve $x^2 + 3x - 10 = 0$.</p>
+            <ol>
+                <li>Factor: $(x + 5)(x - 2) = 0$.</li>
+                <li>Zero Factor Property: $x + 5 = 0 \rightarrow x = -5$, or $x - 2 = 0 \rightarrow x = 2$.</li>
+                <li><strong>Roots:</strong> <strong>$x = -5$ or $x = 2$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2:</strong> Solve $x^2 - 7x = 0$.</p>
+            <ol>
+                <li>Factor out common factor $x$: $x(x - 7) = 0$.</li>
+                <li>Set each factor to $0$: $x = 0$ or $x - 7 = 0 \rightarrow x = 7$.</li>
+                <li><strong>Roots:</strong> <strong>$x = 0$ or $x = 7$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 3:</strong> Solve $3x^2 - 11x - 4 = 0$.</p>
+            <ol>
+                <li>Factor: $(3x + 1)(x - 4) = 0$.</li>
+                <li>Set each factor to $0$: $3x + 1 = 0 \rightarrow x = -\frac{1}{3}$, or $x - 4 = 0 \rightarrow x = 4$.</li>
+                <li><strong>Roots:</strong> <strong>$x = -\frac{1}{3}$ or $x = 4$</strong>.</li>
+            </ol>
+        </div>
+
+        <h3>Solving Problems Involving Quadratic Functions</h3>
+        <ol>
+            <li>Identify what is unknown and assign a variable (like $x$, $w$, or $t$).</li>
+            <li>Translate the problem into a quadratic equation or quadratic function.</li>
+            <li>Solve the equation (or use the vertex formula $t = -\frac{b}{2a}$ for max/min problems).</li>
+            <li>Discard any solution that does not make sense in the context (such as negative lengths or negative time).</li>
+        </ol>
+
+        <div class="example-box">
+            <p><strong>Example 1 (Consecutive Integers):</strong> The product of two consecutive positive integers is $72$. Find the two integers.</p>
+            <ol>
+                <li>Let $x =$ first integer and $x + 1 =$ next consecutive integer.</li>
+                <li>Equation: $x(x + 1) = 72 \rightarrow x^2 + x - 72 = 0 \rightarrow (x + 9)(x - 8) = 0$.</li>
+                <li>$x = -9$ (reject, must be positive) or $x = 8$.</li>
+                <li><strong>Answer:</strong> The consecutive positive integers are <strong>$8$ and $9$</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 2 (Rectangle Area):</strong> A rectangular lot has a length that is $3\text{ m}$ longer than its width. If its area is $54\text{ m}^2$, find its width and length.</p>
+            <ol>
+                <li>Let $w =$ width and $w + 3 =$ length. Area: $w(w + 3) = 54$.</li>
+                <li>$w^2 + 3w - 54 = 0 \rightarrow (w + 9)(w - 6) = 0$.</li>
+                <li>Reject $w = -9$; take $w = 6$.</li>
+                <li><strong>Answer:</strong> Width = <strong>$6\text{ m}$</strong>, Length = $6 + 3 = \mathbf{9\text{ m}}$.</li>
+            </ol>
+        </div>
+
+        <div class="example-box">
+            <p><strong>Example 3 (Projectile Height):</strong> The height (in meters) of a ball thrown upward after $t$ seconds is given by $h(t) = -5t^2 + 30t$. When does it reach its maximum height, and what is that maximum height?</p>
+            <ol>
+                <li>Time at vertex: $t = -\frac{30}{2(-5)} = \frac{-30}{-10} = \mathbf{3\text{ seconds}}$.</li>
+                <li>Maximum height: $h(3) = -5(3)^2 + 30(3) = -45 + 90 = \mathbf{45\text{ meters}}$.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LESSON 5: AI MATH PRACTICE QUIZ -->
+    <!-- ========================================================= -->
+    <section id="lesson5" class="lesson-panel" aria-label="Math 9 AI Practice Quiz">
+        <div class="quiz-box" id="math-quiz-section">
+            <h2>Math 9 AI Practice Quiz (Lessons 1–4)</h2>
+            <p>Check one or more lessons at the same time, pick a difficulty level, and generate fresh AI math problems that won't repeat.</p>
+
+            <div class="quiz-lessons" id="math-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="math-topic" value="Lesson 1: Quadratic Functions & Features (standard form ax^2+bx+c, parabola opening, vertex/min/max, axis of symmetry x=-b/2a, x- and y-intercepts, standard vs. vertex vs. factored form)" checked>
+                    Lesson 1: Quadratic Features &amp; Forms
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="math-topic" value="Lesson 2: Transforming Forms & Sketching Graphs (completing the square from general to vertex form, expanding vertex to general form, table of values)" checked>
+                    Lesson 2: Transforming Forms &amp; Sketching
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="math-topic" value="Lesson 3: Analyzing Parameters a, h, k (vertical stretch/compression, reflection, horizontal/vertical shifts in y=a(x-h)^2+k, vertex formula)" checked>
+                    Lesson 3: Parameters $a, h, k$ &amp; Shifts
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="math-topic" value="Lesson 4: Solving Quadratic Equations & Word Problems (extracting square roots, factoring/zero factor property, consecutive integers, rectangle area, projectile maximum height)" checked>
+                    Lesson 4: Solving &amp; Word Problems
+                </label>
+            </div>
+
+            <div class="quiz-controls">
+                <select id="math-quiz-difficulty" aria-label="Quiz Difficulty">
+                    <option value="easy">Easy – Standard Form, Opening, Vertex &amp; Basic Roots</option>
+                    <option value="medium">Medium – Completing the Square, Shifts &amp; Factoring</option>
+                    <option value="hard">Hard – Multi-Step Transformations &amp; Word Problems</option>
+                </select>
+                <button type="button" id="btn-generate-math-quiz" onclick="generateMathQuiz()">Generate 5 New Questions</button>
+                <button type="button" id="btn-reset-math-history" onclick="resetMathQuizHistory()">Reset Seen Questions</button>
+            </div>
+
+            <div class="quiz-meta" id="math-quiz-meta">Unique questions generated this session: 0</div>
+            <div id="math-quiz-status"></div>
+            <div id="math-quiz-container"></div>
+            <button type="button" id="btn-check-math-quiz" style="display:none; margin-top:15px;" onclick="gradeMathQuiz()">Check My Answers</button>
+            <div id="math-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
 
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    function retypesetMath(elements) {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise(elements).catch(() => {});
+        }
+    }
+
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            const activePanel = document.getElementById(activeId);
+            if (activePanel) {
+                retypesetMath([activePanel]);
+            }
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
+<script>
+    const MATH_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl)
+        ? CHAT_CONFIG.apiUrl
+        : '/api/chat';
+
+    let currentMathQuestions = [];
+    const seenMathQuestions = new Set();
+
+    function normalizeMathQuestionKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function updateMathHistoryMeta() {
+        const metaEl = document.getElementById('math-quiz-meta');
+        if (metaEl) {
+            metaEl.textContent = `Unique questions generated this session: ${seenMathQuestions.size}`;
+        }
+    }
+
+    function resetMathQuizHistory() {
+        seenMathQuestions.clear();
+        updateMathHistoryMeta();
+        document.getElementById('math-quiz-status').innerHTML =
+            '<p><em>Seen question history cleared. Next generation can draw from any checked lesson again.</em></p>';
+    }
+
+    async function generateMathQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="math-topic"]:checked'))
+            .map(cb => cb.value);
+        const difficulty = document.getElementById('math-quiz-difficulty').value;
+
+        const btn = document.getElementById('btn-generate-math-quiz');
+        const status = document.getElementById('math-quiz-status');
+        const container = document.getElementById('math-quiz-container');
+        const checkBtn = document.getElementById('btn-check-math-quiz');
+        const scoreDiv = document.getElementById('math-quiz-score');
+
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Please check at least one lesson before generating a quiz.</p>';
+            return;
+        }
+
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Generating fresh, non-repeating AI math questions for your selected lessons...</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: 'Focus on identifying quadratic functions and a, b, c values, parabola opening direction, reading vertex (h, k) and axis of symmetry from vertex form, y-intercept (0, c), and simple square-root equations.',
+            medium: 'Focus on computing vertex using x = -b/(2a), converting between general form and vertex form (completing the square / expanding), describing shifts of a, h, k, and solving quadratic equations by factoring or extracting square roots.',
+            hard: 'Create multi-step problems—such as completing the square when a != 1 or a < 0, combining parameter transformations to write a new equation, factoring with a > 1, and solving word problems (consecutive integers, rectangle area, projectile maximum height).'
+        };
+
+        const avoidList = Array.from(seenMathQuestions).slice(-25);
+        const avoidInstruction = avoidList.length > 0
+            ? `\nDO NOT repeat or rephrase any of these previously asked questions:\n- ${avoidList.join('\n- ')}`
+            : '';
+
+        const systemInstruction = `Generate 5 original multiple-choice math problems for Grade 9 Mathematics (Quadratic Functions & Equations).
+SELECTED LESSONS (mix and distribute across ONLY these checked lessons): ${selectedTopics.join(' | ')}.
+DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Use clean inline LaTeX wrapped in single dollar signs (e.g., $y = x^2 - 6x + 5$) for math expressions, and remember to escape backslashes properly in JSON (e.g., \\\\frac{1}{2}).
+Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
+
+Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+[
+  {
+    "question": "Question text here with $LaTeX$",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Step-by-step solution showing why the answer is right"
+  }
+]`;
+
+        try {
+            const response = await fetch(MATH_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'math'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                throw new Error('Invalid quiz format');
+            }
+
+            const freshQuestions = parsed.filter(q => {
+                const key = normalizeMathQuestionKey(q.question);
+                if (!key || seenMathQuestions.has(key)) return false;
+                seenMathQuestions.add(key);
+                return true;
+            });
+
+            currentMathQuestions = freshQuestions.length > 0 ? freshQuestions : parsed;
+            updateMathHistoryMeta();
+            renderMathQuiz(currentMathQuestions);
+
+            status.innerHTML = freshQuestions.length < parsed.length
+                ? `<p><em>Filtered out ${parsed.length - freshQuestions.length} duplicate question(s) so your set stays fresh.</em></p>`
+                : '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Could not generate AI math questions right now. Check your /api/chat endpoint or try again.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderMathQuiz(questions) {
+        const container = document.getElementById('math-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
+            <div class="quiz-question" id="math-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="math-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="math-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+        retypesetMath([container]);
+    }
+
+    function gradeMathQuiz() {
+        let score = 0;
+        currentMathQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="math-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`math-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        const container = document.getElementById('math-quiz-container');
+        retypesetMath([container]);
+        document.getElementById('math-quiz-score').innerHTML = `Score: ${score} / ${currentMathQuestions.length}`;
+    }
+</script>
 </body>
 </html>
