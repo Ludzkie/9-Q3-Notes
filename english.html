@@ -7,87 +7,208 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
     <script src="auth-guard.js"></script>
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.12));
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-english-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-english-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-meta {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+        }
+    </style>
 </head>
 <body data-subject="english">
 
 <div class="container">
     <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <h1>English 9 – Unit III: Developing Informed Arguments and Purposeful Communication</h1>
+    <h1>English 9 – Quarter 3 &amp; Quarter 4 Reviewer</h1>
 
-    <!-- LESSON: LETTERS OF COMPLAINT -->
-    <h2>Letters of Complaint (Formal and Informal)</h2>
+    <!-- LESSON SWITCHER -->
+    <nav class="lesson-nav" aria-label="Quarter 3 and Quarter 4 Lessons">
+        <a href="#q3-l5" data-lesson="q3-l5">Q3 L5: Composing Letters</a>
+        <a href="#q3-l6" data-lesson="q3-l6">Q3 L6: Voice &amp; Politeness</a>
+        <a href="#q4-l1" data-lesson="q4-l1">Q4 L1: Literature Reviews</a>
+        <a href="#q4-l2" data-lesson="q4-l2">Q4 L2: Style, Voice &amp; Data</a>
+        <a href="#q4-l3" data-lesson="q4-l3">Q4 L3: Clear &amp; Convincing Texts</a>
+        <a href="#q4-l4" data-lesson="q4-l4">Q4 L4: Evidence &amp; Definitions</a>
+        <a href="#q4-l5" data-lesson="q4-l5">Q4 L5: Multimodal &amp; Revision</a>
+        <a href="#english-quiz" data-lesson="english-quiz" class="btn-quiz-jump">English Practice Quiz</a>
+    </nav>
 
-    <h3>1. Overview &amp; Traditional Complaint Methods</h3>
-    <p>Writing a letter of complaint is an essential communication skill for expressing concerns clearly and respectfully, whether in formal settings (e.g., to a school principal or company manager) or informal settings (e.g., to a friend or classmate). Understanding the proper structure ensures that the message is clear, organized, and credible.</p>
-    <ul>
-        <li><strong>Traditional Letters:</strong> Allowed writers to carefully organize thoughts, maintain a respectful tone, and keep written documentation for future reference.</li>
-        <li><strong>Phone Calls:</strong> Offered faster, real-time communication, though they relied heavily on the speaker's immediate ability to stay clear and polite.</li>
-        <li><strong>Shared Core Elements:</strong> Both methods require stating the purpose clearly, providing supporting details, and suggesting a solution.</li>
-    </ul>
+    <!-- ========================================================= -->
+    <!-- QUARTER 3 – LESSON 5: COMPOSING LETTERS WITH CLARITY      -->
+    <!-- ========================================================= -->
+    <section id="q3-l5" class="lesson-panel" aria-label="Quarter 3 Lesson 5: Composing Letters with Clarity">
+        <h2>Quarter 3 – Unit III: Developing Informed Arguments and Purposeful Communication</h2>
+        <h2>Lesson 5: Composing Letters with Clarity</h2>
 
-    <h3>2. Sectors Facing Challenges &amp; Key Terminologies</h3>
-    <p>Organizations such as educational institutions, businesses, government offices, and healthcare services must handle complaints efficiently while ensuring fairness and accountability. Because serious issues can escalate quickly, staff require proper training, and well-organized letters help prevent misunderstandings and speed up resolutions.</p>
+        <h3>5.1 Overview &amp; Traditional Complaint Methods</h3>
+        <p>Complaining is a natural part of everyday life when encountering poor customer service, defective products, or unmet expectations. In these situations, a persuasive complaint letter serves as a powerful tool for expressing concerns clearly and respectfully, whether in formal settings (e.g., to a school principal or company manager) or informal settings (e.g., to a friend or classmate). Understanding the proper parts and structure ensures the message is clear, organized, logical, and credible.</p>
+        <ul>
+            <li><strong>Traditional Letters:</strong> Allowed writers to carefully organize thoughts, maintain a respectful tone, and keep written documentation for future reference.</li>
+            <li><strong>Phone Calls:</strong> Offered faster, real-time communication, though they relied heavily on the speaker's immediate ability to stay clear and polite.</li>
+            <li><strong>Shared Core Elements:</strong> Both methods require stating the purpose clearly, providing supporting details, and suggesting a solution.</li>
+        </ul>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Terminology</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Sector</strong></td>
-                <td>Refers to the specific area or field facing the complaint, such as schools, companies, or government agencies.</td>
-            </tr>
-            <tr>
-                <td><strong>Inherent</strong></td>
-                <td>Describes a problem or characteristic naturally built into a system or process (e.g., delays in bureaucratic procedures).</td>
-            </tr>
-            <tr>
-                <td><strong>Perform</strong></td>
-                <td>Refers to how an organization or individual acts or responds when handling complaints.</td>
-            </tr>
-            <tr>
-                <td><strong>Dominant</strong></td>
-                <td>Refers to the main issue or central concern highlighted in the complaint.</td>
-            </tr>
-            <tr>
-                <td><strong>Escalate</strong></td>
-                <td>To raise a complaint to a higher authority when the initial response is insufficient.</td>
-            </tr>
-            <tr>
-                <td><strong>Deal with</strong></td>
-                <td>Refers to how the recipient addresses or resolves the concern raised by the sender.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h3>5.2 Sectors Facing Challenges &amp; Key Terminologies</h3>
+        <p>Organizations such as educational institutions, businesses, government offices, and healthcare services must handle complaints efficiently while ensuring fairness and accountability. Because serious issues can escalate quickly, staff require proper training, and well-organized letters help prevent misunderstandings and speed up resolutions.</p>
 
-    <h3>3. Formal Letter of Complaint</h3>
-    <p>A <strong>formal letter of complaint</strong> is a written communication used to politely, clearly, and professionally express dissatisfaction about a problem, service, product, or situation to a person in authority (such as a company manager, school administrator, or service provider) in order to explain the issue and request an appropriate solution.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Terminology</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sector</strong></td>
+                    <td>Refers to the specific area or field facing the complaint, such as schools, companies, or government agencies.</td>
+                </tr>
+                <tr>
+                    <td><strong>Inherent</strong></td>
+                    <td>Describes a problem or characteristic naturally built into a system or process (e.g., delays in bureaucratic procedures).</td>
+                </tr>
+                <tr>
+                    <td><strong>Perform</strong></td>
+                    <td>Refers to how an organization or individual acts or responds when handling complaints.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dominant</strong></td>
+                    <td>Refers to the main issue or central concern highlighted in the complaint.</td>
+                </tr>
+                <tr>
+                    <td><strong>Escalate</strong></td>
+                    <td>To raise a complaint to a higher authority when the initial response is insufficient.</td>
+                </tr>
+                <tr>
+                    <td><strong>Deal with</strong></td>
+                    <td>Refers to how the recipient addresses or resolves the concern raised by the sender.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h4>3.1 Parts and Format of a Formal Letter of Complaint</h4>
-    <ol>
-        <li><strong>Sender's Information:</strong> Placed at the top; includes the writer's name, address, contact number, email address, and date so the recipient can identify and contact them.</li>
-        <li><strong>Recipient's Information:</strong> Includes the name, position, company/organization, and address of the receiving person or office to ensure it reaches the right department.</li>
-        <li><strong>Salutation:</strong> A formal, respectful greeting (e.g., <em>"Dear Mr. Santos,"</em>, <em>"Dear Ms. Cruz,"</em>, <em>"Dear Customer Service Manager:"</em>).</li>
-        <li><strong>Introduction:</strong> Directly and concisely states the letter's purpose, identifies the product, service, or situation, and includes key details like dates or transaction information.</li>
-        <li><strong>Body:</strong> Provides a factual, organized, and respectful explanation of the complaint:
-            <ul>
-                <li>What happened, when, and where it occurred</li>
-                <li>How the issue affected the writer</li>
-                <li>Actions already taken to resolve the problem</li>
-                <li>Supporting evidence (receipts, screenshots, reference numbers, examples)</li>
-            </ul>
-        </li>
-        <li><strong>Expectations and Desired Resolution:</strong> States the specific, reasonable, and polite action expected from the recipient—such as a refund, replacement, repair, apology, correction of an error, or immediate action.</li>
-        <li><strong>Closing:</strong> Politely concludes the letter and expresses hope for a positive response or quick action (e.g., <em>"Sincerely,"</em>, <em>"Respectfully yours,"</em>, <em>"Yours truly,"</em>).</li>
-        <li><strong>Signature:</strong> Includes the writer's handwritten or digital signature above their printed name to confirm authenticity and official identity.</li>
-    </ol>
+        <h3>5.3 Formal Letter of Complaint</h3>
+        <p>A <strong>formal letter of complaint</strong> is a written communication used to politely, clearly, and professionally express dissatisfaction about a problem, service, product, or situation to a person in authority (such as a company manager, school administrator, or service provider) in order to explain the issue and request an appropriate solution.</p>
 
-    <h4>Sample Format &amp; Excerpts (Formal Letter of Complaint)</h4>
-    <pre><code>Juan Dela Cruz
+        <h4>Parts and Format of a Formal Letter of Complaint</h4>
+        <ol>
+            <li><strong>Sender's Information:</strong> Placed at the top; includes the writer's name, address, contact number, email address, and date so the recipient can identify and contact them.</li>
+            <li><strong>Recipient's Information:</strong> Includes the name, position, company/organization, and address of the receiving person or office to ensure it reaches the right department.</li>
+            <li><strong>Salutation:</strong> A formal, respectful greeting (e.g., <em>"Dear Mr. Santos,"</em>, <em>"Dear Ms. Cruz,"</em>, <em>"Dear Customer Service Manager:"</em>).</li>
+            <li><strong>Introduction:</strong> Directly and concisely states the letter's purpose, identifies the product, service, or situation, and includes key details like dates or transaction information.</li>
+            <li><strong>Body:</strong> Provides a factual, organized, and respectful explanation of the complaint:
+                <ul>
+                    <li>What happened, when, and where it occurred</li>
+                    <li>How the issue affected the writer</li>
+                    <li>Actions already taken to resolve the problem</li>
+                    <li>Supporting evidence (receipts, screenshots, reference numbers, examples)</li>
+                </ul>
+            </li>
+            <li><strong>Expectations and Desired Resolution:</strong> States the specific, reasonable, and polite action expected from the recipient—such as a refund, replacement, repair, apology, correction of an error, or immediate action.</li>
+            <li><strong>Closing:</strong> Politely concludes the letter and expresses hope for a positive response or quick action (e.g., <em>"Sincerely,"</em>, <em>"Respectfully yours,"</em>, <em>"Yours truly,"</em>).</li>
+            <li><strong>Signature:</strong> Includes the writer's handwritten or digital signature above their printed name to confirm authenticity and official identity.</li>
+        </ol>
+
+        <h4>Sample Format &amp; Excerpts (Formal Letter of Complaint)</h4>
+        <pre><code>Juan Dela Cruz
 25 Mabini Street, Quezon City
 juandelacruz@email.com
 28 May 2026
@@ -109,119 +230,962 @@ Sincerely,
 [Signature]
 Juan Dela Cruz</code></pre>
 
-    <h4>3.2 Organizational Pattern &amp; Sender's Voice (Formal)</h4>
-    <ul>
-        <li><strong>Organizational Pattern:</strong> Follows a strict, logical sequence: Sender &amp; Recipient details &rarr; Salutation &rarr; Introduction (purpose) &rarr; Body (facts, dates, circumstances) &rarr; Request for resolution &rarr; Courteous closing and signature.</li>
-        <li><strong>Sender's Voice:</strong> Polite, professional, and respectful—conveying confidence and clarity without aggression to increase the likelihood of a positive response.</li>
-    </ul>
+        <h4>Organizational Pattern &amp; Sender's Voice (Formal)</h4>
+        <ul>
+            <li><strong>Organizational Pattern:</strong> Follows a strict, logical sequence: Sender &amp; Recipient details &rarr; Salutation &rarr; Introduction (purpose) &rarr; Body (facts, dates, circumstances) &rarr; Request for resolution &rarr; Courteous closing and signature.</li>
+            <li><strong>Sender's Voice:</strong> Polite, professional, and respectful—conveying confidence and clarity without aggression to increase the likelihood of a positive response.</li>
+        </ul>
 
-    <h4>3.3 Linguistic Features of Formal Complaint Letters</h4>
-    <table>
-        <thead>
-            <tr>
-                <th>Feature</th>
-                <th>Key Rules &amp; Guidelines</th>
-                <th>Examples</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Diction</strong><br>(Word Choice)</td>
-                <td>
-                    <strong>1. Polite Language:</strong> Avoid crude or insulting terms.<br>
-                    <strong>2. Objective &amp; Neutral:</strong> Avoid slang, outbursts, or exaggeration; stick to facts.<br>
-                    <strong>3. Gratitude &amp; Understanding:</strong> Acknowledge positives, thank the recipient, and show awareness of their challenges.
-                </td>
-                <td><em>"I would appreciate..."</em><br><em>"I kindly request..."</em></td>
-            </tr>
-            <tr>
-                <td><strong>Style</strong></td>
-                <td>
-                    <strong>1. Formal &amp; Professional:</strong> No casual language or slang.<br>
-                    <strong>2. Clear &amp; Direct:</strong> Present the problem and request without ambiguity.<br>
-                    <strong>3. Concise &amp; Focused:</strong> Stick to relevant facts, exact dates, and figures.
-                </td>
-                <td><em>"I am writing to report an incorrect charge on my electricity bill dated May 15, 2026. Although my usual monthly bill ranges from ₱1,200 to ₱1,500, I was charged ₱4,850 this month..."</em></td>
-            </tr>
-            <tr>
-                <td><strong>Tone &amp; Register</strong></td>
-                <td>
-                    <strong>Maintain a Respectful Tone:</strong> Stay respectful regardless of anger or frustration; focus strictly on the problem rather than attacking specific individuals.
-                </td>
-                <td>Objective, calm, and formal register throughout the letter.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h4>Linguistic Features of Formal Complaint Letters</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Key Rules &amp; Guidelines</th>
+                    <th>Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Diction</strong><br>(Word Choice)</td>
+                    <td>
+                        <strong>1. Polite Language:</strong> Avoid crude or insulting terms.<br>
+                        <strong>2. Objective &amp; Neutral:</strong> Avoid slang, outbursts, or exaggeration; stick to facts.<br>
+                        <strong>3. Gratitude &amp; Understanding:</strong> Acknowledge positives, thank the recipient, and show awareness of their challenges.
+                    </td>
+                    <td><em>"I would appreciate..."</em><br><em>"I kindly request..."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Style</strong></td>
+                    <td>
+                        <strong>1. Formal &amp; Professional:</strong> No casual language or slang.<br>
+                        <strong>2. Clear &amp; Direct:</strong> Present the problem and request without ambiguity.<br>
+                        <strong>3. Concise &amp; Focused:</strong> Stick to relevant facts, exact dates, and figures.
+                    </td>
+                    <td><em>"I am writing to report an incorrect charge on my electricity bill dated May 15, 2026. Although my usual monthly bill ranges from ₱1,200 to ₱1,500, I was charged ₱4,850 this month..."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Tone &amp; Register</strong></td>
+                    <td>
+                        <strong>Maintain a Respectful Tone:</strong> Stay respectful regardless of anger or frustration; focus strictly on the problem rather than attacking specific individuals.
+                    </td>
+                    <td>Objective, calm, and formal register throughout the letter.</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h3>4. Informal Letter of Complaint</h3>
-    <p>An <strong>informal letter of complaint</strong> is a personal letter written to someone the sender knows—such as a friend, classmate, or neighbor—to express dissatisfaction about a problem or issue using a friendly, conversational tone without strict structural or formal language rules.</p>
+        <h3>5.4 Informal Letter of Complaint</h3>
+        <p>An <strong>informal letter of complaint</strong> is a personal letter written to someone the sender knows—such as a friend, classmate, or neighbor—to express dissatisfaction about a problem or issue using a friendly, conversational tone without strict structural or formal language rules.</p>
 
-    <h4>4.1 Parts and Format of an Informal Letter of Complaint</h4>
-    <ol>
-        <li><strong>Date:</strong> Indicates when the letter was written.</li>
-        <li><strong>Salutation:</strong> A friendly greeting addressed to the recipient.</li>
-        <li><strong>Opening:</strong> Starts with a personal greeting or casual remark to establish a warm, conversational tone.</li>
-        <li><strong>Body:</strong> Explains the complaint or request in detail, sharing supporting examples, personal experiences, or feelings about resolving the issue.</li>
-        <li><strong>Closing:</strong> Ends with a friendly sign-off and a brief expression of gratitude.</li>
-        <li><strong>Signature or Name:</strong> Includes the sender's name (often just their first name).</li>
-    </ol>
+        <h4>Parts and Format of an Informal Letter of Complaint</h4>
+        <ol>
+            <li><strong>Date:</strong> Indicates when the letter was written.</li>
+            <li><strong>Salutation:</strong> A friendly greeting addressed to the recipient.</li>
+            <li><strong>Opening:</strong> Starts with a personal greeting or casual remark to establish a warm, conversational tone.</li>
+            <li><strong>Body:</strong> Explains the complaint or request in detail, sharing supporting examples, personal experiences, or feelings about resolving the issue.</li>
+            <li><strong>Closing:</strong> Ends with a friendly sign-off and a brief expression of gratitude.</li>
+            <li><strong>Signature or Name:</strong> Includes the sender's name (often just their first name).</li>
+        </ol>
 
-    <h4>4.2 Organizational Pattern &amp; Sender's Voice (Informal)</h4>
-    <ul>
-        <li><strong>Organizational Pattern:</strong> Flexible and conversational; typically starts with a personal connection or casual greeting before bringing up the main request in a natural flow.</li>
-        <li><strong>Sender's Voice:</strong> Friendly, conversational, and approachable while still clearly communicating dissatisfaction.</li>
-    </ul>
+        <h4>Organizational Pattern &amp; Sender's Voice (Informal)</h4>
+        <ul>
+            <li><strong>Organizational Pattern:</strong> Flexible and conversational; typically starts with a personal connection or casual greeting before bringing up the main request in a natural flow.</li>
+            <li><strong>Sender's Voice:</strong> Friendly, conversational, and approachable while still clearly communicating dissatisfaction.</li>
+        </ul>
 
-    <h4>4.3 Linguistic Features of Informal Complaint Letters</h4>
-    <table>
-        <thead>
-            <tr>
-                <th>Feature</th>
-                <th>Key Rules &amp; Guidelines</th>
-                <th>Examples</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Diction</strong><br>(Word Choice)</td>
-                <td>
-                    <strong>1. Casual &amp; Natural:</strong> Uses everyday speech rather than overly technical terms.<br>
-                    <strong>2. Polite but Personal:</strong> Maintains respect while expressing personal opinions.<br>
-                    <strong>3. Expressive &amp; Relatable:</strong> May include personal experiences, emotions, or light humor.
-                </td>
-                <td><em>"I was really disappointed when the package arrived late."</em><br><em>"Could you help me fix this problem?"</em><br><em>"It was frustrating not being able to play the game because some pieces were missing."</em></td>
-            </tr>
-            <tr>
-                <td><strong>Style</strong></td>
-                <td>Conversational, personal, and approachable, using everyday expressions suited for friends, family, or acquaintances.</td>
-                <td><em>"It was a bit frustrating because I did not receive the package as early as expected."</em></td>
-            </tr>
-            <tr>
-                <td><strong>Tone &amp; Register</strong></td>
-                <td>Friendly, personal, and conversational, reflecting the writer's existing relationship with the recipient while keeping the message easy to read.</td>
-                <td>Warm and natural tone without rigid business phrasing.</td>
-            </tr>
-        </tbody>
-    </table>
+        <h4>Linguistic Features of Informal Complaint Letters</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Key Rules &amp; Guidelines</th>
+                    <th>Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Diction</strong><br>(Word Choice)</td>
+                    <td>
+                        <strong>1. Casual &amp; Natural:</strong> Uses everyday speech rather than overly technical terms.<br>
+                        <strong>2. Polite but Personal:</strong> Maintains respect while expressing personal opinions.<br>
+                        <strong>3. Expressive &amp; Relatable:</strong> May include personal experiences, emotions, or light humor.
+                    </td>
+                    <td><em>"I was really disappointed when the package arrived late."</em><br><em>"Could you help me fix this problem?"</em><br><em>"It was frustrating not being able to play the game because some pieces were missing."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Style</strong></td>
+                    <td>Conversational, personal, and approachable, using everyday expressions suited for friends, family, or acquaintances.</td>
+                    <td><em>"It was a bit frustrating because I did not receive the package as early as expected."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Tone &amp; Register</strong></td>
+                    <td>Friendly, personal, and conversational, reflecting the writer's existing relationship with the recipient while keeping the message easy to read.</td>
+                    <td>Warm and natural tone without rigid business phrasing.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <blockquote>
-        <strong>General Guidelines for Composing Letters of Complaint:</strong><br>
-        1. <strong>Use a respectful tone:</strong> Stay professional and avoid rude or emotional language, even when upset.<br>
-        2. <strong>State the purpose immediately:</strong> Introduce the problem right away in the introduction along with key details (dates, names, transaction numbers).<br>
-        3. <strong>Be specific and concise:</strong> Focus strictly on essential facts and omit unrelated information.<br>
-        4. <strong>Explain the problem clearly:</strong> Describe what happened, when it occurred, and how it affected you.<br>
-        5. <strong>Provide evidence:</strong> Attach or mention receipts, screenshots, reference numbers, or other proof.<br>
-        6. <strong>State your desired solution:</strong> Clearly specify what action you want taken (refund, replacement, repair, or correction).<br>
-        7. <strong>End politely:</strong> Thank the recipient and express hope for a prompt response or resolution.
-    </blockquote>
+    <!-- ========================================================= -->
+    <!-- QUARTER 3 – LESSON 6: VOICE AND POLITENESS                -->
+    <!-- ========================================================= -->
+    <section id="q3-l6" class="lesson-panel" aria-label="Quarter 3 Lesson 6: Using Appropriate Voice and Politeness in Complaint Letters">
+        <h2>Lesson 6: Using Appropriate Voice and Politeness in Complaint Letters</h2>
+
+        <h3>6.1 Overview &amp; Essential Concepts</h3>
+        <p>A well-written letter of complaint is effective because it uses a clear and appropriate <strong>sender's voice</strong>—shaped by <strong>point of view</strong>, <strong>sentence structure</strong>, and <strong>tone</strong>—that helps the message come across with clarity and impact. Careful word choice and proper voice make both formal and informal complaint letters respectful, ethical, convincing, and meaningful.</p>
+
+        <h3>6.2 Politeness Strategies &amp; Ethical Principles</h3>
+        <p>According to the <strong>Federal Trade Commission (FTC)</strong>, an effective complaint letter should be polite, clear, and solution-focused—describing the issue in sufficient detail, stating the desired resolution, and avoiding sarcasm, threats, or emotional outbursts. Because the person reading the letter is often not the one who caused the problem, a constructive rather than confrontational tone increases the likelihood of a helpful response.</p>
+
+        <h4>Five Key Ethical Principles in Complaint Writing</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ethical Principle</th>
+                    <th>Guidelines &amp; Application</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Honesty</strong></td>
+                    <td>Describe the issue truthfully and factually. Do not exaggerate or distort details to make the complaint seem worse than it is.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Respect</strong></td>
+                    <td>Use calm and professional language. Avoid insults, personal attacks, or negative labels even when feeling frustrated.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Responsibility</strong></td>
+                    <td>Clearly identify yourself and state your purpose. Avoid anonymous or vague accusations.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Constructiveness</strong></td>
+                    <td>Focus on practical solutions rather than just placing blame. Remain open to dialogue and fair resolution.</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Appropriateness for the Medium</strong></td>
+                    <td>Adjust tone and formality based on the medium used (printed letter, email, or digital/social media post), as each modality has distinct expectations.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Sample Formal Complaint Letter (Analyzing Politeness &amp; Voice)</h4>
+        <pre><code>Roma Delos Reyes
+School Principal III
+San Guillermo National High School
+San Marcelino, Zambales 2207
+February 28, 2026
+
+Dear Ma'am,
+
+Good day. I am writing to respectfully raise a concern about the condition of the electric fans in the classroom of Grade 9 - Rizal. For the past two weeks, two of the wall fans have not been functioning properly. Because of this, the room becomes very warm, especially during our afternoon classes.
+
+The heat has made it difficult for many students to concentrate on our lessons. Some of my classmates have even complained of headaches and discomfort due to poor ventilation. We understand that the school has many concerns to address, but we hope this matter can be given attention because it directly affects our learning environment.
+
+In this regard, we kindly request that the electric fans be checked and repaired as soon as possible. We believe that a comfortable classroom will help us focus better and participate more actively in class.
+
+Thank you for your time and understanding. We look forward to your favorable response.
+
+Respectfully yours,
+[Signature]
+John D. Cruz
+Grade 9 - Rizal</code></pre>
+
+        <ul>
+            <li><strong>Polite &amp; Softening Expressions:</strong> Phrases like <em>"I am writing to respectfully raise a concern"</em> and <em>"We kindly request that the electric fans be checked and repaired as soon as possible"</em> soften the complaint so it does not sound demanding.</li>
+            <li><strong>Courteous Diction &amp; Empathy:</strong> Expressions such as <em>"Good day,"</em> <em>"We understand that the school has many concerns to address,"</em> and <em>"Thank you for your time and understanding"</em> show maturity and consideration for the reader.</li>
+        </ul>
+
+        <h3>6.3 Elements of the Sender's Voice</h3>
+        <p>In a formal complaint letter, a clear, respectful, and organized voice helps the reader easily understand both the problem and the requested action. Two key grammatical and stylistic elements shape clarity:</p>
+
+        <h4>1. Point of View (POV)</h4>
+        <ul>
+            <li><strong>First-Person POV (<em>"I"</em> and <em>"We"</em>):</strong> Complaint letters are typically written in the first person because the sender is directly involved in the issue (e.g., <em>"I am writing..."</em>, <em>"We kindly request..."</em>).</li>
+            <li><strong>Ownership &amp; Accountability:</strong> Using first-person pronouns makes the message personal and responsible, showing direct ownership of the concern rather than making vague or anonymous accusations—while still keeping the tone formal and respectful.</li>
+            <li><strong>Consistency:</strong> Avoid shifting randomly between <em>"I,"</em> <em>"you,"</em> and <em>"they."</em> Consistently speak from the perspective of the concerned individual or group addressing the proper recipient.</li>
+        </ul>
+
+        <h4>2. Sentence Structure</h4>
+        <ul>
+            <li><strong>Complete &amp; Logical Sentences:</strong> Sentences must be complete, properly punctuated, and logically organized. Formal complaint letters frequently use <strong>compound</strong> and <strong>complex sentences</strong> to clearly show relationships such as cause and effect.
+                <ul>
+                    <li><em>Cause-and-Effect Example:</em> <em>"The heat has made it difficult for many students to concentrate on our lessons."</em></li>
+                </ul>
+            </li>
+            <li><strong>Transitional Phrases:</strong> Phrases like <em>"In this regard,"</em> and <em>"For the past two weeks,"</em> connect ideas smoothly and maintain formal flow.</li>
+            <li><strong>Avoiding Fragments &amp; Run-ons:</strong> Avoid overly long, confusing sentences as well as emotional fragments (e.g., <em>"This is so unfair!"</em>). Structured, complete sentences sound more professional and persuasive.</li>
+        </ul>
+
+        <blockquote>
+            <strong>General Guidelines for Composing Letters of Complaint:</strong><br>
+            1. <strong>Use a respectful tone:</strong> Stay professional and avoid rude or emotional language, even when upset.<br>
+            2. <strong>State the purpose immediately:</strong> Introduce the problem right away in the introduction along with key details (dates, names, transaction numbers).<br>
+            3. <strong>Be specific and concise:</strong> Focus strictly on essential facts and omit unrelated information.<br>
+            4. <strong>Explain the problem clearly:</strong> Describe what happened, when it occurred, and how it affected you.<br>
+            5. <strong>Provide evidence:</strong> Attach or mention receipts, screenshots, reference numbers, or other proof.<br>
+            6. <strong>State your desired solution:</strong> Clearly specify what action you want taken (refund, replacement, repair, or correction).<br>
+            7. <strong>End politely:</strong> Thank the recipient and express hope for a prompt response or resolution.
+        </blockquote>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUARTER 4 – LESSON 1: UNDERSTANDING LITERATURE REVIEWS    -->
+    <!-- ========================================================= -->
+    <section id="q4-l1" class="lesson-panel" aria-label="Quarter 4 Lesson 1: Understanding Literature Reviews">
+        <h2>Quarter 4 – Unit IV: Building Knowledge through Source Analysis and Integration</h2>
+        <h2>Lesson 1: Understanding Literature Reviews</h2>
+
+        <h3>1.1 Academic Texts &amp; Literature Reviews</h3>
+        <ul>
+            <li><strong>Academic Texts:</strong> Formal pieces of writing created to inform, explain, analyze, or present ideas and research about a specific topic. Used in schools, universities, and professional fields, they are characterized by clear organization, objective language, and evidence-based information (e.g., essays, research papers, reports, and literature reviews).</li>
+            <li><strong>Literature Review:</strong> A systematic, critical summary and synthesis of research and scholarly works related to a specific topic. More than just a list of summaries, it synthesizes information from multiple credible, up-to-date sources (journal articles, books, reports, dissertations) to create a cohesive understanding.</li>
+            <li><strong>Core Functions of a Literature Review:</strong>
+                <ul>
+                    <li>Establishes the theoretical foundation and conceptual framework of a study.</li>
+                    <li>Identifies <strong>research gaps</strong>—areas that are underexplored, contradictory, or need further investigation.</li>
+                    <li>Compares and contrasts methodologies, results, and conclusions from prior studies to avoid previous limitations.</li>
+                    <li>Situates the current investigation within broader academic discourse, strengthening credibility and academic value.</li>
+                </ul>
+            </li>
+            <li><strong>Process &amp; Organization:</strong> Involves defining the scope, searching for scholarly works, critically analyzing literature, and grouping studies by <strong>theme</strong>, <strong>chronology</strong>, or <strong>methodology</strong>.</li>
+        </ul>
+
+        <h3>1.2 Linguistic Features: Diction &amp; Discipline-Specific Vocabulary</h3>
+        <ul>
+            <li><strong>Diction:</strong> The choice of words and style of expression a writer uses. Academic texts employ <strong>formal diction</strong>—vocabulary that is precise, objective, and free from slang, contractions, or colloquialisms (e.g., using <em>"utilize"</em> instead of <em>"use"</em>, or <em>"ensure"</em> instead of <em>"make sure"</em>).</li>
+            <li><strong>Why Diction Matters in Literature Reviews:</strong>
+                <ol>
+                    <li><strong>Precision and Clarity:</strong> Expresses complex ideas accurately (e.g., <em>"investigate"</em> conveys a methodical approach compared to <em>"look into"</em>).</li>
+                    <li><strong>Formality and Objectivity:</strong> Avoids emotional language and personal tone, promoting a neutral, research-focused style.</li>
+                    <li><strong>Reader Expectation:</strong> Meets scholarly conventions and builds credibility with academic readers.</li>
+                </ol>
+            </li>
+            <li><strong>Discipline-Specific Vocabulary (Jargon):</strong> Technical or subject-specific terms unique to a field of study that convey exact meanings without lengthy explanations (e.g., <em>photosynthesis</em>, <em>mitosis</em>, and <em>biodiversity</em> in biology; <em>habeas corpus</em> in legal studies).</li>
+        </ul>
+
+        <h3>1.3 Analyzing Supporting Evidence in Academic Texts</h3>
+        <p>Academic arguments must be backed by verifiable, trustworthy proof rather than personal assumptions. The four main types of supporting evidence are:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type of Evidence</th>
+                    <th>Definition &amp; Role</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Factual Knowledge</strong></td>
+                    <td>Information proven to be true, supported by data, statistics, or verified events confirmed by reputable sources (reports, encyclopedias).</td>
+                    <td><em>"Most countries around the world temporarily closed educational institutions during the COVID-19 pandemic to contain the spread of the virus."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>2. Expert Opinions</strong></td>
+                    <td>Statements from individuals with recognized training, experience, or authority in a specific field.</td>
+                    <td><em>"Rachel Marie Paling, founder of Efficient Language Coaching, explained that teaching involves the transfer of knowledge..."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Case Studies</strong></td>
+                    <td>Detailed examinations of a specific instance or group (including background, actions taken, and outcomes) to illustrate a broader point.</td>
+                    <td><em>"Malik (2012) conducted a study comparing modular and traditional teaching approaches among Grade 9 students..."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>4. Previous Research Findings</strong></td>
+                    <td>Results from earlier studies, experiments, or investigations demonstrating that an argument aligns with established knowledge.</td>
+                    <td><em>"Research by Snyder et al. (2015) showed that coaching practices such as observation and modeling improve teacher practices."</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>1.4 Author's Purpose, Meaning, and Target Audience</h3>
+        <p>Understanding academic texts requires reading between the lines to infer implicit messages and draw logical conclusions:</p>
+        <ul>
+            <li><strong>Author's Purpose:</strong> The primary reason the text was written:
+                <ul>
+                    <li><strong>To inform:</strong> Presents facts or explanations (e.g., a report on climate change data).</li>
+                    <li><strong>To persuade:</strong> Convinces readers to believe or do something (e.g., an opinion article encouraging recycling).</li>
+                    <li><strong>To argue:</strong> Presents a claim supported by evidence and counterarguments (e.g., a journal article debating a teaching method).</li>
+                </ul>
+            </li>
+            <li><strong>Author's Meaning:</strong> The deeper or underlying message conveyed implicitly through tone, choice of examples, and evidence (e.g., an article on declining bee populations highlights the urgency of environmental protection).</li>
+            <li><strong>Target Audience:</strong> The intended group of readers:
+                <ul>
+                    <li><strong>Hypothetical Audience:</strong> Specialists who share the same level of technical knowledge (e.g., scientists reading a scientific journal).</li>
+                    <li><strong>Real Audience:</strong> Actual readers the text hopes to reach (e.g., students, policymakers, or the general public).</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUARTER 4 – LESSON 2: STYLE, VOICE, AND EVIDENCE          -->
+    <!-- ========================================================= -->
+    <section id="q4-l2" class="lesson-panel" aria-label="Quarter 4 Lesson 2: Analyzing Style, Voice, and Evidence in Academic Writing">
+        <h2>Lesson 2: Analyzing Style, Voice, and Evidence in Academic Writing</h2>
+
+        <h3>2.1 Style of Academic Texts</h3>
+        <ul>
+            <li><strong>Core Characteristics:</strong> Formal, objective, clear, and direct. Unlike literary texts that rely on figurative language and emotional appeal, informational academic texts prioritize facts, logical flow, and step-by-step explanations.</li>
+            <li><strong>Informal vs. Informational Style Example:</strong>
+                <ul>
+                    <li><em>Informal Style:</em> "Modules gave students too much work and made learning stressful."</li>
+                    <li><em>Informational Style:</em> "The large number of activities in the modules became one of the major concerns in modular learning implementation."</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>2.2 Use of Voice in Academic Texts</h3>
+        <p><strong>Voice</strong> refers to how the writer's presence is expressed in a text. Academic writing maintains a neutral, objective voice rather than strong personal opinions:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type of Voice</th>
+                    <th>Purpose &amp; Function</th>
+                    <th>Comparison Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Objective (Third-Person) Voice</strong></td>
+                    <td>Removes personal pronouns (<em>I, we, my</em>) to focus on the issue itself and maintain professionalism and credibility.</td>
+                    <td><strong>Personal:</strong> "I think communication between teachers and students is very important."<br><strong>Objective:</strong> "Teacher-student communication is an essential element of the teaching-learning process."</td>
+                </tr>
+                <tr>
+                    <td><strong>Passive Voice</strong></td>
+                    <td>Shifts attention away from the person performing the action and emphasizes the process, action, or result.</td>
+                    <td><strong>Active:</strong> "Teachers conducted orientations for parents."<br><strong>Passive:</strong> "Orientations for parents were conducted before the distribution of modules."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2.3 Organizing Significant Information</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Organizational Structure</th>
+                    <th>Definition</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Chronological Order</strong></td>
+                    <td>Arranges information according to time or sequence of events/steps.</td>
+                    <td><em>"Before the distribution of modules, schools conducted simulations and orientations for parents. Afterward, retrieval schedules were implemented."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Cause and Effect</strong></td>
+                    <td>Explains why something happens and the resulting outcomes.</td>
+                    <td><em>"Because face-to-face classes were suspended during the pandemic, schools implemented modular distance learning."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Problem and Solution</strong></td>
+                    <td>Presents an issue/challenge and discusses practical solutions.</td>
+                    <td><em>"One challenge in modular learning was the excessive number of activities. Researchers suggested reducing unnecessary tasks."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Compare and Contrast</strong></td>
+                    <td>Highlights similarities and differences between two or more subjects.</td>
+                    <td><em>"Unlike traditional teaching, coaching encourages learners to take a more active role in the learning process."</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2.4 Statistical Inferences &amp; Elements</h3>
+        <p><strong>Statistical inferences</strong> involve drawing measurable, verifiable, and objective conclusions from collected data (using hypothesis testing, estimation, and regression analysis) to generalize findings from a sample to a larger population.</p>
+        <ul>
+            <li><strong>Common Statistical Elements:</strong>
+                <ul>
+                    <li><strong>Percentages:</strong> Indicate proportions or distributions (e.g., <em>"68% of respondents prefer online learning"</em>).</li>
+                    <li><strong>Averages (Mean, Median, Mode):</strong> Summarize numerical data to show central tendency (e.g., <em>"The average test score was 85%"</em>).</li>
+                    <li><strong>Correlations:</strong> Show relationships between variables (e.g., <em>"There is a positive correlation (r = 0.65) between study hours and academic performance"</em>).</li>
+                    <li><strong>Projections:</strong> Estimate future trends based on current data (e.g., <em>"Enrollment rates are projected to increase by 10% over the next five years"</em>).</li>
+                </ul>
+            </li>
+            <li><strong>How Statistics Strengthen Arguments:</strong> (1) Explain ideas clearly and concisely; (2) Provide concrete factual evidence over opinion; (3) Keep writers objective and impartial; and (4) Increase the credibility of conclusions.</li>
+        </ul>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUARTER 4 – LESSON 3: WRITING CLEAR AND CONVINCING TEXTS  -->
+    <!-- ========================================================= -->
+    <section id="q4-l3" class="lesson-panel" aria-label="Quarter 4 Lesson 3: Writing Clear and Convincing Texts">
+        <h2>Lesson 3: Writing Clear and Convincing Texts</h2>
+
+        <h3>3.1 Functional Parts of a Literature Review</h3>
+        <p>While not always labeled as separate section headings, an effective literature review accomplishes six core functions:</p>
+        <ol>
+            <li><strong>Introduction to the Topic:</strong> Introduces the general context, real-world relevance, and importance of the study.</li>
+            <li><strong>Background and Rationale:</strong> Explains why the topic matters and highlights existing gaps in knowledge or practice.</li>
+            <li><strong>Related Literature (Global Perspective):</strong> Presents international studies, reports, and global developments on the topic.</li>
+            <li><strong>Related Studies (Educational/Specific Context):</strong> Focuses on research findings and practical applications within the specific setting (e.g., K–12 classrooms).</li>
+            <li><strong>Discussion of Challenges and Gaps:</strong> Identifies limitations, barriers, and unresolved problems in current research or implementation.</li>
+            <li><strong>Synthesis Leading to the Study Focus:</strong> Connects all reviewed ideas together to justify the exact purpose of the current research.</li>
+        </ol>
+
+        <h3>3.2 Transition Devices in Academic Texts</h3>
+        <p><strong>Transition devices</strong> (connectors or linking words) act as bridges between ideas, sentences, and paragraphs so writing flows logically instead of sounding choppy:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Signal Words / Connectors</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. To Add Information</strong></td>
+                    <td><em>also, in addition, moreover, furthermore, as well</em></td>
+                    <td><em>"AI is becoming part of everyday life. <strong>In addition</strong>, it is being integrated into education systems."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>2. To Show Contrast</strong></td>
+                    <td><em>however, on the other hand, although, but, yet, in contrast</em></td>
+                    <td><em>"AI technologies are widely used. <strong>However</strong>, many learners do not fully understand how they work."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>3. To Show Cause &amp; Effect</strong></td>
+                    <td><em>because, therefore, thus, consequently, as a result</em></td>
+                    <td><em>"AI is increasingly shaping modern society. <strong>Therefore</strong>, schools are encouraged to include AI literacy."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>4. To Show Sequence / Order</strong></td>
+                    <td><em>first, next, then, finally, afterwards, subsequently</em></td>
+                    <td><em>"AI initiatives began with simple awareness programs. <strong>Then</strong>, they expanded into structured curricula."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>5. To Emphasize / Clarify</strong></td>
+                    <td><em>in fact, indeed, clearly, above all, of course</em></td>
+                    <td><em>"Teachers face challenges integrating AI. <strong>In fact</strong>, studies show lack of training is a major barrier."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>6. To Give Examples</strong></td>
+                    <td><em>for example, for instance, such as, namely, to illustrate</em></td>
+                    <td><em>"AI is present in daily technologies. <strong>For example</strong>, voice assistants such as Siri demonstrate real-world uses."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>7. To Conclude / Summarize</strong></td>
+                    <td><em>in conclusion, to summarize, overall, in summary, therefore</em></td>
+                    <td><em>"<strong>In conclusion</strong>, the literature shows there is still a need to improve teacher readiness."</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.3 Analyzing Technical Terms &amp; Extracting Significant Information</h3>
+        <ul>
+            <li><strong>How to Analyze Technical Terms:</strong>
+                <ol>
+                    <li><strong>Identify unfamiliar words and concepts</strong> (e.g., <em>machine learning models, AI literacy, computational thinking</em>).</li>
+                    <li><strong>Understand how the text defines or explains them</strong> within the context of the study.</li>
+                    <li><strong>Look at real-life examples</strong> provided in the text (e.g., connecting AI to Siri, Alexa, and smartphones).</li>
+                </ol>
+            </li>
+            <li><strong>How to Extract Significant Information:</strong> Read titles and headings first; look for repeated keywords; identify the main idea of each paragraph rather than focusing on every minor detail; check supporting examples; and summarize each section in your own words.</li>
+        </ul>
+
+        <h3>3.4 Four Types of Supporting Evidence</h3>
+        <ol>
+            <li><strong>Facts:</strong> Statements proven true or false through observation, research, or trusted reports (e.g., <em>"Artificial intelligence systems can process large amounts of data in seconds"</em>).</li>
+            <li><strong>Statistics:</strong> Numerical data, percentages, and survey results showing trends or comparisons (e.g., <em>"According to UNESCO (2022), over 250 million learners were affected by school closures"</em>).</li>
+            <li><strong>Informed Opinions:</strong> Judgments based on an expert's professional knowledge and supported by facts or research (e.g., <em>"Education researchers explain that integrating AI can improve problem-solving skills when properly guided"</em>).</li>
+            <li><strong>Personal Testimony:</strong> Firsthand experiences or direct observations that add a relatable human voice (e.g., <em>"A student shared that online platforms helped him review recorded explanations anytime"</em>).</li>
+        </ol>
+
+        <h3>3.5 Target Audience: Experts vs. Laypeople</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Writing for Experts</th>
+                    <th>Writing for Laypeople (General Readers)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Vocabulary</strong></td>
+                    <td>Uses technical terms, discipline-specific jargon, and theoretical concepts directly.</td>
+                    <td>Avoids jargon or defines technical terms simply using everyday language.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tone</strong></td>
+                    <td>Formal, precise, and objective, reflecting scholarly authority.</td>
+                    <td>Conversational, clear, and engaging to hold interest without overwhelming readers.</td>
+                </tr>
+                <tr>
+                    <td><strong>Detail &amp; Depth</strong></td>
+                    <td>Provides in-depth explanations, methodological details, theoretical frameworks, and citations.</td>
+                    <td>Focuses on key findings, significance, and practical everyday relevance rather than methodology (e.g., <em>"Some countries are already teaching artificial intelligence in schools to prepare students for future careers"</em>).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUARTER 4 – LESSON 4: EVIDENCE & DEFINITIONS              -->
+    <!-- ========================================================= -->
+    <section id="q4-l4" class="lesson-panel" aria-label="Quarter 4 Lesson 4: Using Language, Audience, and Evidence in Academic Texts">
+        <h2>Lesson 4: Using Language, Audience, and Evidence in Academic Texts</h2>
+
+        <h3>4.1 Key Transition Categories in Research</h3>
+        <ul>
+            <li><strong>Time and Sequence Transitions:</strong> Show the order of events or changes across time periods (e.g., <em>"before the implementation"</em>, <em>"after implementation"</em>).</li>
+            <li><strong>Contrast Transitions:</strong> Highlight differences between ideas, groups, or pre/post results (e.g., <em>"while"</em>, <em>"whereas"</em>).</li>
+            <li><strong>Cause-and-Effect Transitions:</strong> Explain reasons and outcomes (e.g., <em>"as a result"</em>, <em>"these findings reveal"</em>).</li>
+            <li><strong>Concluding Transitions:</strong> Signal final interpretations or summaries (e.g., <em>"these results show"</em>, <em>"this study suggests"</em>).</li>
+        </ul>
+
+        <h3>4.2 Analyzing Definitions: Conceptual vs. Operational</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Definition Type</th>
+                    <th>Meaning &amp; Purpose</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Conceptual Definition</strong></td>
+                    <td>Explains a term based on its general or theoretical meaning within the context of the study.</td>
+                    <td><strong>Teacher coaching:</strong> An instructional strategy where teachers provide immediate feedback, guidance, and support during the learning process.</td>
+                </tr>
+                <tr>
+                    <td><strong>Operational Definition</strong></td>
+                    <td>Explains specifically how an abstract concept is <strong>measured, observed, or applied</strong> as a variable in a study so findings are reliable and replicable.</td>
+                    <td><strong>Motivation (operational):</strong> The number of hours students voluntarily spend on extra academic tasks beyond their homework requirements.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.3 Three Strategies for Integrating Textual Evidence</h3>
+        <ol>
+            <li><strong>Quoting:</strong> Using the exact words from a source inside quotation marks, introduced and explained properly. Best for precise definitions or powerful statements.
+                <ul>
+                    <li><em>Example:</em> According to Smith (2021), <em>"employee engagement is the strongest predictor of retention in the workplace."</em></li>
+                </ul>
+            </li>
+            <li><strong>Paraphrasing:</strong> Restating a specific passage in your own words to simplify complex ideas and blend evidence smoothly, while still citing the original author.
+                <ul>
+                    <li><em>Example:</em> Smith (2021) explained that employees are more likely to stay in a company if they feel engaged in their work.</li>
+                </ul>
+            </li>
+            <li><strong>Summarizing:</strong> Presenting the broad main findings or overall conclusions of a study concisely without copying the full text, properly cited.
+                <ul>
+                    <li><em>Example:</em> Leano (2022) found that teacher coaching improved the academic performance of Grade 9 students from "Did Not Meet Expectation" to "Satisfactory."</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>4.4 Audience Adaptation &amp; Multimodal Elements</h3>
+        <ul>
+            <li><strong>Experts vs. Laypeople in Research Abstracts:</strong>
+                <ul>
+                    <li><em>Experts</em> rely on statistical significance, formal terminology, and systematic data (e.g., reporting a <em>"highly significant difference"</em> between pre-test and post-test scores).</li>
+                    <li><em>Laypeople</em> (students, parents, general readers) focus on accessibility, general explanations, and practical understanding.</li>
+                </ul>
+            </li>
+            <li><strong>Applying Multimodal Elements in a Literature Review:</strong> Combining text with visual modes makes complex findings clearer and easier to scan:
+                <ul>
+                    <li><strong>Tables:</strong> Compare multiple studies side-by-side (author, focus, method, key findings).</li>
+                    <li><strong>Visual Emphasis:</strong> Use <strong>bold</strong> or <em>italics</em> to highlight key variables and concepts.</li>
+                    <li><strong>Flowcharts or Diagrams:</strong> Illustrate relationships or processes (e.g., how teacher coaching affects student performance).</li>
+                    <li><strong>Bullet Points or Numbered Lists:</strong> Organize key findings cleanly instead of dense walls of text.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- QUARTER 4 – LESSON 5: MULTIMODAL & REVISION               -->
+    <!-- ========================================================= -->
+    <section id="q4-l5" class="lesson-panel" aria-label="Quarter 4 Lesson 5: Analyzing and Producing Multimodal Academic Texts">
+        <h2>Lesson 5: Analyzing and Producing Multimodal Academic Texts</h2>
+
+        <h3>5.1 Sentence Structure and Function in Academic Texts</h3>
+        <p>Academic writing avoids sentence fragments and casual tone, relying on structured, complete sentences to show logical relationships:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sentence Structure / Type</th>
+                    <th>Academic Function</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Complex Sentences</strong></td>
+                    <td>Expresses detailed ideas and shows relationships (such as contrast or condition) within one statement using subordinating conjunctions.</td>
+                    <td><em>"<strong>While</strong> adolescents can curate identities and find communities aligned with their interests, they also face intensified peer surveillance and comparison."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Compound Sentences</strong></td>
+                    <td>Connects equally important, closely related ideas using coordinating conjunctions.</td>
+                    <td><em>"Social media can facilitate peer feedback, resource distribution, and extended classroom dialogue, <strong>and</strong> it may also support collaborative learning environments."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Declarative Sentences</strong></td>
+                    <td>Presents facts and research findings directly and objectively without emotional language.</td>
+                    <td><em>"A large-scale study by Przybylski and Weinstein (2017) found that moderate digital screen use was not inherently harmful to adolescents' wellbeing."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Cause-and-Effect Structure</strong></td>
+                    <td>Explains how one factor or action leads to specific outcomes in research findings.</td>
+                    <td><em>"Frequent exposure to idealized images <strong>may heighten</strong> concerns about appearance and social status, <strong>contributing to</strong> body dissatisfaction."</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5.2 Expanded Definitions in Academic Texts</h3>
+        <p>An <strong>expanded definition</strong> goes beyond a basic dictionary meaning to explain how a technical or abstract term functions in a specific research context.</p>
+        <ul>
+            <li><strong>Four Reasons Expanded Definitions Are Important:</strong>
+                <ol>
+                    <li><strong>Clarity:</strong> Helps readers grasp technical or abstract terms.</li>
+                    <li><strong>Precision:</strong> Prevents ambiguity for concepts central to the study.</li>
+                    <li><strong>Relevance:</strong> Shows how the term applies directly to the topic or argument.</li>
+                    <li><strong>Accessibility:</strong> Makes complex ideas understandable to the target audience.</li>
+                </ol>
+            </li>
+            <li><strong>Strategies for Writing Expanded Definitions:</strong>
+                <ul>
+                    <li><strong>Provide Examples:</strong> Illustrate how the term works in context (e.g., defining <em>academic performance</em> by specifying assessment scores, class participation, and practical tasks).</li>
+                    <li><strong>Use Comparisons or Contrasts:</strong> Show how the term differs from similar concepts (e.g., contrasting internal <em>motivation</em> with mere <em>compliance</em>).</li>
+                    <li><strong>Provide Operational Explanations:</strong> Specify how the variable is measured or observed (e.g., measuring <em>attention span</em> in minutes without distraction during classroom observation).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>5.3 Audience Adaptation: Managerial vs. Rank-and-File</h3>
+        <p>When drawing inferences and presenting conclusions in workplace or organizational texts, writers tailor recommendations to the reader's role:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Audience Type</th>
+                    <th>Focus &amp; Language Style</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Managerial Audience</strong><br>(Managers &amp; Executives)</td>
+                    <td>Emphasizes <strong>strategic insights, long-term implications, policy, resource allocation, and organizational impact</strong> using formal, precise language.</td>
+                    <td><em>"The data suggest that increasing training budgets will lead to improved productivity across departments."</em></td>
+                </tr>
+                <tr>
+                    <td><strong>Rank-and-File Audience</strong><br>(Employees &amp; Staff)</td>
+                    <td>Straightforward, action-oriented, and practical—focusing on <strong>everyday tasks and immediate individual benefits</strong> using simpler language.</td>
+                    <td><em>"The results show that regular training helps employees perform better in their daily tasks."</em></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5.4 Revising for Coherence, Cohesion, and Consistency</h3>
+        <p>Effective academic revision ensures that writing transforms from rough sentences into polished, unified communication:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quality</th>
+                    <th>Definition &amp; Core Question</th>
+                    <th>How to Achieve It</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Coherence</strong><br>(Logical Flow)</td>
+                    <td>Ideas are organized logically so readers can follow the progression of thoughts easily.</td>
+                    <td>Arrange ideas in a clear sequence (cause-and-effect, problem-solution, chronological), use clear topic sentences, and remove unrelated details.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Cohesion</strong><br>(Smooth Connections)</td>
+                    <td>Sentences and paragraphs link together smoothly.<br><em>("Do the sentences connect smoothly?")</em></td>
+                    <td>Use transition words (<em>in addition, therefore</em>), repeat key terms for continuity, and use reference pronouns (<em>this, these, they</em>) to link back to earlier ideas.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Consistency</strong><br>(Uniform Style)</td>
+                    <td>Maintains uniform style, tense, POV, and diction throughout.<br><em>("Does the style remain uniform?")</em></td>
+                    <td>Keep one verb tense unless a time shift is needed, maintain a consistent point of view (e.g., third-person), and avoid mixing casual and formal language.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <blockquote>
+            <strong>Publishing a Multimodal Literature Review Checklist:</strong><br>
+            1. <strong>Outline Clearly:</strong> Include an <em>Introduction</em> (topic &amp; purpose), <em>Synthesis of Related Studies</em>, <em>Research Gaps</em>, and <em>Conclusion</em>.<br>
+            2. <strong>Revise Thoroughly:</strong> Check for coherence (logical flow), cohesion (smooth transitions), and consistency (uniform tone and diction).<br>
+            3. <strong>Integrate Multimodal Elements:</strong> Add tables/charts to summarize data, images/infographics to illustrate ideas, or hyperlinks/embedded media for digital formats.<br>
+            4. <strong>Match Format to Audience:</strong> Publish as a clean print-ready document or an interactive digital format (blog post, PDF, or slideshow).
+        </blockquote>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ENGLISH PRACTICE QUIZ                                     -->
+    <!-- ========================================================= -->
+    <section id="english-quiz" class="lesson-panel" aria-label="English 9 AI Practice Quiz">
+        <div class="quiz-box" id="english-quiz-section">
+            <h2>English 9 AI Practice Quiz (Quarter 3 &amp; Quarter 4)</h2>
+            <p>Check one or more lessons at the same time, pick a difficulty level, and generate fresh AI questions that won't repeat.</p>
+
+            <div class="quiz-lessons" id="english-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q3 Lesson 5: Composing Letters with Clarity (sectors, inherent/perform/dominant/escalate/deal with, formal vs. informal complaint letters, parts, diction, style, tone)" checked>
+                    Q3 L5: Composing Letters
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q3 Lesson 6: Voice & Politeness in Complaint Letters (FTC guidelines, honesty/respect/responsibility/constructiveness/medium appropriateness, first-person I/we POV, complete sentences vs. fragments)" checked>
+                    Q3 L6: Voice &amp; Politeness
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q4 Lesson 1: Literature Reviews (academic texts, literature review functions & research gaps, formal diction, jargon, factual/expert/case study/prior research evidence, purpose, audience)" checked>
+                    Q4 L1: Literature Reviews
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q4 Lesson 2: Style, Voice & Data (informal vs. informational style, third-person objective & passive voice, chronological/cause-effect/problem-solution/compare-contrast, percentages/averages/correlations/projections)" checked>
+                    Q4 L2: Style, Voice &amp; Data
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q4 Lesson 3: Clear & Convincing Texts (6 literature review functions, transition devices by function, analyzing technical terms, facts/statistics/informed opinions/personal testimony, experts vs. laypeople)" checked>
+                    Q4 L3: Clear &amp; Convincing Texts
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q4 Lesson 4: Evidence & Definitions (research transitions, conceptual vs. operational definitions, quoting vs. paraphrasing vs. summarizing, experts vs. laypeople in abstracts, multimodal elements)" checked>
+                    Q4 L4: Evidence &amp; Definitions
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="english-topic" value="Q4 Lesson 5: Multimodal & Revision (complex/compound/declarative/cause-effect sentences, expanded definitions, managerial vs. rank-and-file audience, coherence vs. cohesion vs. consistency)" checked>
+                    Q4 L5: Multimodal &amp; Revision
+                </label>
+            </div>
+
+            <div class="quiz-controls">
+                <select id="english-quiz-difficulty" aria-label="Quiz Difficulty">
+                    <option value="easy">Easy – Key Terms, Parts &amp; Definitions</option>
+                    <option value="medium">Medium – Tone, Transitions, Evidence &amp; Structures</option>
+                    <option value="hard">Hard – Audience Adaptation, Revision &amp; Scenario Analysis</option>
+                </select>
+                <button type="button" id="btn-generate-english-quiz" onclick="generateEnglishQuiz()">Generate 5 New Questions</button>
+                <button type="button" id="btn-reset-english-history" onclick="resetEnglishQuizHistory()">Reset Seen Questions</button>
+            </div>
+
+            <div class="quiz-meta" id="english-quiz-meta">Unique questions generated this session: 0</div>
+            <div id="english-quiz-status"></div>
+            <div id="english-quiz-container"></div>
+            <button type="button" id="btn-check-english-quiz" style="display:none; margin-top:15px;" onclick="gradeEnglishQuiz()">Check My Answers</button>
+            <div id="english-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
 
     <footer>
-        <a href="menu.html" class="btn-back">&larr; Back to Main Page</a>
+        <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    (function () {
+        const DEFAULT_LESSON = 'q3-l5';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
+<script>
+    const ENGLISH_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl)
+        ? CHAT_CONFIG.apiUrl
+        : '/api/chat';
+
+    let currentEnglishQuestions = [];
+    const seenEnglishQuestions = new Set();
+
+    function normalizeEnglishQuestionKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function updateEnglishHistoryMeta() {
+        const metaEl = document.getElementById('english-quiz-meta');
+        if (metaEl) {
+            metaEl.textContent = `Unique questions generated this session: ${seenEnglishQuestions.size}`;
+        }
+    }
+
+    function resetEnglishQuizHistory() {
+        seenEnglishQuestions.clear();
+        updateEnglishHistoryMeta();
+        document.getElementById('english-quiz-status').innerHTML =
+            '<p><em>Seen question history cleared. Next generation can draw from any checked lesson again.</em></p>';
+    }
+
+    async function generateEnglishQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="english-topic"]:checked'))
+            .map(cb => cb.value);
+        const difficulty = document.getElementById('english-quiz-difficulty').value;
+
+        const btn = document.getElementById('btn-generate-english-quiz');
+        const status = document.getElementById('english-quiz-status');
+        const container = document.getElementById('english-quiz-container');
+        const checkBtn = document.getElementById('btn-check-english-quiz');
+        const scoreDiv = document.getElementById('english-quiz-score');
+
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Please check at least one lesson before generating a quiz.</p>';
+            return;
+        }
+
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Generating fresh, non-repeating AI questions for your selected English lessons...</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: 'Focus on definitions, letter parts, ethical principles, evidence types, transition signal words, conceptual vs. operational definitions, and coherence vs. cohesion vs. consistency.',
+            medium: 'Focus on distinguishing formal vs. informal tone, objective/passive voice vs. personal/active voice, quoting vs. paraphrasing vs. summarizing, and matching transitions or organizational patterns to examples.',
+            hard: 'Create scenario-based questions—such as revising emotional/informal sentences into formal/objective academic prose, adapting recommendations for managerial vs. rank-and-file or experts vs. laypeople, and spotting cohesion/consistency issues.'
+        };
+
+        const avoidList = Array.from(seenEnglishQuestions).slice(-25);
+        const avoidInstruction = avoidList.length > 0
+            ? `\nDO NOT repeat or rephrase any of these previously asked questions:\n- ${avoidList.join('\n- ')}`
+            : '';
+
+        const systemInstruction = `Generate 5 original multiple-choice questions for Grade 9 English (Complaint Letters & Academic/Literature Review Writing).
+SELECTED LESSONS (mix and distribute across ONLY these checked lessons): ${selectedTopics.join(' | ')}.
+DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
+
+Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 objects with this exact structure:
+[
+  {
+    "question": "Question text here",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Clear explanation of why the answer is right"
+  }
+]`;
+
+        try {
+            const response = await fetch(ENGLISH_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'english'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                throw new Error('Invalid quiz format');
+            }
+
+            const freshQuestions = parsed.filter(q => {
+                const key = normalizeEnglishQuestionKey(q.question);
+                if (!key || seenEnglishQuestions.has(key)) return false;
+                seenEnglishQuestions.add(key);
+                return true;
+            });
+
+            currentEnglishQuestions = freshQuestions.length > 0 ? freshQuestions : parsed;
+            updateEnglishHistoryMeta();
+            renderEnglishQuiz(currentEnglishQuestions);
+
+            status.innerHTML = freshQuestions.length < parsed.length
+                ? `<p><em>Filtered out ${parsed.length - freshQuestions.length} duplicate question(s) so your set stays fresh.</em></p>`
+                : '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Could not generate AI questions right now. Check your /api/chat endpoint or try again.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderEnglishQuiz(questions) {
+        const container = document.getElementById('english-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
+            <div class="quiz-question" id="eng-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="eng-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="eng-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeEnglishQuiz() {
+        let score = 0;
+        currentEnglishQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="eng-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`eng-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Incorrect.</strong> Correct answer: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('english-quiz-score').innerHTML = `Score: ${score} / ${currentEnglishQuestions.length}`;
+    }
+</script>
 </body>
 </html>
