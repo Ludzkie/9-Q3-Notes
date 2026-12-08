@@ -6,6 +6,7 @@
     <title>Computer 9</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="quiz-system.css">
     <script src="auth-guard.js"></script>
     <style>
         .lesson-panel {
@@ -29,6 +30,7 @@
         <a href="#lesson2" data-lesson="lesson2">Lesson 2: What is CSS?</a>
         <a href="#lesson3" data-lesson="lesson3">Lesson 3: Colors &amp; Backgrounds</a>
         <a href="#lesson4" data-lesson="lesson4">Lesson 4: Fonts &amp; Text</a>
+        <a href="#lesson5" data-lesson="lesson5" class="btn-quiz-jump">Computer Practice Quiz</a>
     </nav>
 
     <!-- LESSON 1: SYNTAX AND SELECTORS -->
@@ -528,11 +530,36 @@ h1 {
         </blockquote>
     </section>
 
+    <!-- LESSON 5: PRACTICE QUIZ -->
+    <section id="lesson5" class="lesson-panel" aria-label="Computer Practice Quiz">
+        <div class="quiz-system" data-quiz-system></div>
+    </section>
+
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    window.SUBJECT_QUIZ = {
+        title: "Computer 9 Practice Quiz",
+        questions: [
+            { question: "What are the two major parts of a CSS rule-set?", options: ["Selector and declaration block", "HTML and URL", "Tag and attribute", "Property and link"], answer: 0, explanation: "A rule-set contains a selector and a declaration block." },
+            { question: "Which selector applies styles to one unique element?", options: ["Element selector", "ID selector", "Class selector", "Group selector"], answer: 1, explanation: "An ID selector uses the pound sign and targets one unique ID." },
+            { question: "How do you create a class selector?", options: ["#name", ".name", "name()", "*name"], answer: 1, explanation: "Class selectors begin with a period." },
+            { question: "Which symbol separates grouped selectors?", options: ["A period", "A colon", "A comma", "A semicolon"], answer: 2, explanation: "Group selectors are separated by commas." },
+            { question: "What does CSS manage on a web page?", options: ["Database storage", "Visual presentation and layout", "Server hardware", "Network cables"], answer: 1, explanation: "CSS controls presentation, layout, and design." },
+            { question: "Which CSS insertion method uses a separate .css file?", options: ["Internal", "External", "Inline", "Imported HTML"], answer: 1, explanation: "External style sheets are linked from a separate CSS file." },
+            { question: "Which style priority is highest?", options: ["Browser default", "External style sheet", "Internal style sheet", "Inline style"], answer: 3, explanation: "Inline styles have the highest priority." },
+            { question: "How many standard HTML/CSS color names are recognized?", options: ["64", "140", "255", "1000"], answer: 1, explanation: "The lesson identifies 140 standard color names." },
+            { question: "What is the RGB value for black?", options: ["rgb(255,255,255)", "rgb(0,0,0)", "rgb(255,0,0)", "rgb(0,255,0)"], answer: 1, explanation: "Black is RGB 0, 0, 0." },
+            { question: "Which background-repeat value prevents an image from repeating?", options: ["repeat-x", "repeat-y", "no-repeat", "fixed"], answer: 2, explanation: "no-repeat displays the image only once." },
+            { question: "What is 1em equal to by default?", options: ["1 pixel", "16 pixels", "10 pixels", "100 pixels"], answer: 1, explanation: "The lesson uses a 16-pixel default base size." },
+            { question: "Which property controls horizontal text alignment?", options: ["font-style", "text-align", "vertical-align", "letter-spacing"], answer: 1, explanation: "text-align sets left, right, center, or justified alignment." }
+        ]
+    };
+</script>
+<script src="quiz-system.js"></script>
 <script>
     (function () {
         const DEFAULT_LESSON = 'lesson1';

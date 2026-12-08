@@ -6,6 +6,7 @@
     <title>MAPEH 9 – Quarter 3 Reviewer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="quiz-system.css">
     <script src="auth-guard.js"></script>
 </head>
 <body data-subject="mapeh">
@@ -315,11 +316,33 @@
         <strong>PE &amp; Health:</strong> Four major NCDs (CVDs, cancers, chronic respiratory diseases, diabetes), modifiable vs. non-modifiable risk factors, primary/secondary/tertiary prevention, physiological benefits of fitness, and Tausug folk dance <em>Sua-ka-Sua</em> ("my pomelo tree").
     </blockquote>
 
+    <div class="quiz-system" data-quiz-system></div>
+
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    window.SUBJECT_QUIZ = {
+        title: "MAPEH 9 Practice Quiz",
+        questions: [
+            { question: "Who is known as the Early Renaissance sculptural pioneer?", options: ["Donatello", "Chopin", "Liszt", "Michelangelo"], answer: 0, explanation: "Donatello pioneered classical realism and freestanding sculpture." },
+            { question: "Which technique describes Leonardo da Vinci's smoky tonal transitions?", options: ["Chiaroscuro", "Sfumato", "Contrapposto", "Rilievo schiacciato"], answer: 1, explanation: "Sfumato creates gradual tonal blending." },
+            { question: "What was Michelangelo's David made from?", options: ["Bronze", "Carrara marble", "Clay", "Wood"], answer: 1, explanation: "The marble David was carved from Carrara marble." },
+            { question: "Which pianist dedicated almost his entire output to solo piano?", options: ["Franz Liszt", "Niccolo Paganini", "Frederic Chopin", "Raphael"], answer: 2, explanation: "Chopin dedicated almost all of his output to solo piano." },
+            { question: "What did Liszt help invent?", options: ["The lute", "The modern solo piano recital", "The symphony", "The bronze statue"], answer: 1, explanation: "Liszt revolutionized performance with the modern solo piano recital." },
+            { question: "Which term describes diseases that cannot spread from person to person?", options: ["Communicable", "Non-communicable", "Infectious", "Contagious"], answer: 1, explanation: "Non-communicable diseases are not infectious." },
+            { question: "Which is a major type of non-communicable disease?", options: ["Influenza", "Cardiovascular disease", "Tuberculosis", "Chickenpox"], answer: 1, explanation: "CVDs are one of the four major NCD types." },
+            { question: "Age and family medical history are examples of what kind of risk factor?", options: ["Modifiable behavioral", "Modifiable metabolic", "Non-modifiable", "Community"], answer: 2, explanation: "Age and genetics cannot be changed." },
+            { question: "What is primary prevention?", options: ["Managing an existing disease", "Stopping disease before it starts", "Only using surgery", "Detecting disease by autopsy"], answer: 1, explanation: "Primary prevention prevents disease before it begins." },
+            { question: "Regular aerobic exercise mainly strengthens what?", options: ["The nails", "The heart and blood vessels", "The hair", "The skin only"], answer: 1, explanation: "Aerobic exercise improves cardiorespiratory and vascular health." },
+            { question: "What does Sua-ka-Sua translate to?", options: ["My pomelo tree", "My golden bridge", "The strong river", "Our mountain"], answer: 0, explanation: "Sua-ka-Sua means \"my pomelo tree.\" " },
+            { question: "Which people traditionally perform Sua-ka-Sua?", options: ["Igorot", "Tausug", "Kapampangan", "Cebuano"], answer: 1, explanation: "Sua-ka-Sua is a Tausug folk dance." }
+        ]
+    };
+</script>
+<script src="quiz-system.js"></script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
