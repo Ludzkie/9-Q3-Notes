@@ -23,7 +23,7 @@
 
 .quiz-dashboard {
     display: grid;
-    grid-template-columns: minmax(180px, 1fr) repeat(3, auto);
+    grid-template-columns: minmax(180px, 1fr) repeat(2, auto);
     align-items: center;
     gap: 10px;
     margin-bottom: 18px;
@@ -123,28 +123,14 @@
     font-size: 0.78rem;
 }
 
-.quiz-confetti {
-    position: fixed;
-    z-index: 9999;
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    pointer-events: none;
-    animation: quiz-confetti 900ms ease-out forwards;
-}
-
 @keyframes quiz-card-in {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes quiz-confetti {
-    to { transform: translate(var(--quiz-x), var(--quiz-y)) rotate(540deg); opacity: 0; }
-}
-
 @media (max-width: 720px) {
     .quiz-dashboard {
-        grid-template-columns: 1fr repeat(3, minmax(58px, auto));
+        grid-template-columns: 1fr repeat(2, minmax(58px, auto));
     }
 
     .quiz-dashboard-title {

@@ -1,20 +1,6 @@
 (function () {
     "use strict";
 
-    function launchConfetti() {
-        for (let i = 0; i < 28; i++) {
-            const piece = document.createElement("span");
-            piece.className = "quiz-confetti";
-            piece.style.left = `${45 + Math.random() * 10}%`;
-            piece.style.top = `${38 + Math.random() * 12}%`;
-            piece.style.background = ["#00f5d4", "#38bdf8", "#a855f7", "#facc15", "#fb7185"][i % 5];
-            piece.style.setProperty("--quiz-x", `${-180 + Math.random() * 360}px`);
-            piece.style.setProperty("--quiz-y", `${90 + Math.random() * 180}px`);
-            document.body.appendChild(piece);
-            setTimeout(() => piece.remove(), 950);
-        }
-    }
-
     function setupSharedQuiz(mount) {
         if (mount.dataset.enhanced === "true") return;
         mount.dataset.enhanced = "true";
@@ -29,8 +15,7 @@
                     <div class="quiz-dashboard-progress-track"><div class="quiz-dashboard-progress"></div></div>
                 </div>
                 <div class="quiz-stat"><span>Progress</span><strong class="quiz-progress-count">0 / ${config.questions.length}</strong></div>
-                <div class="quiz-stat"><span>Score</span><strong class="quiz-score-value">0%</strong></div>
-                <div class="quiz-stat"><span>Streak</span><strong class="quiz-streak-value">0</strong></div>
+                <div class="quiz-stat"><span>Correct</span><strong class="quiz-score-value">0 / ${config.questions.length}</strong></div>
             </div>
             <form id="quiz-form">
                 ${config.questions.map((item, questionIndex) => `
@@ -63,9 +48,7 @@
         const progress = mount.querySelector(".quiz-dashboard-progress");
         const progressCount = mount.querySelector(".quiz-progress-count");
         const scoreValue = mount.querySelector(".quiz-score-value");
-        const streakValue = mount.querySelector(".quiz-streak-value");
         let currentIndex = 0;
-        let streak = 0;
 
         function showQuestion(index) {
             const questions = Array.from(mount.querySelectorAll(".quiz-question"));
@@ -107,7 +90,6 @@
         form.addEventListener("submit", event => {
             event.preventDefault();
             let score = 0;
-            streak = 0;
             config.questions.forEach((item, questionIndex) => {
                 const fieldset = mount.querySelector(`[data-question="${questionIndex}"]`);
                 const feedback = fieldset.querySelector(".quiz-feedback");
@@ -116,27 +98,21 @@
                 feedback.className = "quiz-feedback";
                 if (selectedIndex === item.answer) {
                     score++;
-                    streak++;
                     feedback.classList.add("correct");
                     feedback.textContent = "Correct!";
                 } else {
-                    streak = 0;
                     feedback.classList.add("wrong");
                     feedback.textContent = `Correct answer: ${item.options[item.answer]}${item.explanation ? " — " + item.explanation : ""}`;
                 }
             });
-            const percentage = Math.round((score / config.questions.length) * 100);
-            scoreValue.textContent = `${percentage}%`;
-            streakValue.textContent = streak;
-            result.textContent = `Score: ${score}/${config.questions.length} (${percentage}%)`;
-            if (percentage === 100) launchConfetti();
+            scoreValue.textContent = `${score} / ${config.questions.length}`;
+            result.textContent = `Correct answers: ${score} / ${config.questions.length}`;
         });
 
         mount.querySelector("#quiz-reset").addEventListener("click", () => {
             form.reset();
             result.textContent = "";
-            scoreValue.textContent = "0%";
-            streakValue.textContent = "0";
+            scoreValue.textContent = `0 / ${config.questions.length}`;
             progress.style.width = "0";
             progressCount.textContent = `0 / ${config.questions.length}`;
             mount.querySelectorAll(".quiz-feedback").forEach(feedback => {
@@ -154,17 +130,15 @@
         box.dataset.enhanced = "true";
 
         const subjectTitle = document.querySelector("h1")?.textContent.trim() || "Practice Quiz";
-        const isTle = document.body.dataset.subject === "tle";
         const dashboard = document.createElement("div");
         dashboard.className = "quiz-dashboard";
         dashboard.innerHTML = `
             <div class="quiz-dashboard-brand">
-                <span class="quiz-dashboard-title">${isTle ? "TLE Accounting Challenge" : subjectTitle}</span>
+                <span class="quiz-dashboard-title">${subjectTitle}</span>
                 <div class="quiz-dashboard-progress-track"><div class="quiz-dashboard-progress"></div></div>
             </div>
             <div class="quiz-stat"><span>Progress</span><strong class="quiz-progress-count">0 / 0</strong></div>
-            <div class="quiz-stat"><span>Score</span><strong class="quiz-score-value">0%</strong></div>
-            <div class="quiz-stat"><span>XP</span><strong class="quiz-streak-value">0</strong></div>
+            <div class="quiz-stat"><span>Correct</span><strong class="quiz-score-value">0 / 0</strong></div>
         `;
         box.insertBefore(dashboard, box.firstChild);
         let currentIndex = 0;
@@ -226,10 +200,7 @@
             if (scoreText && /\d/.test(scoreText.textContent)) {
                 const match = scoreText.textContent.match(/(\d+)\s*\/\s*(\d+)/);
                 if (match) {
-                    const percent = Math.round((Number(match[1]) / Number(match[2])) * 100);
-                    dashboard.querySelector(".quiz-score-value").textContent = `${percent}%`;
-                    dashboard.querySelector(".quiz-streak-value").textContent = percent * 2;
-                    if (percent === 100) launchConfetti();
+                    dashboard.querySelector(".quiz-score-value").textContent = `${match[1]} / ${match[2]}`;
                 }
             }
         });
@@ -237,38 +208,6 @@
         refreshQuestions();
     }
 
-    function setupLanguagePractice(box) {
-        if (box.dataset.enhanced === "true") return;
-        box.dataset.enhanced = "true";
-        const dashboard = document.createElement("div");
-        dashboard.className = "quiz-dashboard";
-        dashboard.innerHTML = `
-            <div class="quiz-dashboard-brand">
-                <span class="quiz-dashboard-title">Nihongo Romaji Challenge</span>
-                <div class="quiz-dashboard-progress-track"><div class="quiz-dashboard-progress"></div></div>
-            </div>
-            <div class="quiz-stat"><span>Attempted</span><strong class="quiz-progress-count">0</strong></div>
-            <div class="quiz-stat"><span>Accuracy</span><strong class="quiz-score-value">0%</strong></div>
-            <div class="quiz-stat"><span>XP</span><strong class="quiz-streak-value">0</strong></div>
-        `;
-        box.insertBefore(dashboard, box.firstChild);
-        const stats = box.querySelector("#stats-msg");
-        const observer = new MutationObserver(() => {
-            if (!stats) return;
-            const match = stats.textContent.match(/Score:\s*(\d+)\s*\/\s*(\d+)/);
-            if (!match) return;
-            const score = Number(match[1]);
-            const total = Number(match[2]);
-            const percent = total ? Math.round((score / total) * 100) : 0;
-            dashboard.querySelector(".quiz-progress-count").textContent = total;
-            dashboard.querySelector(".quiz-dashboard-progress").style.width = `${percent}%`;
-            dashboard.querySelector(".quiz-score-value").textContent = `${percent}%`;
-            dashboard.querySelector(".quiz-streak-value").textContent = total ? total * 10 : 0;
-        });
-        observer.observe(box, { subtree: true, childList: true, characterData: true });
-    }
-
     document.querySelectorAll("[data-quiz-system]").forEach(setupSharedQuiz);
     document.querySelectorAll(".quiz-box").forEach(setupLegacyQuiz);
-    document.querySelectorAll(".practice-box").forEach(setupLanguagePractice);
 })();

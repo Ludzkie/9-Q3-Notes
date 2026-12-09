@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a Quiz - Class Reviewer Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
+    <h1>Choose a Subject</h1>
+    <p class="subtitle">Pick a subject to open its practice quiz.</p>
+
+    <form class="quiz-picker" id="quiz-picker">
+        <label for="quiz-subject">Subject</label>
+        <select id="quiz-subject" name="subject" required>
+            <option value="">Select a subject</option>
+            <option value="ap">Aralin Panlipunan</option>
+            <option value="values">Values</option>
+            <option value="computer">Computer</option>
+            <option value="tle">TLE Accounting</option>
+            <option value="math">Math</option>
+            <option value="science">Science</option>
+            <option value="research">Research</option>
+            <option value="english">English</option>
+            <option value="mapeh">MAPEH</option>
+            <option value="language">Language FOLA Japanese/Nihongo</option>
+            <option value="filipino">Filipino</option>
+        </select>
+        <p class="quiz-picker-note" id="quiz-picker-note" aria-live="polite" hidden>
+            Filipino notes are not available yet, so a quiz cannot be provided for that subject.
+        </p>
+        <button type="submit" class="btn-theme" id="start-quiz" disabled>Start Quiz &rarr;</button>
+    </form>
+
+    <footer>
+        Shared Class Reviewer &bull; Quarter 3
+    </footer>
+</div>
+<script src="theme.js"></script>
+<script>
+    const quizDestinations = {
+        ap: "ap.html#lesson6",
+        values: "values.html#lesson5",
+        computer: "computer.html#lesson6",
+        tle: "tle.html#lesson7",
+        math: "math.html#lesson5",
+        science: "science.html#part4",
+        research: "research.html#lesson2",
+        english: "english.html#english-quiz",
+        mapeh: "mapeh.html#quiz",
+        language: "language.html#lesson7"
+    };
+
+    const form = document.getElementById("quiz-picker");
+    const subjectSelect = document.getElementById("quiz-subject");
+    const startButton = document.getElementById("start-quiz");
+    const note = document.getElementById("quiz-picker-note");
+
+    subjectSelect.addEventListener("change", () => {
+        const destination = quizDestinations[subjectSelect.value];
+        startButton.disabled = !destination;
+        note.hidden = subjectSelect.value !== "filipino";
+    });
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const destination = quizDestinations[subjectSelect.value];
+        if (destination) window.location.href = destination;
+    });
+</script>
+</body>
+</html>

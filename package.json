@@ -1,12 +1,5 @@
 {
-  "name": "convex-citrine-notes",
+  "name": "class-reviewer-hub",
   "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "npx convex deploy"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "convex": "^1.17.0"
-  }
+  "type": "module"
 }
