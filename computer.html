@@ -24,13 +24,14 @@
 
     <h1>Computer 9 – Unit III: CSS (Cascading Style Sheet) for Web Design</h1>
 
-    <!-- LESSON SWITCHER (#lesson1 to #lesson4) -->
+    <!-- LESSON SWITCHER (#lesson1 to #lesson5) -->
     <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
         <a href="#lesson1" data-lesson="lesson1">Lesson 1: Syntax &amp; Selectors</a>
         <a href="#lesson2" data-lesson="lesson2">Lesson 2: What is CSS?</a>
         <a href="#lesson3" data-lesson="lesson3">Lesson 3: Colors &amp; Backgrounds</a>
         <a href="#lesson4" data-lesson="lesson4">Lesson 4: Fonts &amp; Text</a>
-        <a href="#lesson5" data-lesson="lesson5" class="btn-quiz-jump">Computer Practice Quiz</a>
+        <a href="#lesson5" data-lesson="lesson5">Lesson 5: CSS Links</a>
+        <a href="#lesson6" data-lesson="lesson6" class="btn-quiz-jump">Computer Practice Quiz</a>
     </nav>
 
     <!-- LESSON 1: SYNTAX AND SELECTORS -->
@@ -530,8 +531,149 @@ h1 {
         </blockquote>
     </section>
 
-    <!-- LESSON 5: PRACTICE QUIZ -->
-    <section id="lesson5" class="lesson-panel" aria-label="Computer Practice Quiz">
+    <!-- LESSON 5: CSS LINKS -->
+    <section id="lesson5" class="lesson-panel" aria-label="Lesson 5: CSS Links">
+        <h2>Lesson 5: CSS Links</h2>
+
+        <h3>5.0 Overview: Purpose of CSS Links</h3>
+        <p>Links connect web pages and help users navigate to another document or web page. Links do not have to appear as plain text: CSS can style them with properties such as <code>color</code>, <code>background-color</code>, <code>font-family</code>, <code>padding</code>, <code>text-decoration</code>, and <code>display</code> to create buttons, menu bars, or navigation bars.</p>
+        <p>When designing links, focus on two important considerations:</p>
+        <ul>
+            <li><strong>Visibility:</strong> Make links easy to recognize as clickable.</li>
+            <li><strong>Usability:</strong> Arrange and present links so users can navigate easily.</li>
+        </ul>
+
+        <h3>5.1 Styling Links &amp; The Four Link States</h3>
+        <p>CSS uses anchor pseudo-classes to apply styles to a link according to its current state.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pseudo-Class</th>
+                    <th>Link State</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>a:link</code></td>
+                    <td>Unvisited</td>
+                    <td>The normal or default state of a link the user has not visited.</td>
+                </tr>
+                <tr>
+                    <td><code>a:visited</code></td>
+                    <td>Visited</td>
+                    <td>A link the user has already visited.</td>
+                </tr>
+                <tr>
+                    <td><code>a:hover</code></td>
+                    <td>Hover</td>
+                    <td>A link while the mouse pointer is over it.</td>
+                </tr>
+                <tr>
+                    <td><code>a:active</code></td>
+                    <td>Active</td>
+                    <td>A link at the exact moment it is being clicked.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p><strong>Strict declaration order (LVHA):</strong> Write the states in the sequence <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>. <code>a:hover</code> <strong>MUST</strong> come after <code>a:link</code> and <code>a:visited</code>, and <code>a:active</code> <strong>MUST</strong> come after <code>a:hover</code>.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Link States&lt;/title&gt;
+    &lt;style&gt;
+        a:link { color: maroon; }
+        a:visited { color: blue; }
+        a:hover { color: yellow; }
+        a:active { color: darkgreen; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="sample.html" target="_blank"&gt;This is a sample link.&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>5.2 Link Decoration (<code>text-decoration</code>)</h3>
+        <p>The <code>text-decoration</code> property adds or removes link underlines. Use <code>underline</code> when you want a link to retain its underline, or <code>none</code> when the design calls for removing it. Decoration can be set independently for each link state.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Link Decoration&lt;/title&gt;
+    &lt;style&gt;
+        a:link { text-decoration: underline; }
+        a:visited { text-decoration: none; }
+        a:hover { text-decoration: none; }
+        a:active { text-decoration: underline; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="sample.html"&gt;Visit the sample page.&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>5.3 Link Background Color (<code>background-color</code>)</h3>
+        <p>The <code>background-color</code> property gives links interactive visual feedback. Setting a distinct background color for each state helps users see when a link is unvisited, visited, hovered over, or being clicked.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Link Background Colors&lt;/title&gt;
+    &lt;style&gt;
+        a { text-decoration: none; }
+        a:link { background-color: cyan; }
+        a:visited { background-color: yellow; }
+        a:hover { background-color: lightblue; }
+        a:active { background-color: maroon; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="sample.html"&gt;Visit the sample page.&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>5.4 Advanced Link Buttons</h3>
+        <p>Combine <code>background-color</code>, <code>color</code>, <code>padding</code>, <code>text-align</code>, <code>text-decoration: none</code>, and <code>display: inline-block</code> to turn links into clickable buttons or boxes. Grouped selectors such as <code>a:link, a:visited</code> and <code>a:hover, a:active</code> let you share styles between states. Button links are practical because they shorten HTML code and make link designs easier to manage across long pages.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Link Buttons&lt;/title&gt;
+    &lt;style&gt;
+        a:link, a:visited {
+            background-color: gray;
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        a:hover, a:active {
+            background-color: cyan;
+            color: black;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;a href="sample.html"&gt;Open the sample page&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>5.5 Practice Activity: Create Button Links</h3>
+        <p>Create a file named <code>css_links.html</code> with the page title <strong>CSS Links Activity</strong>. Add three button links labeled <strong>Home</strong>, <strong>Profile</strong>, and <strong>About Us</strong>. Style <code>a:link, a:visited</code> with a maroon background, white text, <code>15px</code> padding, and centered text; style <code>a:hover, a:active</code> with a yellow background and black text.</p>
+
+        <blockquote>
+            <strong>Important Coding Reminders:</strong><br>
+            1. Follow the LVHA pseudo-class sequence: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>.<br>
+            2. Remember <code>display: inline-block</code> so padding applies properly to links styled as buttons.<br>
+            3. Keep link states visually distinct so visitors can identify and use links easily.
+        </blockquote>
+    </section>
+
+    <!-- LESSON 6: PRACTICE QUIZ -->
+    <section id="lesson6" class="lesson-panel" aria-label="Computer Practice Quiz">
         <div class="quiz-system" data-quiz-system></div>
     </section>
 
@@ -555,7 +697,11 @@ h1 {
             { question: "What is the RGB value for black?", options: ["rgb(255,255,255)", "rgb(0,0,0)", "rgb(255,0,0)", "rgb(0,255,0)"], answer: 1, explanation: "Black is RGB 0, 0, 0." },
             { question: "Which background-repeat value prevents an image from repeating?", options: ["repeat-x", "repeat-y", "no-repeat", "fixed"], answer: 2, explanation: "no-repeat displays the image only once." },
             { question: "What is 1em equal to by default?", options: ["1 pixel", "16 pixels", "10 pixels", "100 pixels"], answer: 1, explanation: "The lesson uses a 16-pixel default base size." },
-            { question: "Which property controls horizontal text alignment?", options: ["font-style", "text-align", "vertical-align", "letter-spacing"], answer: 1, explanation: "text-align sets left, right, center, or justified alignment." }
+            { question: "Which property controls horizontal text alignment?", options: ["font-style", "text-align", "vertical-align", "letter-spacing"], answer: 1, explanation: "text-align sets left, right, center, or justified alignment." },
+            { question: "Which option correctly matches all four link pseudo-classes to their states?", options: ["a:link is unvisited, a:visited is visited, a:hover is pointer-over, a:active is being clicked", "a:link is visited, a:visited is unvisited, a:hover is being clicked, a:active is pointer-over", "a:link is pointer-over, a:visited is being clicked, a:hover is unvisited, a:active is visited", "a:link is being clicked, a:visited is pointer-over, a:hover is visited, a:active is unvisited"], answer: 0, explanation: "The four states are unvisited (:link), visited (:visited), pointer-over (:hover), and being clicked (:active)." },
+            { question: "Which is the correct LVHA order for link pseudo-classes?", options: [":link, :visited, :hover, :active", ":visited, :link, :active, :hover", ":hover, :active, :link, :visited", ":active, :hover, :visited, :link"], answer: 0, explanation: "Use :link, :visited, :hover, then :active; hover follows link and visited, and active follows hover." },
+            { question: "Which text-decoration value removes a link's underline?", options: ["underline", "overline", "none", "line-through"], answer: 2, explanation: "text-decoration: none removes the underline." },
+            { question: "Which display value helps padding apply properly to a link button?", options: ["none", "inline", "inline-block", "contents"], answer: 2, explanation: "display: inline-block allows a link to have padding while it remains inline with nearby content." }
         ]
     };
 </script>
