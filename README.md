@@ -75,3 +75,6 @@ error; static reviewer pages remain available.
 - `quiz-system.js` — shared quiz presentation and scoring
 - `language-practice.js` — Nihongo trainer, loaded when opened
 - `api/` — serverless handlers for chat and report submissions
+
+
+

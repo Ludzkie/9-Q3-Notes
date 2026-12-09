@@ -825,7 +825,7 @@
 <script src="chat.js"></script>
 <script src="quiz-system.js"></script>
 <script>
-    const AP_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl) ? CHAT_CONFIG.apiUrl : '/api/chat';
+    const AP_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && SUBJECT_CONFIG.apiUrl) ? SUBJECT_CONFIG.apiUrl : '/api/chat';
     let currentApQuestions = [];
 
     async function generateApQuiz() {
@@ -934,3 +934,6 @@ Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 
 </script>
 </body>
 </html>
+
+
+

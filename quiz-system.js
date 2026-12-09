@@ -211,3 +211,6 @@
     document.querySelectorAll("[data-quiz-system]").forEach(setupSharedQuiz);
     document.querySelectorAll(".quiz-box").forEach(setupLegacyQuiz);
 })();
+
+
+

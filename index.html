@@ -12,74 +12,122 @@
     <div class="top-bar">
         <div class="badge">Quarter 3 &bull; Study Hub</div>
         <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="quiz.html" class="btn-theme">⚡ Practice Quizzes</a>
             <a href="theme.html" class="btn-theme">🎨 Themes (20)</a>
         </div>
     </div>
 
     <h1>Quarter 3 Notes - By Ludzkie</h1>
-    <p class="subtitle">Select a subject below to view the reviewer.</p>
+    <p class="subtitle">Select a subject below to explore interactive lessons, AI study chat, and practice quizzes.</p>
 
-    <div class="menu-grid">
-        <a href="ap.html" class="subject-card">
+    <div class="hub-toolbar">
+        <div class="hub-search-wrap">
+            <span class="hub-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="hub-subject-search" class="hub-search-input" placeholder="Filter subjects or topics (e.g., GDP, CSS, Quadratic, Nihongo)..." aria-label="Filter subjects">
+        </div>
+        <div class="hub-stats-pills">
+            <span class="hub-pill">11 Subjects</span>
+            <span class="hub-pill">AI Study Bot</span>
+            <span class="hub-pill">20 Themes</span>
+        </div>
+    </div>
+
+    <div class="menu-grid" id="hub-menu-grid">
+        <a href="ap.html" class="subject-card" data-keywords="aralin panlipunan ekonomiks circular flow gdp gni unemployment inflation">
             <span class="card-tag">01</span>
-            <span class="subject-title">Aralin Panlipunan</span>
+            <span class="subject-meta">
+                <span class="subject-title">Aralin Panlipunan</span>
+                <span class="subject-sub">Kabanata 9–12 &bull; Ekonomiks</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="values.html" class="subject-card">
+        <a href="values.html" class="subject-card" data-keywords="values esp edukasyon sa pagpapakatao">
             <span class="card-tag">02</span>
-            <span class="subject-title">Values</span>
+            <span class="subject-meta">
+                <span class="subject-title">Values</span>
+                <span class="subject-sub">Quarter 3 Reviewer &amp; Quiz</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="computer.html" class="subject-card">
+        <a href="computer.html" class="subject-card" data-keywords="computer ict css cascading style sheets selectors colors fonts links">
             <span class="card-tag">03</span>
-            <span class="subject-title">Computer</span>
+            <span class="subject-meta">
+                <span class="subject-title">Computer</span>
+                <span class="subject-sub">Unit III &bull; CSS Web Design</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="tle.html" class="subject-card">
+        <a href="tle.html" class="subject-card" data-keywords="tle accounting bookkeeping journal ledger trial balance">
             <span class="card-tag">04</span>
-            <span class="subject-title">TLE Accounting</span>
+            <span class="subject-meta">
+                <span class="subject-title">TLE Accounting</span>
+                <span class="subject-sub">Quarter 3 Reviewer &amp; AI Quiz</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="math.html" class="subject-card">
+        <a href="math.html" class="subject-card" data-keywords="math quadratic functions parabola vertex standard form">
             <span class="card-tag">05</span>
-            <span class="subject-title">Math</span>
+            <span class="subject-meta">
+                <span class="subject-title">Math</span>
+                <span class="subject-sub">Quadratic Functions &amp; Graphs</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="science.html" class="subject-card">
+        <a href="science.html" class="subject-card" data-keywords="science volcanoes climate constellations">
             <span class="card-tag">06</span>
-            <span class="subject-title">Science</span>
+            <span class="subject-meta">
+                <span class="subject-title">Science</span>
+                <span class="subject-sub">Quarter 3 Reviewer &amp; AI Quiz</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="research.html" class="subject-card">
+        <a href="research.html" class="subject-card" data-keywords="research methodology literature review data">
             <span class="card-tag">07</span>
-            <span class="subject-title">Research</span>
+            <span class="subject-meta">
+                <span class="subject-title">Research</span>
+                <span class="subject-sub">Quarter 3 Reviewer &amp; AI Quiz</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="english.html" class="subject-card">
+        <a href="english.html" class="subject-card" data-keywords="english complaint letters literature review multimodal revision">
             <span class="card-tag">08</span>
-            <span class="subject-title">English</span>
+            <span class="subject-meta">
+                <span class="subject-title">English</span>
+                <span class="subject-sub">Q3 &amp; Q4 Writing &amp; Lit Reviews</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="filipino.html" class="subject-card">
+        <a href="filipino.html" class="subject-card" data-keywords="filipino panitikan wika">
             <span class="card-tag">09</span>
-            <span class="subject-title">Filipino</span>
+            <span class="subject-meta">
+                <span class="subject-title">Filipino</span>
+                <span class="subject-sub">Coming Soon &bull; AI Study Bot Ready</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="mapeh.html" class="subject-card">
+        <a href="mapeh.html" class="subject-card" data-keywords="mapeh music arts renaissance romantic pe health ncd sua-ka-sua">
             <span class="card-tag">10</span>
-            <span class="subject-title">MAPEH</span>
+            <span class="subject-meta">
+                <span class="subject-title">MAPEH</span>
+                <span class="subject-sub">Music, Arts, PE &amp; Health</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
-        <a href="language.html" class="subject-card">
+        <a href="language.html" class="subject-card" data-keywords="language fola japanese nihongo hiragana katakana kanji particles">
             <span class="card-tag">11</span>
-            <span class="subject-title">Language FOLA Japanese/Nihongo</span>
+            <span class="subject-meta">
+                <span class="subject-title">Language FOLA Japanese/Nihongo</span>
+                <span class="subject-sub">Kana, Kanji &amp; Romaji Trainer</span>
+            </span>
             <span class="card-arrow">&rarr;</span>
         </a>
     </div>
 
+    <p id="hub-empty-msg" class="subtitle" style="display:none; margin-top:20px;">No matching subjects found. Try another keyword!</p>
+
     <section class="quiz-launcher" aria-labelledby="quiz-launcher-title">
         <h2 id="quiz-launcher-title">Ready to practice?</h2>
-        <p>Choose a subject and take a quiz on its Quarter 3 notes.</p>
+        <p>Choose a subject and test your mastery with AI-generated or built-in practice quizzes.</p>
         <a href="quiz.html" class="btn-theme">Choose a Quiz &rarr;</a>
     </section>
 
@@ -89,5 +137,28 @@
 </div>
 
 <script src="theme.js"></script>
+<script>
+    (function () {
+        const searchInput = document.getElementById('hub-subject-search');
+        const cards = Array.from(document.querySelectorAll('#hub-menu-grid .subject-card'));
+        const emptyMsg = document.getElementById('hub-empty-msg');
+
+        if (!searchInput) return;
+
+        searchInput.addEventListener('input', () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+                const match = !q || text.includes(q);
+                card.classList.toggle('is-hidden', !match);
+                if (match) visibleCount++;
+            });
+
+            emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+    })();
+</script>
 </body>
 </html>

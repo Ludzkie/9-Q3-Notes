@@ -692,7 +692,7 @@
     })();
 </script>
 <script>
-    const QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.apiUrl) ? CHAT_CONFIG.apiUrl : '/api/chat';
+    const QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && SUBJECT_CONFIG.apiUrl) ? SUBJECT_CONFIG.apiUrl : '/api/chat';
     let currentQuestions = [];
 
     async function generateAccountingQuiz() {
@@ -801,3 +801,6 @@
 </script>
 </body>
 </html>
+
+
+
