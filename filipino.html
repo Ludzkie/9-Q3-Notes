@@ -1,30 +1,578 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filipino 9 – Quarter 3</title>
+    <title>Filipino 9 – 3rd Quarter Reviewer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="quiz-system.css">
+    <style>
+        .lesson-panel {
+            display: none;
+        }
+        .lesson-panel.is-active {
+            display: block;
+        }
+        .letter-sample {
+            margin: 14px 0 24px;
+            padding: 20px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.16));
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            line-height: 1.65;
+        }
+        .letter-part {
+            margin-bottom: 14px;
+        }
+        .letter-part:last-child {
+            margin-bottom: 0;
+        }
+        .letter-part-label {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--accent-primary, #00e5ff);
+            margin-bottom: 4px;
+        }
+        .quiz-box {
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glow, #3a506b);
+            background: var(--bg-surface, rgba(0, 0, 0, 0.2));
+        }
+        .quiz-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+        .quiz-lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 6%, transparent);
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.12));
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        .quiz-lesson-item:hover {
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 14%, transparent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .quiz-controls select,
+        .quiz-controls button,
+        #btn-check-filipino-quiz {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .quiz-controls select {
+            border: 1px solid var(--border-glow, #00e5ff);
+            background: var(--bg-deep, #1c2541);
+            color: var(--text-main, #ffffff);
+        }
+        .quiz-controls button,
+        #btn-check-filipino-quiz {
+            background: linear-gradient(135deg, var(--accent-primary, #00e5ff), var(--accent-secondary, #00b8d4));
+            color: var(--ink-on-accent, #0b132b);
+            border: none;
+            font-weight: 700;
+        }
+        .quiz-controls button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .quiz-meta {
+            font-size: 0.88rem;
+            opacity: 0.85;
+            margin-bottom: 12px;
+        }
+        .quiz-question {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            border-left: 3px solid var(--accent-primary, #00e5ff);
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quiz-explanation {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .correct-ans {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+        }
+        .wrong-ans {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+        }
+    </style>
 </head>
 <body data-subject="filipino">
 
 <div class="container">
     <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
 
-    <h1>Filipino (TO BE ADDED)</h1>
-  
+    <h1>Filipino 9 – Ikatlong Markahan</h1>
+    <p style="opacity: 0.85; margin-top: -6px;">Sanggunian: <em>Pinalawig na Bagwis 9</em> (pp. 260–263) – Tekstong Transaksiyonal</p>
+
+    <aside class="key-points" aria-label="Mahahalagang Termino">
+        <h2>Mahahalagang Termino</h2>
+        <ul>
+            <li><mark>Liham Pantanggapan:</mark> pormal na sulatin na ginagamit sa opisina, organisasyon, at iba pang institusyon.</li>
+            <li><mark>Liham Pakiusap:</mark> humihingi ng pabor, tulong, pahintulot, o konsiderasyon sa magalang na paraan.</li>
+            <li><mark>Liham Pagtatanong:</mark> humihingi ng impormasyon, paglilinaw, o kasagutan sa bagay na hindi pa lubos na nauunawaan.</li>
+            <li><mark>Liham ng Aplikasyon:</mark> nagpapahayag ng interes na mag-aplay sa trabaho, posisyon, o scholarship at naglalahad ng kalipikasyon.</li>
+        </ul>
+    </aside>
+
+    <!-- LESSON SWITCHER (#lesson1 to #lesson3) -->
+    <nav class="lesson-nav" aria-label="Mga Aralin sa Ikatlong Markahan">
+        <a href="#lesson1" data-lesson="lesson1">Aralin 1: Liham Pantanggapan</a>
+        <a href="#lesson2" data-lesson="lesson2">Aralin 2: Mga Uri at Halimbawa</a>
+        <a href="#lesson3" data-lesson="lesson3">Pagsasanay (AI Quiz)</a>
+    </nav>
+
+    <!-- LESSON 1: TEKSTONG TRANSAKSIYONAL: LIHAM PANTANGGAPAN -->
+    <section id="lesson1" class="lesson-panel" aria-label="Aralin 1: Tekstong Transaksiyonal: Liham Pantanggapan">
+        <h2>1. Tekstong Transaksiyonal: Liham Pantanggapan</h2>
+
+        <h3>Kahulugan at Kahalagahan</h3>
+        <ul>
+            <li><strong>Ano ang Liham Pantanggapan?</strong> Isang mahalagang uri ng sulatin na ginagamit sa <strong>pormal na komunikasyon</strong> sa mga opisina, organisasyon, at iba pang institusyon.</li>
+            <li><strong>Layunin:</strong> Maipahayag nang <strong>malinaw, maayos, at propesyonal</strong> ang mga mensahe, kahilingan, o impormasyon.</li>
+            <li><strong>Katangian ng Epektibong Liham Pantanggapan:</strong>
+                <ol>
+                    <li>Malinaw na nailalahad ang layunin o pakay ng sulatin.</li>
+                    <li>May mahahalagang detalyeng susuporta sa mensahe.</li>
+                    <li>May maayos na pagkakasunod-sunod ng impormasyon upang madaling maunawaan at agad na matugunan ng tanggapan.</li>
+                    <li>Gumagamit ng tiyak na istruktura at magalang, pormal na wika.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <h3>Paghahambing ng Tatlong Uri ng Liham Pantanggapan</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Uri ng Liham</th>
+                    <th>Pangunahing Layunin</th>
+                    <th>Karaniwang Nilalaman / Gamit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Liham Pakiusap</strong></td>
+                    <td>Humiling ng pabor, tulong, pahintulot, o konsiderasyon.</td>
+                    <td>Magalang na wika, malinaw na layunin, at sapat na paliwanag kung bakit kailangang matugunan ang kahilingan.</td>
+                </tr>
+                <tr>
+                    <td><strong>Liham Pagtatanong</strong></td>
+                    <td>Humingi ng impormasyon, paglilinaw, o kasagutan sa hindi pa ganap na nauunawaan.</td>
+                    <td>Pag-uusisa sa proseso ng aplikasyon, detalye ng produkto o serbisyo, o opisyal na usapin, kasama ang impormasyon ng sumulat para sa tugon.</td>
+                </tr>
+                <tr>
+                    <td><strong>Liham ng Aplikasyon</strong></td>
+                    <td>Magpahayag ng interes o mag-aplay sa trabaho, posisyon, scholarship, o oportunidad.</td>
+                    <td>Malinaw na pagpapakilala sa sarili at detalyadong paglalahad ng kalipikasyon, kakayahan, at karanasan.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Mga Pangunahing Bahagi ng Liham Pantanggapan</h3>
+        <ol>
+            <li><strong>Pamuhatan:</strong> Naglalaman ng pangalan ng sumulat, tirahan, at petsa kung kailan isinulat ang liham.</li>
+            <li><strong>Patunguhan / Bating Panimula:</strong> Naglalaman ng pangalan, puwesto o titulo, pangalan ng institusyon o kompanya, address ng tatanggap, at ang magalang na pagbati (hal. <em>Mahal na Ginoo/Ginang...</em>).</li>
+            <li><strong>Katawan ng Liham:</strong> Dito malinaw na inilalahad ang pakay, detalye, paliwanag, o kalipikasyon ng sumulat.</li>
+            <li><strong>Pangwakas na Bati:</strong> Magalang na pamamaalam ng sumulat (hal. <em>Gumagalang,</em>).</li>
+            <li><strong>Lagda:</strong> Buong pangalan ng sumulat at impormasyon sa pakikipag-ugnayan (telepono o email address kung kinakailangan).</li>
+        </ol>
+
+        <blockquote>
+            <strong>Tandaan:</strong> Bawat uri ng liham pantanggapan ay may tiyak na istruktura at wika. Siguraduhing malinaw ang pakay, magalang ang pananalita, at kumpleto ang mga bahagi upang madaling matugunan ng tanggapan.
+        </blockquote>
+    </section>
+
+    <!-- LESSON 2: MGA URI AT HALIMBAWANG PORMAT -->
+    <section id="lesson2" class="lesson-panel" aria-label="Aralin 2: Mga Uri at Halimbawa">
+        <h2>2. Mga Uri ng Liham Pantanggapan at Halimbawang Pormat</h2>
+
+        <h3>A. Liham Pakiusap</h3>
+        <p>Ang <strong>liham pakiusap</strong> ay naglalaman ng magalang na kahilingan mula sa isang tao patungo sa isa pang indibidwal, institusyon, o opisyal upang humingi ng pabor, tulong, pahintulot, o konsiderasyon.</p>
+        <div class="letter-sample" aria-label="Halimbawa ng Liham Pakiusap">
+            <div class="letter-part">
+                <span class="letter-part-label">Pamuhatan</span><br>
+                [Iyong Pangalan]<br>
+                [Iyong Tirahan]<br>
+                Hunyo 17, 2025
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Bating Panimula</span><br>
+                Mahal na Ginoo/Ginang [Pangalan ng Tatanggap],<br>
+                [Puwesto o Titulo ng Tatanggap]<br>
+                [Pangalan ng Institusyon o Kompanya]<br>
+                [Address ng Tatanggap]
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Katawan ng Liham</span><br>
+                Ako po ay sumusulat upang magalang na humiling ng inyong tulong sa paglalaan ng karagdagang kagamitan para sa aming silid-aklatan. Sa kasalukuyan, limitado ang bilang ng aklat at mga kagamitan, kaya nahihirapan ang aming mga mag-aaral na makahanap ng kinakailangang sanggunian para sa kanilang pagkatuto.<br><br>
+                Nawa'y mabigyan ninyo ng konsiderasyon ang aming kahilingan upang higit na mapabuti ang kalagayan ng aming paaralan at matulungan ang mga mag-aaral sa kanilang pagkatuto.
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Pangwakas na Bati</span><br>
+                Gumagalang,<br>
+                [Iyong Buong Pangalan]
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Lagda</span><br>
+                [Telepono o Email Address kung kinakailangan]
+            </div>
+        </div>
+
+        <h3>B. Liham Pagtatanong</h3>
+        <p>Ang <strong>liham pagtatanong</strong> ay ginagamit upang humingi ng impormasyon, paglilinaw, o kasagutan tungkol sa isang bagay na hindi pa ganap na nauunawaan ng sumulat (gaya ng proseso ng aplikasyon, detalye ng produkto o serbisyo, o opisyal na usapin).</p>
+        <div class="letter-sample" aria-label="Halimbawa ng Liham Pagtatanong">
+            <div class="letter-part">
+                <span class="letter-part-label">Pamuhatan</span><br>
+                [Iyong Pangalan]<br>
+                [Iyong Tirahan]<br>
+                Disyembre 8, 2025
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Bating Panimula</span><br>
+                Mahal na Ginoo/Ginang [Pangalan ng Tatanggap],<br>
+                [Puwesto o Titulo ng Tatanggap]<br>
+                [Pangalan ng Institusyon o Kompanya]<br>
+                [Address ng Tatanggap]
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Katawan ng Liham</span><br>
+                Ako po ay sumusulat upang magalang na magtanong tungkol sa proseso ng aplikasyon para sa inyong scholarship program. Nais ko pong malaman ang mga kinakailangang dokumento, ang takdang petsa ng pagsusumite, at kung may karagdagang impormasyon na dapat ihanda upang maisumite nang maayos ang aplikasyon. Umaasa po akong mabibigyan ninyo ng malinaw na paliwanag ang mga detalyeng ito upang kami ay makapaghanda ng maayos.
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Pangwakas na Bati</span><br>
+                Gumagalang,
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Lagda</span><br>
+                [Iyong Buong Pangalan]<br>
+                [Telepono o Email Address kung kinakailangan]
+            </div>
+        </div>
+
+        <h3>C. Liham ng Aplikasyon</h3>
+        <p>Ang <strong>liham ng aplikasyon</strong> ay ginagamit upang magpahayag ng interes o mag-aplay sa isang trabaho, posisyon, scholarship, o oportunidad, at maipakita ang kalipikasyon, kakayahan, at karanasan ng aplikante.</p>
+        <div class="letter-sample" aria-label="Halimbawa ng Liham ng Aplikasyon">
+            <div class="letter-part">
+                <span class="letter-part-label">Pamuhatan</span><br>
+                [Iyong Pangalan]<br>
+                [Iyong Tirahan]<br>
+                Pebrero 12, 2026
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Bating Panimula</span><br>
+                Mahal na Ginoo/Ginang [Pangalan ng Tatanggap],<br>
+                [Puwesto o Titulo ng Tatanggap]<br>
+                [Pangalan ng Institusyon o Kompanya]
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Patunguhan</span><br>
+                [Address ng Tatanggap]
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Katawan ng Liham</span><br>
+                Magalang po akong sumusulat upang ipahayag ang aking interes sa bakanteng posisyon bilang Administrative Assistant sa inyong kompanya. Ako po ay may karanasan sa opisina sa loob ng tatlong taon at may kasanayan sa paggamit ng Microsoft Office, pag-aayos ng dokumento, at pakikipag-ugnayan sa mga kliyente. Naniniwala po ako na ang aking kakayahan at karanasan ay makatutulong sa epektibong pagpapatakbo ng inyong tanggapan, at umaasa akong mabigyan ng pagkakataon na makapanayam o makapaglingkod sa inyong institusyon.
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Pangwakas na Bati</span><br>
+                Gumagalang,
+            </div>
+            <div class="letter-part">
+                <span class="letter-part-label">Lagda</span><br>
+                [Iyong Buong Pangalan]<br>
+                [Telepono o Email Address kung kinakailangan]
+            </div>
+        </div>
+    </section>
+
+    <!-- LESSON 3: AI FILIPINO PRACTICE QUIZ -->
+    <section id="lesson3" class="lesson-panel" aria-label="Pagsasanay sa Filipino">
+        <div class="quiz-box" id="filipino-quiz-section">
+            <h2>Filipino 9 AI Practice Quiz – Liham Pantanggapan</h2>
+            <p>Pumili ng isa o higit pang paksa, itakda ang antas ng hirap, at gumawa ng mga bagong tanong na hindi nauulit.</p>
+
+            <div class="quiz-lessons" id="filipino-quiz-lessons">
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="filipino-topic" value="Kahulugan at Kahalagahan ng Tekstong Transaksiyonal at Liham Pantanggapan (pormal na komunikasyon sa opisina at institusyon, malinaw at propesyonal na mensahe)" checked>
+                    Kahulugan at Kahalagahan
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="filipino-topic" value="Tatlong Uri ng Liham Pantanggapan (Liham Pakiusap, Liham Pagtatanong, at Liham ng Aplikasyon — layunin at pagkakaiba ng bawat isa)" checked>
+                    Tatlong Uri ng Liham
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="filipino-topic" value="Mga Bahagi ng Liham Pantanggapan (Pamuhatan, Patunguhan, Bating Panimula, Katawan ng Liham, Pangwakas na Bati, at Lagda)" checked>
+                    Mga Bahagi ng Liham
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="filipino-topic" value="Pagsusuri ng Sitwasyon at Pormat (pagpili ng tamang uri ng liham batay sa sitwasyon at wastong tono/wika sa pagsulat)" checked>
+                    Pagsusuri ng Sitwasyon
+                </label>
+            </div>
+
+            <div class="quiz-controls">
+                <select id="filipino-quiz-difficulty" aria-label="Antas ng Hirap">
+                    <option value="easy">Madali – Kahulugan at Mga Bahagi ng Liham</option>
+                    <option value="medium">Katamtaman – Pagkakaiba ng Tatlong Uri</option>
+                    <option value="hard">Mahirap – Pagsusuri ng Sitwasyon at Halimbawa</option>
+                </select>
+                <button type="button" id="btn-generate-filipino-quiz" onclick="generateFilipinoQuiz()">Gumawa ng 5 Bagong Tanong</button>
+                <button type="button" id="btn-reset-filipino-history" onclick="resetFilipinoQuizHistory()">I-reset ang Nakitang Tanong</button>
+            </div>
+
+            <div class="quiz-meta" id="filipino-quiz-meta">Bilang ng natatanging tanong sa sesyong ito: 0</div>
+            <div id="filipino-quiz-status"></div>
+            <div id="filipino-quiz-container"></div>
+            <button type="button" id="btn-check-filipino-quiz" style="display:none; margin-top:15px;" onclick="gradeFilipinoQuiz()">Suriin ang Aking Sagot</button>
+            <div id="filipino-quiz-score" style="margin-top:15px; font-weight:bold;"></div>
+        </div>
+    </section>
+
     <footer>
         <a href="index.html" class="btn-back">&larr; Back to Main Page</a>
     </footer>
 </div>
 
+<script>
+    (function () {
+        const DEFAULT_LESSON = 'lesson1';
+        const navLinks = Array.from(document.querySelectorAll('.lesson-nav a[data-lesson]'));
+        const panels = Array.from(document.querySelectorAll('.lesson-panel'));
+        const validIds = new Set(panels.map(panel => panel.id));
+
+        function resolveLessonId() {
+            const rawHash = window.location.hash.replace(/^#/, '').trim();
+            return validIds.has(rawHash) ? rawHash : DEFAULT_LESSON;
+        }
+
+        function renderLesson(lessonId, syncHash) {
+            const activeId = validIds.has(lessonId) ? lessonId : DEFAULT_LESSON;
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.id === activeId);
+            });
+
+            navLinks.forEach(link => {
+                const isMatch = link.dataset.lesson === activeId;
+                link.classList.toggle('active', isMatch);
+                link.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            });
+
+            if (syncHash && window.location.hash !== `#${activeId}`) {
+                history.replaceState(null, '', `#${activeId}`);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                const targetId = link.dataset.lesson;
+                renderLesson(targetId, false);
+                window.location.hash = `#${targetId}`;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderLesson(resolveLessonId(), false);
+        });
+
+        renderLesson(resolveLessonId(), true);
+    })();
+</script>
 <script src="theme.js"></script>
 <script src="chat-config.js"></script>
 <script src="chat.js"></script>
+<script src="quiz-system.js"></script>
+<script>
+    const FILIPINO_QUIZ_API_URL = (typeof CHAT_CONFIG !== 'undefined' && SUBJECT_CONFIG.apiUrl)
+        ? SUBJECT_CONFIG.apiUrl
+        : '/api/chat';
+
+    let currentFilipinoQuestions = [];
+    const seenFilipinoQuestions = new Set();
+
+    function normalizeFilipinoKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function updateFilipinoHistoryMeta() {
+        const metaEl = document.getElementById('filipino-quiz-meta');
+        if (metaEl) {
+            metaEl.textContent = `Bilang ng natatanging tanong sa sesyong ito: ${seenFilipinoQuestions.size}`;
+        }
+    }
+
+    function resetFilipinoQuizHistory() {
+        seenFilipinoQuestions.clear();
+        updateFilipinoHistoryMeta();
+        document.getElementById('filipino-quiz-status').innerHTML =
+            '<p><em>Na-clear na ang listahan ng mga nakitang tanong. Maaari nang gumawa muli mula sa lahat ng napiling paksa.</em></p>';
+    }
+
+    async function generateFilipinoQuiz() {
+        const selectedTopics = Array.from(document.querySelectorAll('input[name="filipino-topic"]:checked'))
+            .map(cb => cb.value);
+        const difficulty = document.getElementById('filipino-quiz-difficulty').value;
+
+        const btn = document.getElementById('btn-generate-filipino-quiz');
+        const status = document.getElementById('filipino-quiz-status');
+        const container = document.getElementById('filipino-quiz-container');
+        const checkBtn = document.getElementById('btn-check-filipino-quiz');
+        const scoreDiv = document.getElementById('filipino-quiz-score');
+
+        if (selectedTopics.length === 0) {
+            status.innerHTML = '<p style="color:#ff6b6b;">Pumili muna ng kahit isang paksa bago gumawa ng pagsasanay.</p>';
+            return;
+        }
+
+        btn.disabled = true;
+        status.innerHTML = '<p><em>Gumagawa ng mga bago at hindi nauulit na tanong sa Filipino...</em></p>';
+        container.innerHTML = '';
+        checkBtn.style.display = 'none';
+        scoreDiv.innerHTML = '';
+
+        const difficultyGuides = {
+            easy: 'Ituon ang mga tanong sa kahulugan ng liham pantanggapan, mga pangunahing bahagi (Pamuhatan, Patunguhan, Bating Panimula, Katawan ng Liham, Pangwakas na Bati, Lagda), at batayang layunin.',
+            medium: 'Ituon ang mga tanong sa paghahambing ng Liham Pakiusap, Liham Pagtatanong, at Liham ng Aplikasyon, at kung anong impormasyon ang inilalagay sa bawat bahagi.',
+            hard: 'Gumawa ng mga makatotohanang sitwasyon sa paaralan o opisina kung saan susuriin ng mag-aaral kung anong uri ng liham pantanggapan ang dapat gamitin o aling bahagi ang may mali.'
+        };
+
+        const avoidList = Array.from(seenFilipinoQuestions).slice(-25);
+        const avoidInstruction = avoidList.length > 0
+            ? `\nHUWAG ulitin o baguhin lang nang bahagya ang alinman sa mga tanong na ito:\n- ${avoidList.join('\n- ')}`
+            : '';
+
+        const systemInstruction = `Gumawa ng 5 orihinal na multiple-choice na tanong sa wikang Filipino para sa Grade 9 (Ikatlong Markahan) tungkol sa Tekstong Transaksiyonal: Liham Pantanggapan.
+MGA NAPILING PAKSA (paghaluin at ipamahagi sa MGA ITO LAMANG): ${selectedTopics.join(' | ')}.
+ANTAS NG HIRAP (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
+Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
+
+Ibalik LAMANG ang valid raw JSON (walang markdown fences, walang dagdag na paliwanag sa labas ng JSON) bilang array ng 5 objects na may ganitong eksaktong istruktura:
+[
+  {
+    "question": "Teksto ng tanong sa Filipino",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answerIndex": 0,
+    "explanation": "Malinaw na paliwanag sa Filipino kung bakit tama ang sagot"
+  }
+]`;
+
+        try {
+            const response = await fetch(FILIPINO_QUIZ_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: systemInstruction,
+                    subject: 'filipino'
+                })
+            });
+
+            const data = await response.json();
+            const rawText = data.reply || data.response || data.text || JSON.stringify(data);
+            const cleanedJson = rawText.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                throw new Error('Invalid quiz format');
+            }
+
+            const freshQuestions = parsed.filter(q => {
+                const key = normalizeFilipinoKey(q.question);
+                if (!key || seenFilipinoQuestions.has(key)) return false;
+                seenFilipinoQuestions.add(key);
+                return true;
+            });
+
+            currentFilipinoQuestions = freshQuestions.length > 0 ? freshQuestions : parsed;
+            updateFilipinoHistoryMeta();
+            renderFilipinoQuiz(currentFilipinoQuestions);
+
+            status.innerHTML = freshQuestions.length < parsed.length
+                ? `<p><em>Inalis ang ${parsed.length - freshQuestions.length} naulit na tanong upang manatiling bago ang pagsasanay.</em></p>`
+                : '';
+            checkBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error(err);
+            status.innerHTML = '<p style="color:#ff6b6b;">Hindi makagawa ng mga tanong ngayon. Suriin ang /api/chat endpoint o subukang muli.</p>';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function renderFilipinoQuiz(questions) {
+        const container = document.getElementById('filipino-quiz-container');
+        container.innerHTML = questions.map((q, qIdx) => `
+            <div class="quiz-question" id="fil-q-block-${qIdx}">
+                <p><strong>${qIdx + 1}. ${q.question}</strong></p>
+                ${q.options.map((opt, oIdx) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="fil-q-${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+                <div class="quiz-explanation" id="fil-exp-${qIdx}"></div>
+            </div>
+        `).join('');
+    }
+
+    function gradeFilipinoQuiz() {
+        let score = 0;
+        currentFilipinoQuestions.forEach((q, qIdx) => {
+            const selected = document.querySelector(`input[name="fil-q-${qIdx}"]:checked`);
+            const expDiv = document.getElementById(`fil-exp-${qIdx}`);
+            expDiv.style.display = 'block';
+
+            if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+                score++;
+                expDiv.className = 'quiz-explanation correct-ans';
+                expDiv.innerHTML = `<strong>Tama!</strong> ${q.explanation}`;
+            } else {
+                expDiv.className = 'quiz-explanation wrong-ans';
+                expDiv.innerHTML = `<strong>Mali.</strong> Tamang sagot: <em>${q.options[q.answerIndex]}</em><br>${q.explanation}`;
+            }
+        });
+
+        document.getElementById('filipino-quiz-score').innerHTML = `Iskor: ${score} / ${currentFilipinoQuestions.length}`;
+    }
+</script>
 </body>
 </html>
-
-
-
-

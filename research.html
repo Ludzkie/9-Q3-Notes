@@ -14,6 +14,24 @@
         .lesson-panel.is-active {
             display: block;
         }
+        .sample-ref-box {
+            margin: 14px 0;
+            padding: 18px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border-glow, rgba(255, 255, 255, 0.15));
+            background: color-mix(in srgb, var(--accent-primary, #00e5ff) 4%, transparent);
+            line-height: 1.8;
+        }
+        .sample-ref-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .hanging-indent {
+            padding-left: 2em;
+            text-indent: -2em;
+            margin: 6px 0;
+        }
         .quiz-box {
             margin-top: 20px;
             padding: 24px;
@@ -123,104 +141,286 @@
     <aside class="key-points" aria-label="Key terms to remember">
         <h2>Key terms to remember</h2>
         <ul>
-            <li><mark>APA 7:</mark> the citation and formatting style used in this reviewer.</li>
-            <li><mark>In-text citation:</mark> briefly identifies the source where you use its idea or words.</li>
-            <li><mark>Reference list:</mark> gives readers the full details needed to find each cited source.</li>
-            <li><mark>Paraphrase and quote:</mark> both require citation; quotation marks identify exact wording.</li>
+            <li><mark>APA 7th Edition:</mark> American Psychological Association rules and guidelines used in academic and scientific writing.</li>
+            <li><mark>In-Text Citation:</mark> short acknowledgment placed within the paragraph whenever you use another source's ideas, info, or findings.</li>
+            <li><mark>References:</mark> complete list of all cited sources placed on a separate page at the end of the research paper.</li>
+            <li><mark>Et al. / (n.d.):</mark> <em>et al.</em> means "and others" (3+ authors); <em>(n.d.)</em> means "no date" when a source has no publication date.</li>
+            <li><mark>Plagiarism:</mark> presenting another person's words, ideas, or work as your own without proper acknowledgment or citation.</li>
         </ul>
     </aside>
 
     <!-- LESSON SWITCHER (#lesson1 to #lesson2) -->
     <nav class="lesson-nav" aria-label="Quarter 3 Lessons">
-        <a href="#lesson1" data-lesson="lesson1">Lesson 1: Intro to APA Style</a>
+        <a href="#lesson1" data-lesson="lesson1">Lesson 1: APA 7th Edition</a>
+        <a href="#lesson2" data-lesson="lesson2">Practice Quiz</a>
     </nav>
 
-    <!-- LESSON 1: INTRODUCTION TO APA STYLE -->
-    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: Introduction to APA Style">
-        <h2>1. Introduction to APA Style (7th Edition)</h2>
-
-        <h3>Core Concepts</h3>
+    <!-- LESSON 1: APA 7TH EDITION -->
+    <section id="lesson1" class="lesson-panel" aria-label="Lesson 1: APA 7th Edition">
+        <h2>I. What is APA 7th Edition?</h2>
         <ul>
-            <li><strong>What is APA?</strong> <strong>APA</strong> stands for the <em>American Psychological Association</em>. It is the standard citation and formatting style used in the social sciences, education, psychology, business, and school research papers.</li>
-            <li><strong>Current Edition:</strong> The <strong>APA 7th Edition</strong> (published October 2019) is the active standard used in academic writing.</li>
-            <li><strong>Why Do We Cite Sources?</strong>
-                <ol>
-                    <li><strong>Avoid Plagiarism:</strong> Gives proper credit to the original authors for their ideas, data, and exact words.</li>
-                    <li><strong>Build Credibility:</strong> Proves that your claims are backed by reliable, verifiable evidence.</li>
-                    <li><strong>Help Readers Trace Sources:</strong> Allows readers or panelists to locate the exact books, articles, or websites you used.</li>
-                </ol>
-            </li>
-            <li><strong>Two-Part Citation System:</strong> Every source used in an APA paper must appear in <strong>two places</strong>:
+            <li><strong>APA</strong> stands for the <em>American Psychological Association</em>. It is a set of rules and guidelines used in academic and scientific writing.</li>
+            <li><strong>The 7th Edition provides guidelines on how to:</strong>
                 <ul>
-                    <li><em>In-Text Citation:</em> Brief pointer inside the body paragraph (Author, Year).</li>
-                    <li><em>Reference List Entry:</em> Complete bibliographic details at the end of the paper so the reader can find the source.</li>
+                    <li>Format research papers properly.</li>
+                    <li>Cite information from other authors.</li>
+                    <li>List sources used in a research paper.</li>
+                    <li>Give proper credit to original authors.</li>
                 </ul>
+            </li>
+            <li><strong>Why is APA Important?</strong>
+                <ol>
+                    <li>It gives credit to the original authors.</li>
+                    <li>It prevents plagiarism and academic dishonesty.</li>
+                    <li>It makes research papers organized and professional.</li>
+                    <li>It allows readers to locate and verify sources of information.</li>
+                    <li>It increases the credibility of a research paper.</li>
+                </ol>
             </li>
         </ul>
 
-        <h3>Quoting vs. Paraphrasing vs. Summarizing</h3>
+        <h2>II. The Two Important Parts of APA</h2>
+        <p>There are two important parts when acknowledging sources in APA Style:</p>
+
+        <h3>A. In-Text Citation</h3>
+        <p>An <strong>in-text citation</strong> is a short acknowledgment placed within the paragraph whenever a researcher uses information, ideas, or findings from another source. It usually includes the author's surname and year of publication.</p>
         <table>
             <thead>
                 <tr>
-                    <th>Method</th>
-                    <th>What It Means</th>
-                    <th>APA Citation Requirement</th>
+                    <th>Author Count</th>
+                    <th>Format</th>
+                    <th>Parenthetical &amp; Narrative Examples</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Direct Quotation</strong></td>
-                    <td>Copying the author's exact words inside quotation marks (<code>"..."</code>).</td>
-                    <td>Author, Year, <strong>and Page/Paragraph number</strong> (e.g., <code>p. 45</code> or <code>para. 3</code>).</td>
+                    <td><strong>1. One Author</strong></td>
+                    <td><code>(Author's Last Name, Year)</code></td>
+                    <td>
+                        <code>(Santos, 2022)</code><br>
+                        According to <code>Santos (2022)</code>, climate change affects the environment.
+                    </td>
                 </tr>
                 <tr>
-                    <td><strong>Paraphrasing</strong></td>
-                    <td>Restating a specific idea or passage in your own words and sentence structure.</td>
-                    <td>Author and Year (page number optional, though helpful). <strong>Preferred in APA.</strong></td>
+                    <td><strong>2. Two Authors</strong></td>
+                    <td><code>(Author 1 &amp; Author 2, Year)</code></td>
+                    <td>
+                        <code>(Santos &amp; Cruz, 2022)</code><br>
+                        According to <code>Santos and Cruz (2022)</code>, plastic pollution affects marine ecosystems.
+                    </td>
                 </tr>
                 <tr>
-                    <td><strong>Summarizing</strong></td>
-                    <td>Condensing the main points of an entire article, chapter, or study into a brief overview.</td>
-                    <td>Author and Year.</td>
+                    <td><strong>3. Three or More Authors</strong></td>
+                    <td><code>(First Author's Last Name et al., Year)</code></td>
+                    <td>
+                        <code>(Santos et al., 2022)</code><br>
+                        According to <code>Santos et al. (2022)</code>, biodiversity is important for maintaining ecological balance.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <blockquote>
+            <strong>Remember:</strong>
+            <ul>
+                <li>Use <strong>"and"</strong> when mentioning two authors as part of a sentence.</li>
+                <li>Use <strong>"&amp;"</strong> when placing two authors inside parentheses.</li>
+                <li>Use <strong>"et al."</strong> for three or more authors (<em>Et al.</em> means "and others").</li>
+            </ul>
+        </blockquote>
+
+        <h3>B. References</h3>
+        <p><strong>References</strong> refer to the complete list of information about all the sources cited in a research paper. The References section is placed at the <strong>end of the research paper</strong>, on a <strong>separate page</strong>, allowing readers to identify, locate, and verify the original sources used by the researchers.</p>
+
+        <h3>Difference Between In-Text Citation and References</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>In-Text Citation</th>
+                    <th>References</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Found within the paragraphs</td>
+                    <td>Found at the end of the paper</td>
+                </tr>
+                <tr>
+                    <td>Short acknowledgment</td>
+                    <td>Complete source information</td>
+                </tr>
+                <tr>
+                    <td><code>(Santos, 2022)</code></td>
+                    <td>Full publication details</td>
                 </tr>
             </tbody>
         </table>
 
+        <h2>III. How to Write References in APA 7th Edition</h2>
+        <p>Different sources follow different reference formats:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Source Type</th>
+                    <th>Format</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>A. Book</strong></td>
+                    <td><code>Author's Last Name, Initials. (Year). Title of the book. Publisher.</code></td>
+                    <td><code>Santos, M. L. (2022). Introduction to environmental science. ABC Publishing.</code></td>
+                </tr>
+                <tr>
+                    <td><strong>B. Journal Article</strong></td>
+                    <td><code>Author's Last Name, Initials. (Year). Title of the article. Name of Journal, Volume(Issue), page range. DOI</code></td>
+                    <td><code>Reyes, P. D. (2023). Plastic waste management among students. Journal of Environmental Studies, 5(2), 25–38.</code></td>
+                </tr>
+                <tr>
+                    <td><strong>C. Website</strong></td>
+                    <td><code>Author or Organization. (Year, Month Day). Title of the webpage. Website Name. URL</code></td>
+                    <td><code>World Health Organization. (2023, October 10). Climate change and health. https://www.who.int/</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <ul>
+            <li><strong>Same Author &amp; Website Name:</strong> If the author and website name are the same, do not repeat the website name.</li>
+            <li><strong>No Publication Date:</strong> If there is no publication date, use <code>(n.d.)</code>, which means <em>no date</em>.<br>
+                <em>Example:</em> <code>Santos, M. (n.d.). Environmental awareness among students. https://example.com</code>
+            </li>
+        </ul>
+
+        <h2>IV. Rules in Formatting the References Page</h2>
+        <ol>
+            <li><strong>Separate Page:</strong> Start the References section on a <strong>new page</strong> at the end of the research paper.</li>
+            <li><strong>Heading:</strong> Write <strong>References</strong> at the <strong>top center</strong> of the page. The heading must be <strong>bold</strong>. Do not underline or italicize the heading.</li>
+            <li><strong>Alphabetical Order:</strong> Arrange references alphabetically according to the authors' surnames.</li>
+            <li><strong>Double Spacing:</strong> Use <strong>double spacing</strong> throughout the References section.</li>
+            <li><strong>Hanging Indent:</strong> The first line starts at the left margin, while the succeeding lines are indented by <strong>0.5 inch (1.27 cm)</strong>.</li>
+            <li><strong>No Numbering:</strong> Do not use numbers or bullet points for references.</li>
+            <li><strong>Complete Information:</strong> Include the available author, publication date, title, and source information.</li>
+        </ol>
+
+        <div class="sample-ref-box" aria-label="Sample References Page">
+            <div class="sample-ref-title">References</div>
+            <p class="hanging-indent">Cruz, M. (2021). <em>Introduction to ecology</em>. ABC Publishing.</p>
+            <p class="hanging-indent">Garcia, L. (2023). <em>Environmental pollution</em>. Science Publications.</p>
+            <p class="hanging-indent">Reyes, P. (2022). <em>Understanding biodiversity</em>. Educational Press.</p>
+            <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 10px;"><em>Note: These are fictional examples for practice. In an actual research paper, verify all publication details.</em></p>
+        </div>
+
+        <h2>V. Basic APA 7th Edition Manuscript Formatting</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Formatting Element</th>
+                    <th>APA 7th Edition Guideline</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Paper size</strong></td>
+                    <td>Letter (8.5 &times; 11 inches)</td>
+                </tr>
+                <tr>
+                    <td><strong>Margins</strong></td>
+                    <td>1 inch on all sides</td>
+                </tr>
+                <tr>
+                    <td><strong>Font</strong></td>
+                    <td>Times New Roman, 12 pt; Arial, 11 pt; or Calibri, 11 pt</td>
+                </tr>
+                <tr>
+                    <td><strong>Spacing</strong></td>
+                    <td>Double-spaced</td>
+                </tr>
+                <tr>
+                    <td><strong>Alignment</strong></td>
+                    <td>Left-aligned</td>
+                </tr>
+                <tr>
+                    <td><strong>Paragraph indentation</strong></td>
+                    <td>0.5 inch on the first line</td>
+                </tr>
+                <tr>
+                    <td><strong>Page number</strong></td>
+                    <td>Upper-right corner</td>
+                </tr>
+                <tr>
+                    <td><strong>References</strong></td>
+                    <td>New page, alphabetical order</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>VI. What is Plagiarism?</h2>
+        <p><strong>Plagiarism</strong> is the act of presenting another person's words, ideas, or work as your own without proper acknowledgment or citation.</p>
+        <ul>
+            <li><strong>Examples of Plagiarism:</strong>
+                <ul>
+                    <li>Copying an entire paragraph from a website without citing the author.</li>
+                    <li>Using another researcher's ideas without acknowledging the source.</li>
+                    <li>Copying another student's research paper and claiming it as your own.</li>
+                    <li>Changing only a few words from an original source without proper citation.</li>
+                </ul>
+            </li>
+        </ul>
         <blockquote>
-            <strong>Key Rule:</strong> Even if you rewrite an idea completely in your own words (paraphrasing), you <strong>must still cite the source</strong>. Presenting someone else's idea without credit is still plagiarism.
+            <strong>Remember:</strong> Even if you rewrite information using your own words (paraphrasing), you must still cite the original source.
+        </blockquote>
+
+        <h2>VII. Important Research Reminders &amp; Key Takeaway</h2>
+        <ul>
+            <li>Always acknowledge the original author when using information from another source.</li>
+            <li>Cite sources even when you paraphrase information using your own words.</li>
+            <li>Direct quotations must include quotation marks and a page number, when available.</li>
+            <li>Every source cited in the text must have a corresponding entry in the References section.</li>
+            <li>Do not include uncited sources in the References section.</li>
+            <li>Always use credible and reliable sources when conducting research.</li>
+        </ul>
+        <blockquote>
+            <strong>Key Takeaway:</strong> APA 7th Edition helps researchers write organized, credible, and ethical research papers.<br>
+            <strong>IN-TEXT CITATION</strong> = Acknowledging the author within the paragraph.<br>
+            <strong>REFERENCES</strong> = Providing the complete source information at the end of the research paper.<br>
+            <strong>CITING SOURCES</strong> = Giving proper credit and avoiding plagiarism.<br>
+            <em>"A good researcher does not just gather information; a good researcher also acknowledges where that information came from."</em>
         </blockquote>
     </section>
 
     <!-- LESSON 2: AI RESEARCH PRACTICE QUIZ -->
     <section id="lesson2" class="lesson-panel" aria-label="Research Practice Quiz">
         <div class="quiz-box" id="research-quiz-section">
-            <h2>Research 9 AI Practice Quiz – Intro to APA Style</h2>
+            <h2>Research 9 AI Practice Quiz – APA 7th Edition</h2>
             <p>Check one or more APA focus areas at the same time, pick a difficulty level, and generate fresh AI questions that won't repeat.</p>
 
             <div class="quiz-lessons" id="research-quiz-lessons">
                 <label class="quiz-lesson-item">
-                    <input type="checkbox" name="research-topic" value="APA 7th Edition Overview & Purpose (American Psychological Association, 7th Edition October 2019, social sciences/education/psychology/business, avoiding plagiarism, credibility, tracing sources)" checked>
-                    APA 7th Edition &amp; Why We Cite
+                    <input type="checkbox" name="research-topic" value="What is APA 7th Edition & Why It Is Important (American Psychological Association, academic/scientific writing, credit original authors, prevent plagiarism, organized/professional, verify sources, credibility)" checked>
+                    APA 7th Edition &amp; Importance
                 </label>
                 <label class="quiz-lesson-item">
-                    <input type="checkbox" name="research-topic" value="Two-Part Citation System (In-Text Citation vs. Reference List Entry, author-date format)" checked>
-                    Two-Part Citation System
+                    <input type="checkbox" name="research-topic" value="In-Text Citations (1 author, 2 authors using 'and' in sentence vs '&' in parentheses, 3 or more authors using 'et al.' meaning 'and others', vs References section)" checked>
+                    In-Text Citations (1, 2, 3+ Authors)
                 </label>
                 <label class="quiz-lesson-item">
-                    <input type="checkbox" name="research-topic" value="Direct Quotation vs. Paraphrasing vs. Summarizing (exact words + quotes + p./para. locator, restating in own words/structure + preferred in APA, condensing main points)" checked>
-                    Quoting, Paraphrasing &amp; Summarizing
+                    <input type="checkbox" name="research-topic" value="How to Write References in APA 7th Edition (Book, Journal Article, Website formats, omitting repeated website name when same as author, using (n.d.) for no date)" checked>
+                    Reference Formats (Book, Journal, Website)
                 </label>
                 <label class="quiz-lesson-item">
-                    <input type="checkbox" name="research-topic" value="Academic Integrity & Citation Rules (citing paraphrases, avoiding plagiarism, choosing direct quote vs. paraphrase vs. summary)" checked>
-                    Citation Rules &amp; Plagiarism Prevention
+                    <input type="checkbox" name="research-topic" value="References Page & Manuscript Formatting Rules (new page, bold centered References heading without italics/underline, alphabetical by surname, double spacing, 0.5 inch hanging indent, no bullets/numbers; Letter 8.5x11, 1-inch margins, TNR 12pt/Arial 11pt/Calibri 11pt, left-aligned, 0.5-inch first line indent, upper-right page number)" checked>
+                    References &amp; Manuscript Formatting
+                </label>
+                <label class="quiz-lesson-item">
+                    <input type="checkbox" name="research-topic" value="Plagiarism & Research Reminders (definition and examples of plagiarism, citing paraphrases, direct quotes with quotation marks and page number, matching in-text citations and References, excluding uncited sources)" checked>
+                    Plagiarism &amp; Research Reminders
                 </label>
             </div>
 
             <div class="quiz-controls">
                 <select id="research-quiz-difficulty" aria-label="Quiz Difficulty">
-                    <option value="easy">Easy – Definitions &amp; Core APA Concepts</option>
-                    <option value="medium">Medium – Citation Requirements &amp; Method Selection</option>
-                    <option value="hard">Hard – Scenario Analysis &amp; Plagiarism Pitfalls</option>
+                    <option value="easy">Easy – Definitions &amp; Core APA Rules</option>
+                    <option value="medium">Medium – Citation Formats &amp; Formatting Specs</option>
+                    <option value="hard">Hard – Error Spotting &amp; Research Scenarios</option>
                 </select>
                 <button type="button" id="btn-generate-research-quiz" onclick="generateResearchQuiz()">Generate 5 New Questions</button>
                 <button type="button" id="btn-reset-research-history" onclick="resetResearchQuizHistory()">Reset Seen Questions</button>
@@ -343,9 +543,9 @@
         scoreDiv.innerHTML = '';
 
         const difficultyGuides = {
-            easy: 'Focus on clear definitions, APA 7th Edition facts, reasons for citing sources, two-part citations, and basic differences between quoting, paraphrasing, and summarizing.',
-            medium: 'Focus on APA citation rules—such as when to include page or paragraph locators (p. / para.), why paraphrasing is preferred in APA, and matching student tasks to quoting, paraphrasing, or summarizing.',
-            hard: 'Create realistic research and academic-integrity scenarios—such as spotting patchwriting vs. true paraphrasing, missing locators on direct quotes, or deciding which citation method fits a research paragraph.'
+            easy: 'Focus on definitions, meaning of APA / et al. / (n.d.), importance of APA, basic manuscript rules, and examples of plagiarism.',
+            medium: 'Focus on applying APA 7th Edition rules—such as using "and" vs "&" for two authors, "et al." for 3+ authors, formatting Book/Journal/Website references, and References page formatting (hanging indent 0.5 inch, bold centered heading, alphabetical order).',
+            hard: 'Create realistic Grade 9 Science Research scenarios—spotting incorrect reference entries, broken manuscript formatting, uncited sources in References, or subtle plagiarism.'
         };
 
         const avoidList = Array.from(seenResearchQuestions).slice(-25);
@@ -353,7 +553,7 @@
             ? `\nDO NOT repeat or rephrase any of these previously asked questions:\n- ${avoidList.join('\n- ')}`
             : '';
 
-        const systemInstruction = `Generate 5 original multiple-choice questions for Grade 9 Research on APA 7th Edition.
+        const systemInstruction = `Generate 5 original multiple-choice questions for Grade 9 Science Research on APA 7th Edition.
 SELECTED FOCUS AREAS (mix and distribute across ONLY these checked areas): ${selectedTopics.join(' | ')}.
 DIFFICULTY (${difficulty.toUpperCase()}): ${difficultyGuides[difficulty]}
 Nonce: ${Date.now()}-${Math.random().toString(36).slice(2, 8)}${avoidInstruction}
@@ -447,6 +647,3 @@ Return ONLY valid raw JSON (no markdown fences, no extra text) as an array of 5 
 </script>
 </body>
 </html>
-
-
-
